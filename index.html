@@ -268,14 +268,14 @@
 
   <!-- CONCEPT: topic list -->
   <section class="screen" id="s-concept">
-    <button class="back" onclick="go('home')">← 홈으로</button>
+    <button class="back" onclick="go('home')">🏠 처음으로</button>
     <div class="sec-title">📚 개념 학습 — 주제를 골라 카드로 익히고 🧩 짝맞추기로 확인!</div>
     <div class="grid" id="conceptGrid"></div>
   </section>
 
   <!-- CONCEPT: cards -->
   <section class="screen" id="s-cards">
-    <button class="back" onclick="go('concept')">← 주제 목록</button>
+    <button class="back" onclick="go('concept')">← 뒤로</button>
     <div class="sec-title" id="cardsTitle"></div>
     <div class="tabs">
       <button class="tab on" onclick="switchTab('card',this)">🃏 카드 넘기기</button>
@@ -304,7 +304,7 @@
 
   <!-- QUIZ SETUP -->
   <section class="screen" id="s-setup">
-    <button class="back" onclick="go('home')">← 홈으로</button>
+    <button class="back" onclick="go('home')">🏠 처음으로</button>
     <div class="sec-title">🏆 연습 문제 — 범위와 문항 수를 정하세요</div>
     <label class="opt">출제 범위</label>
     <div class="pill-row" id="scopePills"></div>
@@ -318,7 +318,7 @@
 
   <!-- EXAM INTRO -->
   <section class="screen" id="s-exam">
-    <button class="back" onclick="go('home')">← 홈으로</button>
+    <button class="back" onclick="go('home')">🏠 처음으로</button>
     <div class="hero">
       <h1>🧪 종합시험</h1>
       <p>전 범위에서 <b style="color:#fff">20문항</b>이 주제별로 고르게 출제됩니다.</p>
@@ -364,7 +364,7 @@
       <div class="msg" id="rMsg"></div>
       <div class="row" style="justify-content:center">
         <button class="btn btn-ghost" id="rWrongBtn" onclick="go('wrong')">📕 오답노트 전체</button>
-        <button class="btn btn-ghost" onclick="go('home')">🏠 홈으로</button>
+        <button class="btn btn-ghost" onclick="go('home')">🏠 처음으로</button>
       </div>
     </div>
     <!-- 시험이면 이번 회차 오답노트가 여기에 -->
@@ -375,7 +375,7 @@
 
   <!-- WRONG NOTE -->
   <section class="screen" id="s-wrong">
-    <button class="back" onclick="go('home')">← 홈으로</button>
+    <button class="back" onclick="go('home')">🏠 처음으로</button>
     <div class="sec-title">📕 오답노트</div>
     <div id="wrongList"></div>
   </section>
