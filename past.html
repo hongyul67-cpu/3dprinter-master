@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<!-- 수업용 「모두 같은 문제」 — ?fix=1 로 열면 문제·보기 순서가 고정됩니다 -->
+<script src="https://hongyul67-cpu.github.io/links/fixorder.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>📜 3D프린터운용기능사 기출 CBT — 3D프린터 마스터</title>
+<meta name="robots" content="noindex">
+<!--
+  기출 CBT (교재 PART 09 최신기출문제 5회 · 300문항)
+  · 문항·그림은 교재 저작물이라 exams.enc / enc/*.enc 로 암호화해 올린다(평문 _src/ img/ 는 커밋 금지).
+  · 암호: 교사용(만료 없음) 또는 그 주 학생 코드(8자리). 도구 전체 공용(hong_pw_v1)이라
+    다른 도구에서 한 번 열었으면 여기서도 그냥 열린다.
+  · 빌드: python _src/crop.py (그림) → python build_lock.py
+-->
+<style>
+  :root{
+    --bg:#0f1424; --bg2:#161d33; --card:#1e2740; --card2:#25314f;
+    --line:#33406a; --txt:#eaf0ff; --sub:#9fb0d6; --dim:#6c7ba6;
+    --accent:#37c2ff; --accent2:#5b8bff; --good:#34d399; --bad:#fb7185;
+    --gold:#ffcf5c; --shadow:0 8px 30px rgba(0,0,0,.35);
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{font-family:'Malgun Gothic','맑은 고딕',system-ui,-apple-system,sans-serif;
+    background:radial-gradient(1200px 600px at 50% -10%,#1b2540 0,var(--bg) 60%);
+    color:var(--txt);min-height:100vh;padding-bottom:40px}
+  @media (max-width:820px){ body{padding-bottom:150px} }
+  .wrap{max-width:860px;margin:0 auto;padding:14px}
+  header{display:flex;align-items:center;gap:10px;padding:10px 4px 4px}
+  .logo{font-size:21px;font-weight:900;letter-spacing:-.5px}
+  .logo small{display:block;font-size:11px;color:var(--sub);font-weight:600;letter-spacing:0}
+  .screen{display:none}.screen.on{display:block;animation:fade .25s}
+  @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  .back{background:none;border:1px solid var(--line);color:var(--sub);border-radius:10px;
+    padding:8px 13px;font:inherit;font-size:13.5px;cursor:pointer;margin:6px 0 10px}
+  .back:hover{color:#fff;border-color:var(--accent)}
+  .hero{background:linear-gradient(135deg,#21305a,#1a2342);border:1px solid var(--line);
+    border-radius:18px;padding:18px 18px 16px;box-shadow:var(--shadow);margin:6px 0 14px}
+  .hero h1{margin:0 0 6px;font-size:20px}
+  .hero p{margin:0;color:var(--sub);font-size:14px;line-height:1.6}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px}
+  .sec{font-weight:800;font-size:15px;margin:18px 2px 8px;color:#cfe0ff}
+  .note{font-size:13px;color:var(--sub);line-height:1.6}
+  .btn{border:none;border-radius:12px;padding:11px 16px;font:inherit;font-weight:800;font-size:14.5px;cursor:pointer}
+  .btn-primary{background:linear-gradient(135deg,var(--accent2),var(--accent));color:#fff}
+  .btn-ghost{background:var(--card2);color:var(--txt);border:1px solid var(--line)}
+  .btn:disabled{opacity:.45;cursor:not-allowed}
+  .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+  #lockPw{flex:1;min-width:160px;background:#0d1622;border:1px solid var(--line);border-radius:11px;
+    color:var(--txt);padding:11px 13px;font:inherit;font-size:15px;-webkit-text-security:disc}
+  #lockPw:placeholder-shown{-webkit-text-security:none}
+  .rounds{display:grid;gap:10px}
+  .rd{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:13px 14px}
+  .rd h3{margin:0 0 3px;font-size:16px}
+  .rd .meta{font-size:12.5px;color:var(--sub);margin-bottom:9px}
+  .rd .row .btn{flex:1;min-width:120px;padding:10px 8px;font-size:13.5px}
+  .rd.locked{opacity:.55}
+  .pill{display:inline-block;font-size:11.5px;font-weight:800;padding:2px 8px;border-radius:999px;
+    background:#0e1622;border:1px solid var(--line);color:var(--sub);margin-left:4px}
+  .pill.ok{color:var(--good);border-color:#24604c}
+  .mix{display:flex;gap:8px;align-items:center;font-size:13.5px;color:var(--sub);margin:4px 2px 0}
+  /* 문제 */
+  .qbox{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;box-shadow:var(--shadow)}
+  .qmeta{display:flex;justify-content:space-between;gap:8px;align-items:center;font-size:13px;color:var(--sub)}
+  .qtag{background:#0e1622;border:1px solid var(--line);border-radius:999px;padding:3px 10px;font-weight:700}
+  .qbar{height:6px;background:#0e1622;border-radius:99px;margin:10px 0 12px;overflow:hidden}
+  .qbar span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent2),var(--accent));transition:width .3s}
+  .qtext{font-weight:800;font-size:16.5px;line-height:1.55;margin:4px 0 10px}
+  .qbx{white-space:pre-line;background:#141c33;border:1px solid var(--line);border-radius:10px;
+    padding:10px 12px;font-size:14.5px;line-height:1.6;margin:0 0 10px}
+  .qtbl{border-collapse:collapse;margin:0 0 10px;font-size:13.5px;width:100%}
+  .qtbl td{border:1px solid var(--line);padding:5px 6px;text-align:center}
+  .qtbl tr td:first-child{background:#141c33;font-weight:700}
+  .qfig{background:#fff;border-radius:10px;padding:6px;margin:0 0 10px;text-align:center;min-height:40px}
+  .qfig img{max-width:100%;max-height:46vh;height:auto;display:inline-block}
+  .qfig img.encwait,.qfig img.encfail{min-height:60px}
+  .qnote{font-size:12.5px;color:var(--gold);margin:0 0 10px}
+  .choices{display:grid;gap:8px}
+  .ch{display:flex;gap:10px;align-items:flex-start;text-align:left;background:var(--card2);color:var(--txt);
+    border:2px solid transparent;border-radius:12px;padding:11px 12px;font:inherit;font-size:15px;line-height:1.5;cursor:pointer}
+  .ch .k{flex:0 0 26px;height:26px;border-radius:8px;background:#0e1622;display:flex;align-items:center;
+    justify-content:center;font-weight:900;font-size:14px}
+  .ch.sel{border-color:var(--accent)}
+  .ch.sel .k{background:var(--accent);color:#04121c}
+  .ch.good{border-color:var(--good);background:rgba(52,211,153,.13)}
+  .ch.bad{border-color:var(--bad);background:rgba(251,113,133,.13)}
+  .ch:disabled{cursor:default}
+  .explain{display:none;margin-top:12px;background:#132036;border-left:4px solid var(--accent);
+    border-radius:10px;padding:11px 13px;font-size:14px;line-height:1.7;white-space:pre-line}
+  .explain.on{display:block}
+  .qfoot{display:flex;gap:8px;justify-content:space-between;margin-top:14px;flex-wrap:wrap}
+  .qfoot .btn{flex:1;min-width:110px}
+  .timer{font-variant-numeric:tabular-nums;font-weight:900;color:var(--gold)}
+  .pal{display:grid;grid-template-columns:repeat(10,1fr);gap:5px;margin-top:12px}
+  .pal button{border:1px solid var(--line);background:#0e1622;color:var(--sub);border-radius:7px;
+    padding:6px 0;font:inherit;font-size:12px;cursor:pointer}
+  .pal button.done{background:var(--accent2);color:#fff;border-color:var(--accent2)}
+  .pal button.cur{outline:2px solid var(--gold)}
+  /* 풀이 보기 */
+  .study .qbox{margin-bottom:12px}
+  .ansline{font-size:14px;margin:6px 0;padding:7px 10px;border-radius:9px}
+  .ansline.good{background:rgba(52,211,153,.13);color:#b9f5dc}
+  .ansline.bad{background:rgba(251,113,133,.13);color:#ffd0d8}
+  /* 결과 */
+  .result{text-align:center;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;margin-bottom:14px}
+  .result .big{font-size:52px}
+  .result .score{font-size:26px;font-weight:900;margin:6px 0}
+  .result .pass{font-weight:900;font-size:17px}
+  .empty{text-align:center;color:var(--sub);padding:24px;background:var(--card);border-radius:14px;border:1px dashed var(--line)}
+  .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#0b1220;border:1px solid var(--line);
+    color:#fff;padding:10px 16px;border-radius:12px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:9997}
+  .toast.on{opacity:1}
+  .foot{font-size:12px;color:var(--dim);text-align:center;margin-top:18px;line-height:1.6}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header><div class="logo">📜 기출 CBT<small>3D프린터운용기능사 필기 · 교재 수록 기출 5회 300문항</small></div></header>
+
+  <!-- HOME -->
+  <section class="screen on" id="s-home">
+    <button class="back" onclick="location.href='index.html'">🏠 처음으로</button>
+    <div class="hero">
+      <h1>📜 3D프린터운용기능사 기출 CBT</h1>
+      <p>교재에 실린 기출 <b style="color:#fff">2018-1 · 2019-2 · 2020-3 · 2020-4 · 2021-2</b> 5회분입니다.<br>
+        <b style="color:#fff">📖 풀이 보기</b>로 정답과 해설을 먼저 읽고 → <b style="color:#fff">✏️ 연습</b>으로 한 문제씩 풀어 본 뒤 →
+        <b style="color:#fff">🧪 실전</b>으로 60문항·60분 시험을 봐요.</p>
+    </div>
+
+    <div class="card" id="lockCard">
+      <div style="font-weight:800;font-size:15px">🔒 기출 문항 <span id="lockN" class="pill">–</span></div>
+      <p class="note" style="margin:6px 0 10px">교재에서 옮긴 문항이라 <b>선생님 암호나 이번 주 코드</b>(8자리 숫자)를 넣어야 열립니다.
+        한 번 열면 이 기기에서는 다음부터 자동으로 열려요.</p>
+      <div class="row">
+        <input id="lockPw" type="text" autocomplete="off" autocapitalize="off" spellcheck="false"
+               placeholder="이번 주 코드 또는 선생님 암호">
+        <button class="btn btn-primary" id="lockGo">열기</button>
+      </div>
+      <div id="lockMsg" class="note" style="margin-top:8px"></div>
+    </div>
+
+    <label class="mix"><input type="checkbox" id="mixChk" checked> 문제 순서와 보기 순서 섞기
+      <span id="mixHint" class="pill" style="display:none">수업용 링크 — 기본 해제</span></label>
+
+    <div class="sec">회차별 기출</div>
+    <div class="rounds" id="roundList"></div>
+
+    <div class="sec">섞어서 풀기</div>
+    <div class="rounds">
+      <div class="rd" id="mixCard">
+        <h3>🎲 5회 섞어 종합시험 <span class="pill">20문항</span></h3>
+        <div class="meta">5회 300문항에서 20문항을 고르게 뽑아요. 푸는 동안 정답·점수는 감추고 마지막에 한 번 채점합니다.</div>
+        <div class="row"><button class="btn btn-primary" data-act="mix20">🧪 시험 시작</button></div>
+      </div>
+      <div class="rd" id="wrongCard">
+        <h3>📕 기출 오답 다시 풀기 <span class="pill" id="wrongN">0</span></h3>
+        <div class="meta">연습·시험에서 틀린 기출만 모아 다시 풀어요. 맞히면 목록에서 빠집니다.</div>
+        <div class="row"><button class="btn btn-ghost" data-act="wrong">✏️ 오답 연습</button></div>
+      </div>
+    </div>
+    <div class="foot">문항 출처: 3D프린터운용기능사 교재 PART 09 「최신기출문제」 · 수업용으로만 씁니다.<br>
+      교재 원문의 인쇄 오류는 고치지 않고 문항 아래 📝 메모로 알려 줍니다.</div>
+  </section>
+
+  <!-- 풀이 보기 -->
+  <section class="screen study" id="s-study">
+    <button class="back" onclick="go('home')">← 뒤로</button>
+    <div class="hero" style="padding:14px 16px"><h1 id="studyTitle" style="font-size:18px"></h1>
+      <p>정답(초록)과 해설을 모두 보여 줍니다. 다 읽었으면 ✏️ 연습으로 직접 풀어 보세요.</p></div>
+    <div id="studyList"></div>
+    <button class="btn btn-primary" id="studyToPractice" style="width:100%;margin-top:6px">✏️ 이 회차 연습하러 가기</button>
+  </section>
+
+  <!-- 문제 -->
+  <section class="screen" id="s-quiz">
+    <div class="qbox" id="qCard">
+      <div class="qmeta">
+        <span class="qtag" id="qTag"></span>
+        <span><b id="qIdx">1</b> / <span id="qTot">60</span>
+          <span id="qComboWrap"> · 🔥<b id="qCombo">0</b></span>
+          <span id="qTimerWrap" style="display:none"> · ⏱ <span class="timer" id="qTimer">60:00</span></span></span>
+      </div>
+      <div class="qbar"><span id="qBar"></span></div>
+      <div id="qBody"></div>
+      <div class="explain" id="qExplain"></div>
+      <div class="qfoot">
+        <button class="btn btn-ghost" id="prevBtn">← 이전</button>
+        <button class="btn btn-primary" id="submitBtn">제출</button>
+        <button class="btn btn-ghost" id="nextBtn">다음 →</button>
+      </div>
+      <div class="pal" id="pal"></div>
+      <div id="finishWrap" style="margin-top:12px;display:none">
+        <button class="btn btn-primary" id="finishBtn" style="width:100%">📝 답안 제출하고 채점하기</button>
+      </div>
+    </div>
+    <button class="back" id="quitBtn" style="margin-top:10px">✕ 그만두기</button>
+  </section>
+
+  <!-- 결과 -->
+  <section class="screen" id="s-result">
+    <div class="result">
+      <div class="big" id="rEmoji">🎉</div>
+      <div class="score" id="rScore"></div>
+      <div class="pass" id="rPass"></div>
+      <div class="note" id="rMsg" style="margin-top:6px"></div>
+      <div id="rRank" style="margin-top:10px"></div>
+      <div class="row" style="justify-content:center;margin-top:12px">
+        <button class="btn btn-ghost" onclick="go('home')">← 회차 목록</button>
+      </div>
+    </div>
+    <div id="review"></div>
+    <div id="rSubmitAnchor"></div>
+  </section>
+</div>
+<div class="toast" id="toast"></div>
+
+<script src="https://hongyul67-cpu.github.io/links/fx.js"></script>
+<script src="https://hongyul67-cpu.github.io/links/collector.js" data-tool="3D프린터 마스터"></script>
+<script src="https://hongyul67-cpu.github.io/links/rank.js" data-tool="3D프린터운용기능사" data-pace="self"></script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const CIRC=['①','②','③','④'];
+const WRONG_KEY='3dp_past_wrong_v1';
+let EX=null;               // 풀린 기출 [{key,year,round,title,questions:[...]}]
+let META=null;             // exams.enc 의 바깥 정보(회차·문항 수·build)
+let Q=null;                // 지금 풀고 있는 세트
+
+function go(name){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on',s.id==='s-'+name));
+  window.scrollTo(0,0);
+  if(name==='home') renderHome();
+}
+function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove('on'),1800);}
+
+/* ═════════════ 잠금 해제 (자동화설비·반도체설비보전과 같은 방식) ═════════════
+   exams.enc = 본문을 내용키(CK)로 한 번 암호화 + CK 를 암호마다 감싼 keys[] (교사용 1 + 주간 코드 260)
+   모든 키가 같은 salt 라 PBKDF2 는 1회. 기간(nbf/exp)은 암호문 안에 있어 화면을 고쳐도 못 넘긴다.
+   저장 키: 이 도구 것 → 공용(hong_pw_v1) 순서로 조용히 시도. 실패해도 공용 키는 지우지 않는다. */
+const LOCK_KEY='3dp_pw_v1', SHARED_KEY='hong_pw_v1';
+const b64=x=>Uint8Array.from(atob(x),c=>c.charCodeAt(0));
+const isoOf=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const mondayOf=d=>{const x=new Date(d);x.setDate(x.getDate()-((x.getDay()+6)%7));x.setHours(0,0,0,0);return x;};
+let LOCK_INFO=null, ENC_CK=null;
+const ENC_CACHE={};
+
+async function findKey(kek,keys){
+  for(const k of keys){
+    try{const p=await crypto.subtle.decrypt({name:'AES-GCM',iv:b64(k.iv)},kek,b64(k.blob));
+        return JSON.parse(new TextDecoder().decode(p));}catch(_){}
+  }
+  throw new Error('BADPW');
+}
+async function weekCode(msB64,mon){
+  const k=await crypto.subtle.importKey('raw',b64(msB64),{name:'HMAC',hash:'SHA-256'},false,['sign']);
+  const sig=new Uint8Array(await crypto.subtle.sign('HMAC',k,new TextEncoder().encode((LOCK_INFO.prefix||'HONGW|')+isoOf(mon))));
+  const n=((sig[0]<<24)>>>0)+(sig[1]<<16)+(sig[2]<<8)+sig[3];
+  return String(n%90000000+10000000);
+}
+async function getMeta(){
+  if(META) return META;
+  META=await (await fetch('exams.enc',{cache:'no-store'})).json();
+  return META;
+}
+async function unlock(pw,quiet){
+  const msg=$('lockMsg');
+  const say=(t,c)=>{if(!quiet||c==='bad'){msg.innerHTML=t;msg.style.color=c==='bad'?'var(--bad)':(c==='ok'?'var(--good)':'var(--sub)');}};
+  pw=String(pw||'').normalize('NFC').replace(/\s+/g,'');
+  if(!pw){say('암호나 코드를 넣어 주세요.','bad');return false;}
+  try{
+    say('여는 중…');
+    const blob=await getMeta();
+    const base=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveKey']);
+    const kek=await crypto.subtle.deriveKey({name:'PBKDF2',salt:b64(blob.kdf.salt),iterations:blob.kdf.iter,hash:'SHA-256'},
+      base,{name:'AES-GCM',length:256},false,['decrypt']);
+    const info=await findKey(kek,blob.keys);
+    const today=isoOf(new Date());
+    if(info.nbf&&today<info.nbf){const e=new Error('NOTYET');e.when=info.nbf;throw e;}
+    if(info.exp&&today>=info.exp){const e=new Error('EXPIRED');e.when=info.exp;throw e;}
+    LOCK_INFO=info;
+    const ck=await crypto.subtle.importKey('raw',b64(info.ck),{name:'AES-GCM'},false,['decrypt']);
+    const sealed=b64(blob.data);
+    const plain=await crypto.subtle.decrypt({name:'AES-GCM',iv:sealed.slice(0,12)},ck,sealed.slice(12));
+    const txt=await new Response(new Blob([plain]).stream().pipeThrough(new DecompressionStream('gzip'))).text();
+    EX=JSON.parse(txt).exams;
+    ENC_CK=ck; fillEnc();
+    try{ localStorage.setItem(LOCK_KEY,pw); if(!info.exp) localStorage.setItem(SHARED_KEY,pw); }catch(_){}
+    let extra='';
+    if(info.role==='teacher'&&info.ms){
+      const c=await weekCode(info.ms,mondayOf(new Date()));
+      extra=`<br><b style="color:var(--gold)">이번 주 학생 코드 — ${c.slice(0,4)} ${c.slice(4)}</b> <span style="color:var(--dim)">(선생님 암호로 열었을 때만 보여요)</span>`;
+    }
+    const n=EX.reduce((a,e)=>a+e.questions.length,0);
+    msg.innerHTML=`✅ 기출 ${EX.length}회 ${n}문항이 열렸습니다.${extra}`; msg.style.color='var(--good)';
+    $('lockPw').value=''; $('lockPw').style.display='none'; $('lockGo').style.display='none';
+    renderHome();
+    return true;
+  }catch(e){
+    const m=e&&e.message;
+    if(m==='EXPIRED')      say(`사용 기간이 끝난 코드입니다(${e.when}까지). 선생님께 이번 주 코드를 받으세요.`,'bad');
+    else if(m==='NOTYET')  say(`아직 쓸 수 없는 코드입니다. ${e.when}부터 쓸 수 있어요.`,'bad');
+    else                   say('암호가 맞지 않습니다.','bad');
+    try{localStorage.removeItem(LOCK_KEY);}catch(_){}      // 공용 키는 건드리지 않는다
+    return false;
+  }
+}
+$('lockGo').onclick=()=>unlock($('lockPw').value);
+$('lockPw').addEventListener('keydown',e=>{ if(e.key==='Enter'&&!e.isComposing) $('lockGo').click(); });
+
+/* ── 문제 그림: <img data-enc="이름.png"> → enc/이름.png.enc?b=<build> 를 받아 같은 CK 로 푼다 ── */
+function encImg(el){
+  const nm=el.getAttribute('data-enc'); if(!nm) return;
+  if(ENC_CACHE[nm]){el.src=ENC_CACHE[nm];return;}
+  if(!ENC_CK){el.classList.add('encwait');return;}
+  fetch('enc/'+encodeURIComponent(nm)+'.enc?b='+encodeURIComponent((META&&META.build)||''),{cache:'force-cache'})
+    .then(r=>{if(!r.ok)throw 0;return r.arrayBuffer();})
+    .then(buf=>{const u=new Uint8Array(buf);return crypto.subtle.decrypt({name:'AES-GCM',iv:u.slice(0,12)},ENC_CK,u.slice(12));})
+    .then(p=>{const url=URL.createObjectURL(new Blob([p],{type:'image/png'}));ENC_CACHE[nm]=url;el.src=url;el.classList.remove('encwait');})
+    .catch(()=>{el.classList.add('encfail');el.alt='그림을 열지 못했습니다 ('+nm+')';});
+}
+function fillEnc(root){(root||document).querySelectorAll('img[data-enc]:not([src])').forEach(encImg);}
+new MutationObserver(ms=>{for(const m of ms)for(const n of m.addedNodes){if(n.nodeType!==1)continue;
+  if(n.matches&&n.matches('img[data-enc]:not([src])'))encImg(n);else if(n.querySelectorAll)fillEnc(n);}})
+  .observe(document.documentElement,{childList:true,subtree:true});
+
+/* ═════════════ 홈 ═════════════ */
+function wrongSet(){try{return new Set(JSON.parse(localStorage.getItem(WRONG_KEY))||[]);}catch(_){return new Set();}}
+function saveWrong(s){try{localStorage.setItem(WRONG_KEY,JSON.stringify([...s]));}catch(_){}}
+const qid=(k,no)=>k+'#'+no;
+function bestKey(k){return '3dp_past_best_'+k;}
+
+function renderHome(){
+  const box=$('roundList'); box.innerHTML='';
+  const rounds=EX?EX.map(e=>({key:e.key,title:e.title,n:e.questions.length})):((META&&META.rounds)||[]);
+  if(!rounds.length){box.innerHTML='<div class="empty">회차 목록을 불러오는 중…</div>';}
+  rounds.forEach(r=>{
+    const best=localStorage.getItem(bestKey(r.key));
+    const d=document.createElement('div'); d.className='rd'+(EX?'':' locked');
+    d.innerHTML=`<h3>${esc(r.title)} <span class="pill">${r.n}문항</span>${best!==null?` <span class="pill ok">최고 ${best}점</span>`:''}</h3>
+      <div class="meta">${EX?'풀이 보기 → 연습 → 실전 순서를 권해요.':'🔒 위에서 잠금을 풀면 열립니다.'}</div>
+      <div class="row">
+        <button class="btn btn-ghost" data-act="study" data-k="${r.key}">📖 풀이 보기</button>
+        <button class="btn btn-ghost" data-act="practice" data-k="${r.key}">✏️ 연습</button>
+        <button class="btn btn-primary" data-act="exam" data-k="${r.key}">🧪 실전 60분</button>
+      </div>`;
+    box.appendChild(d);
+  });
+  document.querySelectorAll('[data-act]').forEach(b=>b.disabled=!EX);
+  $('mixCard').classList.toggle('locked',!EX); $('wrongCard').classList.toggle('locked',!EX);
+  const wn=wrongSet().size; $('wrongN').textContent=wn+'문항';
+  const wb=document.querySelector('[data-act="wrong"]'); if(wb) wb.disabled=!EX||!wn;
+}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-act]'); if(!b||b.disabled) return;
+  const k=b.dataset.k, act=b.dataset.act;
+  if(act==='study') openStudy(k);
+  else if(act==='practice') startSet(roundQs(k),{mode:'practice',key:k});
+  else if(act==='exam') startSet(roundQs(k),{mode:'exam',key:k,minutes:60});
+  else if(act==='mix20') startSet(pickMix(20),{mode:'exam',key:'mix'});
+  else if(act==='wrong') startSet(wrongQs(),{mode:'practice',key:'wrong'});
+});
+function roundOf(k){return EX.find(e=>e.key===k);}
+function roundQs(k){const e=roundOf(k);return e.questions.map(q=>Object.assign({_k:k,_t:e.title},q));}
+function wrongQs(){const w=wrongSet();const out=[];EX.forEach(e=>e.questions.forEach(q=>{if(w.has(qid(e.key,q.no)))out.push(Object.assign({_k:e.key,_t:e.title},q));}));return out;}
+
+/* ═════════════ 섞기 (CBT 회차 섞기 규약) ═════════════
+   · 수업용 링크(?fix=)면 기본 해제 — 기출 번호가 그대로라 "42번 보세요" 가 통한다.
+   · 켜면 FixOrder.seed 로 자체 mulberry32 를 만든다(다른 위젯의 난수 소비에 흔들리지 않게).
+   · 섞지 않는 문항: 보기가 그림 속(ci) · 지문/보기에 ①~④ · «모두 옳다» 류.
+   · 보기를 섞으면 해설·메모 속 ①~④ 도 같은 순열로 바꾼다.                                  */
+const fixMode=()=>!!(window.FixOrder&&window.FixOrder.on);
+function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+let RND=Math.random;
+function mixRnd(key){
+  if(fixMode()){let h=(window.FixOrder.seed>>>0)||1;for(const ch of String(key))h=Math.imul(h^ch.charCodeAt(0),16777619)>>>0;return mulberry32(h);}
+  return Math.random;
+}
+function shuffled(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(RND()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function mixable(q){
+  if(q.ci) return false;
+  if(/[①②③④]/.test(q.q+(q.c||[]).join(''))) return false;
+  if((q.c||[]).some(c=>/^(위|보기)?\s*(모두|전부)\s*(옳|맞|틀|해당)/.test(c))) return false;
+  return true;
+}
+function remapNums(t,ord){                // ord[새자리]=옛자리 → 글 속 옛 번호를 새 번호로
+  if(!t) return t;
+  const inv={}; ord.forEach((old,nw)=>inv[CIRC[old]]=CIRC[nw]);
+  return t.replace(/[①②③④]/g,m=>inv[m]||m);
+}
+function mixQ(q){
+  const ord=[0,1,2,3];
+  if(!mixable(q)) return Object.assign({},q,{_ord:ord});
+  const o=shuffled(ord);
+  return Object.assign({},q,{_ord:o, c:o.map(i=>q.c[i]), a:o.indexOf(q.a-1)+1, e:remapNums(q.e,o), note:remapNums(q.note,o)});
+}
+function pickMix(n){                       // 5회에서 고르게: 회차를 돌아가며 하나씩
+  RND=mixRnd('mix20');
+  const pools=EX.map(e=>shuffled(e.questions.map(q=>Object.assign({_k:e.key,_t:e.title},q))));
+  const out=[];let i=0;while(out.length<n&&pools.some(p=>p.length)){const p=pools[i%pools.length];if(p.length)out.push(p.pop());i++;}
+  return out;
+}
+
+/* ═════════════ 풀이 보기 (배우기) ═════════════ */
+function qHtml(q,opts){
+  opts=opts||{};
+  let h=`<div class="qtext">${esc(q.q)}</div>`;
+  if(q.box) h+=`<div class="qbx">${esc(q.box)}</div>`;
+  if(q.tbl) h+=`<table class="qtbl">${q.tbl.map(r=>'<tr>'+r.map(c=>`<td>${esc(c)}</td>`).join('')+'</tr>').join('')}</table>`;
+  if(q.img) h+=`<div class="qfig"><img data-enc="${esc(q.img)}" alt="문제 그림"></div>`;
+  if(q.note) h+=`<div class="qnote">📝 ${esc(q.note)}</div>`;
+  return h;
+}
+function openStudy(k){
+  const e=roundOf(k);
+  $('studyTitle').textContent='📖 '+e.title+' — 풀이 보기';
+  const box=$('studyList'); box.innerHTML='';
+  e.questions.forEach(q=>{
+    const d=document.createElement('div'); d.className='qbox';
+    d.innerHTML=`<div class="qmeta"><span class="qtag">${q.no}번</span></div>`+qHtml(q)+
+      `<div class="choices">${q.c.map((c,i)=>`<div class="ch${i===q.a-1?' good':''}"><span class="k">${CIRC[i]}</span><span>${esc(c)}${i===q.a-1?' <b style="color:var(--good)">← 정답</b>':''}</span></div>`).join('')}</div>`+
+      `<div class="explain on">${esc(q.e)}</div>`;
+    box.appendChild(d);
+  });
+  $('studyToPractice').onclick=()=>startSet(roundQs(k),{mode:'practice',key:k});
+  go('study');
+}
+
+/* ═════════════ 연습 · 실전 ═════════════
+   연습: 제출하면 바로 정답·해설·연출(콤보)  /  실전: 답만 고르고 마지막에 한 번 채점(정답·점수 감춤) */
+let timerId=null;
+function startSet(list,cfg){
+  if(!list.length){toast('풀 문제가 없어요.');return;}
+  const mix=$('mixChk').checked;
+  RND=mixRnd(cfg.key+'|'+cfg.mode);
+  let qs=mix?shuffled(list):list.slice();
+  qs=qs.map(q=>mix?mixQ(q):Object.assign({},q,{_ord:[0,1,2,3]}));
+  Q=Object.assign({list:qs,i:0,ans:new Array(qs.length),checked:new Array(qs.length),
+    combo:0,best:0,correct:0,start:Date.now(),done:false},cfg);
+  const exam=cfg.mode==='exam';
+  $('qComboWrap').style.display=exam?'none':'';
+  $('qTimerWrap').style.display=exam&&cfg.minutes?'':'none';
+  $('pal').style.display=exam?'grid':'none';
+  $('finishWrap').style.display=exam?'block':'none';
+  $('submitBtn').style.display=exam?'none':'';
+  clearInterval(timerId);
+  if(exam&&cfg.minutes){Q.deadline=Date.now()+cfg.minutes*60000;tick();timerId=setInterval(tick,1000);}
+  if(window.FX&&FX.reset) try{FX.reset();}catch(_){}
+  go('quiz'); render();
+}
+function tick(){
+  if(!Q||Q.done){clearInterval(timerId);return;}
+  const left=Math.max(0,Math.round((Q.deadline-Date.now())/1000));
+  $('qTimer').textContent=String(Math.floor(left/60)).padStart(2,'0')+':'+String(left%60).padStart(2,'0');
+  if(left<=0){clearInterval(timerId);toast('⏰ 시간이 끝났어요. 채점합니다.');finish();}
+}
+function setLabel(){
+  if(Q.key==='mix') return '5회 섞어 종합시험';
+  if(Q.key==='wrong') return '기출 오답 다시 풀기';
+  return roundOf(Q.key).title+(Q.mode==='exam'?' · 실전':' · 연습');
+}
+function render(){
+  const q=Q.list[Q.i], exam=Q.mode==='exam', chk=Q.checked[Q.i];
+  $('qTag').textContent=setLabel();
+  $('qIdx').textContent=Q.i+1; $('qTot').textContent=Q.list.length;
+  $('qCombo').textContent=Q.combo;
+  $('qBar').style.width=((Q.i+(chk?1:0))/Q.list.length*100)+'%';
+  const origin=(Q.key==='mix'||Q.key==='wrong'||$('mixChk').checked)?` <span style="font-size:12px;color:var(--dim)">(${esc(q._k)} · ${q.no}번)</span>`:'';
+  $('qBody').innerHTML=`<div style="font-size:13px;color:var(--sub);margin-bottom:4px">${Q.i+1}번${origin}</div>`+qHtml(q)+
+    `<div class="choices">${q.c.map((c,i)=>`<button class="ch" data-i="${i}"><span class="k">${CIRC[i]}</span><span>${esc(c)}</span></button>`).join('')}</div>`;
+  const sel=Q.ans[Q.i];
+  document.querySelectorAll('#qBody .ch').forEach(b=>{
+    const i=+b.dataset.i;
+    if(sel===i) b.classList.add('sel');
+    if(!exam&&chk){ b.disabled=true; if(i===q.a-1)b.classList.add('good'); else if(i===sel)b.classList.add('bad'); }
+    b.onclick=()=>pick(i);
+  });
+  const ex=$('qExplain');
+  if(!exam&&chk){ex.textContent=(sel===q.a-1?'✅ 정답! ':'❌ 정답은 '+CIRC[q.a-1]+' — ')+'\n'+q.e;ex.classList.add('on');}
+  else{ex.textContent='';ex.classList.remove('on');}
+  $('prevBtn').disabled=Q.i===0;
+  $('nextBtn').textContent=Q.i===Q.list.length-1?(exam?'마지막 문제':'결과 보기 →'):'다음 →';
+  $('nextBtn').disabled=exam&&Q.i===Q.list.length-1;
+  $('submitBtn').disabled=chk||sel===undefined;
+  $('submitBtn').style.display=exam||chk?'none':'';
+  if(exam) renderPal();
+}
+function renderPal(){
+  $('pal').innerHTML=Q.list.map((_,i)=>`<button class="${Q.ans[i]!==undefined?'done':''}${i===Q.i?' cur':''}" data-j="${i}">${i+1}</button>`).join('');
+  $('pal').querySelectorAll('button').forEach(b=>b.onclick=()=>{Q.i=+b.dataset.j;render();});
+}
+function pick(i){
+  if(Q.done) return;
+  if(Q.mode!=='exam'&&Q.checked[Q.i]) return;
+  Q.ans[Q.i]=i; render();
+}
+function check(){                         // 연습: 한 문제 채점(한 번만)
+  const q=Q.list[Q.i], sel=Q.ans[Q.i];
+  if(sel===undefined||Q.checked[Q.i]) return;
+  Q.checked[Q.i]=true;
+  const ok=sel===q.a-1, w=wrongSet(), id=qid(q._k,q.no);
+  if(ok){Q.correct++;Q.combo++;Q.best=Math.max(Q.best,Q.combo);w.delete(id);}
+  else{Q.combo=0;w.add(id);}
+  saveWrong(w);
+  render();
+  const card=$('qCard');
+  if(window.FX){try{ if(ok){FX.burst(card);FX.punch(card);if(Q.combo>=3)FX.sound&&FX.sound('combo');else FX.sound&&FX.sound('ok');}
+                     else{FX.shake(card);FX.flash&&FX.flash('rgba(251,113,133,.25)');FX.sound&&FX.sound('no');} }catch(_){}}
+}
+$('submitBtn').onclick=check;
+$('prevBtn').onclick=()=>{if(Q.i>0){Q.i--;render();}};
+$('nextBtn').onclick=()=>{
+  if(Q.mode!=='exam'&&!Q.checked[Q.i]&&Q.ans[Q.i]===undefined&&!confirm('이 문제를 건너뛸까요?')) return;
+  if(Q.i<Q.list.length-1){Q.i++;render();}
+  else if(Q.mode!=='exam') finish();
+};
+$('finishBtn').onclick=()=>{
+  const blank=Q.list.length-Q.ans.filter(x=>x!==undefined).length;
+  if(!confirm(blank?`아직 안 푼 문제가 ${blank}개 있어요. 그래도 제출할까요? (안 푼 문제는 틀린 것으로 채점)`:'답안을 제출하고 채점할까요? 제출 뒤에는 고칠 수 없어요.')) return;
+  finish();
+};
+$('quitBtn').onclick=()=>{
+  if(Q&&Q.mode==='exam'&&!Q.done&&!confirm('시험을 그만두면 이번 답안은 채점되지 않아요. 정말 나갈까요?')) return;
+  clearInterval(timerId); go('home');
+};
+
+/* ═════════════ 채점 · 결과 · 오답노트 · 제출 ═════════════ */
+let lastResult=null;
+function finish(){
+  if(Q.done) return; Q.done=true; clearInterval(timerId);
+  const exam=Q.mode==='exam', n=Q.list.length;
+  let c=0; const w=wrongSet();
+  Q.list.forEach((q,i)=>{
+    const ok=Q.ans[i]===q.a-1; if(ok)c++;
+    if(exam){ const id=qid(q._k,q.no); if(ok) w.delete(id); else w.add(id); }   // 실전은 끝난 뒤 한 번에 반영
+  });
+  if(exam) saveWrong(w);
+  const pct=n?Math.round(c/n*100):0, pass=pct>=60;
+  if(Q.key!=='mix'&&Q.key!=='wrong'&&exam){
+    const k=bestKey(Q.key), b=+localStorage.getItem(k)||0; if(pct>b) localStorage.setItem(k,pct);
+  }
+  $('rEmoji').textContent=pct>=90?'🏆':pct>=60?'🎉':pct>=40?'💪':'🌱';
+  $('rScore').textContent=`${c} / ${n}  (${pct}점)`;
+  $('rPass').textContent=pass?'✅ 합격선(60점) 통과!':'⏳ 합격선 60점까지 '+(60-pct)+'점';
+  $('rPass').style.color=pass?'var(--good)':'var(--gold)';
+  $('rMsg').textContent=exam?'틀린 문제는 아래 오답노트에서 확인하고, 📕 기출 오답 다시 풀기로 복습하세요.'
+                             :`최고 콤보 ${Q.best} · 틀린 문제는 📕 기출 오답에 모였어요.`;
+  const mode=submitMode();
+  $('rRank').innerHTML='';
+  if(window.Rank){try{const rk=Rank.award(pct,{mode});if(Rank.resultBox)$('rRank').innerHTML=Rank.resultBox(rk)||'';
+    if(rk&&rk.tierUp&&window.FX)FX.banner({icon:rk.tierAfter.icon,title:rk.tierAfter.name+' 승급!',sub:rk.after+' RP',stars:3});}catch(_){}}
+  if(window.FX&&FX.banner){try{FX.banner({title:pass?'합격선 통과!':'완주!',sub:`${c} / ${n} 정답 · ${pct}점`,
+    stars:pct>=90?3:pct>=60?2:pct>=40?1:0});}catch(_){}}
+  renderReview();
+  mountSubmit(pct,c,n,mode);
+  go('result');
+}
+function renderReview(){
+  const box=$('review'); box.innerHTML='';
+  const wr=Q.list.map((q,i)=>({q,i,ch:Q.ans[i]})).filter(x=>x.ch!==x.q.a-1);
+  if(!wr.length){box.innerHTML='<div class="empty">🎯 전부 맞혔어요! 오답이 없습니다.</div>';return;}
+  box.innerHTML=`<div class="sec">📕 오답노트 — 틀린 ${wr.length}문항</div>`;
+  wr.forEach(({q,i,ch})=>{
+    const d=document.createElement('div'); d.className='qbox'; d.style.marginBottom='12px';
+    d.innerHTML=`<div class="qmeta"><span class="qtag">${i+1}번 · ${esc(q._t)} ${q.no}번</span></div>`+qHtml(q)+
+      `<div class="ansline bad">✗ 내가 고른 답 &nbsp;<b>${ch===undefined?'(안 풂)':CIRC[ch]+' '+esc(q.c[ch])}</b></div>`+
+      `<div class="ansline good">✓ 정답 &nbsp;<b>${CIRC[q.a-1]} ${esc(q.c[q.a-1])}</b></div>`+
+      `<div class="explain on">${esc(q.e)}</div>`;
+    box.appendChild(d);
+  });
+}
+function submitMode(){
+  if(Q.key==='mix') return '3D프린터운용기능사 — 기출 종합시험(5회 섞어 20문항)';
+  if(Q.key==='wrong') return '3D프린터운용기능사 — 기출 오답 다시 풀기';
+  return '3D프린터운용기능사 — 기출 '+roundOf(Q.key).title.replace(' 기출문제','')+(Q.mode==='exam'?' 실전':' 연습');
+}
+const shortTxt=(t,l)=>{t=String(t==null?'':t);return t.length>l?t.slice(0,l-1)+'…':t;};
+function mountSubmit(pct,c,n,mode){
+  lastResult={mode,score:pct,correct:c,total:n,
+    wrong:Q.list.map((q,i)=>({q,i,ch:Q.ans[i]})).filter(x=>x.ch!==x.q.a-1)
+      .map(({q,i,ch})=>`${i+1}번(${q._k} ${q.no}번) · ${ch===undefined?'안 풂':shortTxt(q.c[ch],14)}→${shortTxt(q.c[q.a-1],14)}`),
+    durationSec:Math.round((Date.now()-Q.start)/1000)};
+  const anchor=$('rSubmitAnchor');
+  if(!(window.ResultCollector&&ResultCollector.attach)) return;
+  const btn=ResultCollector.attach(anchor,()=>lastResult,{id:'rcBtn',className:'btn btn-primary',mode,
+    extra:[Q.mode==='exam'?'기출 회차 실전 응시':'기출 문제 연습']});
+  if(btn) btn.style.width='100%';
+}
+
+/* ═════════════ 시작 ═════════════ */
+if(fixMode()){ $('mixChk').checked=false; $('mixHint').style.display=''; }
+getMeta().then(m=>{ $('lockN').textContent=m.rounds.length+'회 '+m.n+'문항'; renderHome(); })
+  .catch(()=>{ $('lockN').textContent='(준비 중)'; renderHome(); });
+(function(){try{
+  const a=localStorage.getItem(LOCK_KEY), b=localStorage.getItem(SHARED_KEY), t=[];
+  if(a)t.push(a); if(b&&b!==a)t.push(b);
+  (function next(i){ if(i>=t.length)return; unlock(t[i],true).then(ok=>{ if(!ok)next(i+1); }); })(0);
+}catch(_){}})();
+renderHome();
+</script>
+<script src="https://hongyul67-cpu.github.io/links/reset.js"></script>
+<script src="https://hongyul67-cpu.github.io/links/backbar.js"></script>
+<script src="https://hongyul67-cpu.github.io/links/chalk.js"></script>
+</body>
+</html>

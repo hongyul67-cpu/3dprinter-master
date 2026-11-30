@@ -247,6 +247,10 @@
         <div class="ic">🧪</div><h3>종합시험 (20문항)</h3>
         <p>실전처럼 20문항. 푸는 동안에는 정답·해설·점수를 알려주지 않고, 끝나면 <b>오답노트</b>와 함께 채점해 줘요.</p>
       </div>
+      <div class="mode" onclick="location.href='past.html'">
+        <div class="ic">📜</div><h3>기출 CBT <small style="opacity:.7">(5회 300문항 · 🔒코드)</small></h3>
+        <p>교재에 실린 실제 기출 2018~2021 5회. <b>풀이 보기 → 연습 → 60분 실전</b> 순서로 풀어요. 선생님 코드가 있어야 열려요.</p>
+      </div>
       <div class="mode" onclick="openBoard()">
         <div class="ic">📽️</div><h3>수업 슬라이드 열기 <small style="opacity:.7">(선생님용)</small></h3>
         <p>교실 앞에 띄우는 화면. <b>요점 → 발문 → 퀴즈 → 정답</b> 순서로 하나씩 열어요.</p>
@@ -1121,7 +1125,7 @@ function mountSubmit(pct,c,n){
 function renderWrong(){
   const box=document.getElementById('wrongList');
   if(!ST.wrong.length){
-    box.innerHTML='<div class="empty">🗒️ 아직 오답이 없어요!<br>기출 도전에서 문제를 풀면 틀린 문제가 여기 모입니다.</div>';
+    box.innerHTML='<div class="empty">🗒️ 아직 오답이 없어요!<br>연습 문제나 종합시험에서 문제를 풀면 틀린 문제가 여기 모입니다.</div>';
     return;
   }
   box.innerHTML=`<div class="row" style="margin:4px 0 12px">
@@ -1174,5 +1178,6 @@ hud();
 <!-- 공용 기록 초기화 (교실 공용 PC용) -->
 <script src="https://hongyul67-cpu.github.io/links/reset.js"></script>
 <script src="https://hongyul67-cpu.github.io/links/backbar.js"></script>
+<script src="https://hongyul67-cpu.github.io/links/chalk.js"></script>
 </body>
 </html>
