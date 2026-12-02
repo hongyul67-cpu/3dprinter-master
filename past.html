@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <!-- 수업용 「모두 같은 문제」 — ?fix=1 로 열면 문제·보기 순서가 고정됩니다 -->
 <script src="https://hongyul67-cpu.github.io/links/fixorder.js"></script>
+<script src="https://hongyul67-cpu.github.io/links/print-exam.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>📜 3D프린터운용기능사 기출 CBT — 3D프린터 마스터</title>
 <meta name="robots" content="noindex">
@@ -146,6 +147,7 @@
 
     <div class="sec">회차별 기출</div>
     <div class="rounds" id="roundList"></div>
+    <div id="pePrint"></div>
 
     <div class="sec">섞어서 풀기</div>
     <div class="rounds">
@@ -352,6 +354,7 @@ function renderHome(){
   $('mixCard').classList.toggle('locked',!EX); $('wrongCard').classList.toggle('locked',!EX);
   const wn=wrongSet().size; $('wrongN').textContent=wn+'문항';
   const wb=document.querySelector('[data-act="wrong"]'); if(wb) wb.disabled=!EX||!wn;
+  if(window.PrintExam) PrintExam.refresh();
 }
 document.addEventListener('click',e=>{
   const b=e.target.closest('[data-act]'); if(!b||b.disabled) return;
@@ -413,6 +416,30 @@ function qHtml(q,opts){
   if(q.note) h+=`<div class="qnote">📝 ${esc(q.note)}</div>`;
   return h;
 }
+
+/* ═════════════ 교사용 시험지 PDF (links/print-exam.js) ═════════════
+   교사 암호로 열었을 때만 단추가 보인다. 순서는 기출 번호 그대로(섞지 않음).
+   문제 속 그림(<img data-enc>)은 화면과 같은 enc/ 암호문을 CK 로 풀어 넘긴다. */
+function encImgUrl(nm){
+  if(!nm||!ENC_CK) return Promise.resolve('');
+  if(ENC_CACHE[nm]) return Promise.resolve(ENC_CACHE[nm]);
+  return fetch('enc/'+encodeURIComponent(nm)+'.enc?b='+encodeURIComponent((META&&META.build)||''),{cache:'force-cache'})
+    .then(r=>{if(!r.ok)throw 0;return r.arrayBuffer();})
+    .then(buf=>{const u=new Uint8Array(buf);return crypto.subtle.decrypt({name:'AES-GCM',iv:u.slice(0,12)},ENC_CK,u.slice(12));})
+    .then(p=>{const url=URL.createObjectURL(new Blob([p],{type:'image/png'}));ENC_CACHE[nm]=url;return url;});
+}
+if(window.PrintExam) PrintExam.attach({
+  tool:'3D프린터운용기능사 필기', mount:'#pePrint',
+  isTeacher:()=>!!(LOCK_INFO&&LOCK_INFO.role==='teacher'),
+  sets:()=>(EX||[]).map(e=>({id:e.key, title:e.title, group:'📜 기출문제',
+    items:e.questions.map(q=>({q:qHtml(q), o:(q.c||[]).map(esc), a:q.a-1,
+      e:esc(q.e||'').replace(/\n/g,'<br>')}))})),
+  img:it=>encImgUrl(it.img),
+  css:'.qtext{white-space:pre-line}.qbx{white-space:pre-line;border:1px solid #555;padding:4px 7px;margin:4px 0}'+
+    '.qtbl{border-collapse:collapse;margin:4px 0;font-size:.92em}.qtbl td{border:1px solid #555;padding:2px 5px;text-align:center}'+
+    '.qnote{font-size:.9em;margin:2px 0}.qfig{text-align:center;margin:4px 0}.qfig img{max-width:100%;max-height:60mm}'
+});
+
 function openStudy(k){
   const e=roundOf(k);
   $('studyTitle').textContent='📖 '+e.title+' — 풀이 보기';
