@@ -251,12 +251,17 @@ function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clear
    exams.enc = 본문을 내용키(CK)로 한 번 암호화 + CK 를 암호마다 감싼 keys[] (교사용 1 + 주간 코드 260)
    모든 키가 같은 salt 라 PBKDF2 는 1회. 기간(nbf/exp)은 암호문 안에 있어 화면을 고쳐도 못 넘긴다.
    저장 키: 이 도구 것 → 공용(hong_pw_v1) 순서로 조용히 시도. 실패해도 공용 키는 지우지 않는다. */
-const LOCK_KEY='3dp_pw_v1', SHARED_KEY='hong_pw_v1';
+const LOCK_KEY='3dp_pw_v1', SHARED_KEY='hong_pw_v1', SEM_KEY='hong_sem_v1';   // SEM_KEY 학기 교사 코드 — 도구 공용(학기 끝나면 저절로 안 맞음)
 const b64=x=>Uint8Array.from(atob(x),c=>c.charCodeAt(0));
 const isoOf=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 const mondayOf=d=>{const x=new Date(d);x.setDate(x.getDate()-((x.getDay()+6)%7));x.setHours(0,0,0,0);return x;};
 let LOCK_INFO=null, ENC_CK=null;
-window.__weekCodeNow=()=>(LOCK_INFO&&LOCK_INFO.role==='teacher'&&LOCK_INFO.ms)?weekCode(LOCK_INFO.ms,mondayOf(new Date())):Promise.resolve(null);   // 결과 화면(공용 cbt-exam.js)에 「이번 주 학생 코드」 한 줄 — 교사로 열었을 때만 8자리, 아니면 null
+/* 교사 — 마스터 암호(시크릿 ms) 또는 학기 교사 코드(시크릿 대신 그 학기 학생 코드 표 codes) */
+const isTeacherInfo=i=>!!(i&&i.role==='teacher'&&(i.ms||i.codes));
+const weekNow=()=>{ if(!isTeacherInfo(LOCK_INFO)) return Promise.resolve(null); const mon=mondayOf(new Date());
+  return LOCK_INFO.ms?weekCode(LOCK_INFO.ms,mon):Promise.resolve(LOCK_INFO.codes[isoOf(mon)]||null); };
+const semNote=()=>LOCK_INFO&&LOCK_INFO.sem?LOCK_INFO.sem+'학기 교사 코드로 열림':'선생님 암호로 열었을 때만 보여요';
+window.__weekCodeNow=weekNow;   // 결과 화면(공용 cbt-exam.js)에 「이번 주 학생 코드」 한 줄 — 교사로 열었을 때만 8자리, 아니면 null
 const ENC_CACHE={};
 
 async function findKey(kek,keys){
@@ -299,11 +304,12 @@ async function unlock(pw,quiet){
     const txt=await new Response(new Blob([plain]).stream().pipeThrough(new DecompressionStream('gzip'))).text();
     EX=JSON.parse(txt).exams;
     ENC_CK=ck; fillEnc();
-    try{ localStorage.setItem(LOCK_KEY,pw); if(!info.exp) localStorage.setItem(SHARED_KEY,pw); }catch(_){}
+    try{ localStorage.setItem(LOCK_KEY,pw); if(!info.exp) localStorage.setItem(SHARED_KEY,pw);
+         else if(info.role==='teacher'&&info.sem) localStorage.setItem(SEM_KEY,pw); }catch(_){}   // 학기 교사 코드는 따로 — 한 번 넣으면 그 학기 동안 모든 도구가 교사로
     let extra='';
-    if(info.role==='teacher'&&info.ms){
-      const c=await weekCode(info.ms,mondayOf(new Date()));
-      extra=`<br><b style="color:var(--gold)">이번 주 학생 코드 — ${c.slice(0,4)} ${c.slice(4)}</b> <span style="color:var(--dim)">(선생님 암호로 열었을 때만 보여요)</span>`;
+    if(isTeacherInfo(info)){
+      const c=await weekNow();
+      extra=`<br><b style="color:var(--gold)">이번 주 학생 코드 — ${c?c.slice(0,4)+' '+c.slice(4):'–'}</b> <span style="color:var(--dim)">(${semNote()})</span>`;
     }
     const n=EX.reduce((a,e)=>a+e.questions.length,0);
     msg.innerHTML=`✅ 기출 ${EX.length}회 ${n}문항이 열렸습니다.${extra}`; msg.style.color='var(--good)';
@@ -316,6 +322,7 @@ async function unlock(pw,quiet){
     else if(m==='NOTYET')  say(`아직 쓸 수 없는 코드입니다. ${e.when}부터 쓸 수 있어요.`,'bad');
     else                   say('암호가 맞지 않습니다.','bad');
     try{localStorage.removeItem(LOCK_KEY);}catch(_){}      // 공용 키는 건드리지 않는다
+    try{ if(m==='EXPIRED'&&localStorage.getItem(SEM_KEY)===pw) localStorage.removeItem(SEM_KEY); }catch(_){}   // 끝난 학기 교사 코드는 어느 도구에서나 끝난 것
     return false;
   }
 }
@@ -620,11 +627,11 @@ function homeNew(){
          }},
     modes, sections:secs,
     teacher: isT ? {
-      html:(LOCK_INFO.ms?'<div class="ch-note" id="chWeek" style="margin:0 0 10px">🔑 이번 주 학생 코드 계산 중…</div>':''),
+      html:(isTeacherInfo(LOCK_INFO)?'<div class="ch-note" id="chWeek" style="margin:0 0 10px">🔑 이번 주 학생 코드 계산 중…</div>':''),
       nodes:[pe],
       after(el){
-        if(LOCK_INFO.ms) weekCode(LOCK_INFO.ms,mondayOf(new Date())).then(c=>{const w=el.querySelector('#chWeek');
-          if(w) w.innerHTML=`🔑 이번 주 학생 코드 — <b>${c.slice(0,4)} ${c.slice(4)}</b> (선생님 암호로 열었을 때만 보여요)`;}).catch(()=>{});
+        if(isTeacherInfo(LOCK_INFO)) weekNow().then(c=>{const w=el.querySelector('#chWeek');
+          if(w) w.innerHTML=`🔑 이번 주 학생 코드 — <b>${c?c.slice(0,4)+' '+c.slice(4):'–'}</b> (${semNote()})`;}).catch(()=>{});
       }} : null,
     foot:'문항 출처: 3D프린터운용기능사 교재 PART 09 「최신기출문제」 · 수업용으로만 씁니다.<br>'+
       '교재 원문의 인쇄 오류는 고치지 않고 문항 아래 📝 메모로 알려 줍니다.'
@@ -775,8 +782,7 @@ if(fixMode()){ $('mixChk').checked=false; $('mixHint').style.display=''; }
 getMeta().then(m=>{ const n=$('lockN'); if(n) n.textContent=m.rounds.length+'회 '+m.n+'문항'; renderHome(); })
   .catch(()=>{ const n=$('lockN'); if(n) n.textContent='(준비 중)'; renderHome(); });
 (function(){try{
-  const a=localStorage.getItem(LOCK_KEY), b=localStorage.getItem(SHARED_KEY), t=[];
-  if(a)t.push(a); if(b&&b!==a)t.push(b);
+  const t=[]; [LOCK_KEY,SHARED_KEY,SEM_KEY].forEach(k=>{const v=localStorage.getItem(k); if(v&&t.indexOf(v)<0)t.push(v);});
   (function next(i){ if(i>=t.length)return; unlock(t[i],true).then(ok=>{ if(!ok)next(i+1); }); })(0);
 }catch(_){}})();
 renderHome();
