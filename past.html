@@ -256,6 +256,7 @@ const b64=x=>Uint8Array.from(atob(x),c=>c.charCodeAt(0));
 const isoOf=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 const mondayOf=d=>{const x=new Date(d);x.setDate(x.getDate()-((x.getDay()+6)%7));x.setHours(0,0,0,0);return x;};
 let LOCK_INFO=null, ENC_CK=null;
+window.__weekCodeNow=()=>(LOCK_INFO&&LOCK_INFO.role==='teacher'&&LOCK_INFO.ms)?weekCode(LOCK_INFO.ms,mondayOf(new Date())):Promise.resolve(null);   // 결과 화면(공용 cbt-exam.js)에 「이번 주 학생 코드」 한 줄 — 교사로 열었을 때만 8자리, 아니면 null
 const ENC_CACHE={};
 
 async function findKey(kek,keys){
