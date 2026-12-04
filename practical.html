@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>3D프린터 마스터 — 실기 공개도면</title>
+<!-- 수업용 「모두 같은 문제」(?fix=1) — 다른 공용 스크립트보다 먼저 -->
+<script src="https://hongyul67-cpu.github.io/links/fixorder.js"></script>
+<style>
+  :root{
+    --bg:#f5f6f8; --card:#fff; --line:#e2e5ea; --tx:#1c2430; --dim:#6b7684;
+    --pri:#2563eb; --ok:#12a150; --no:#e5484d; --warn:#f5a524; --p1:#dbeafe; --p2:#ffedd5;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--tx);
+       font:15px/1.65 "Pretendard","맑은 고딕",system-ui,sans-serif;word-break:keep-all}
+  .wrap{max-width:960px;margin:0 auto;padding:16px 14px 130px}
+  header{display:flex;align-items:baseline;gap:10px;margin:6px 0 12px;flex-wrap:wrap}
+  header h1{font-size:20px;margin:0;font-weight:800}
+  header .sub{color:var(--dim);font-size:13px}
+  header a{margin-left:auto;font-size:13px;font-weight:700;color:var(--pri);text-decoration:none}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:12px}
+  .card h3{margin:0 0 8px;font-size:16px}
+  .btn{border:1px solid var(--line);background:var(--card);border-radius:10px;padding:10px 16px;
+       font-weight:700;cursor:pointer;font-size:14px;color:var(--tx)}
+  .btn-primary{background:var(--pri);border-color:var(--pri);color:#fff}
+  .btn:disabled{opacity:.45;cursor:default}
+  .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+  .muted{color:var(--dim);font-size:13px}
+  .pill{display:inline-block;background:#eef1f5;border-radius:99px;padding:2px 10px;font-size:12px;font-weight:700;color:var(--dim)}
+  .pill.ok{background:#eafaf1;color:#0d7a3c}
+  .pill.mv{background:#f3eefe;color:#6d28d9}
+  .chip{display:inline-block;background:#eef4ff;color:#1d4ed8;border-radius:6px;padding:1px 7px;font-weight:700;font-size:12.5px;margin-right:4px;white-space:nowrap}
+  code{background:#f1f3f6;border-radius:5px;padding:0 5px;font-size:13px}
+  ul.tight,ol.tight{margin:6px 0;padding-left:22px} ul.tight li,ol.tight li{margin:3px 0}
+  details.exam summary{cursor:pointer;font-weight:800;font-size:16px}
+  details.exam h4{margin:14px 0 4px;font-size:15px}
+  .lead{font-size:14px;color:#334}
+
+  .homegrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px}
+  .tcard{border:1px solid var(--line);border-radius:14px;background:var(--card);padding:14px}
+  .tcard .no{font-weight:900;font-size:17px}
+  .tcard .nm{font-weight:700;margin:2px 0 6px}
+  .tcard .btn{padding:8px 12px;font-size:13.5px}
+  .tcard.todo{background:#fafbfc;border-style:dashed;color:var(--dim)}
+
+  .pager{display:flex;gap:4px;flex-wrap:wrap;margin:0 0 10px}
+  .pager button{min-width:32px;height:30px;border-radius:8px;border:1px solid var(--line);background:var(--card);
+                font-weight:800;cursor:pointer;color:var(--dim);font-size:12.5px;padding:0 8px}
+  .pager button.on{background:var(--pri);border-color:var(--pri);color:#fff}
+  .pg h2{font-size:18px;margin:0 0 10px}
+  .figwrap{margin:10px 0}
+  table.cmp{width:100%;border-collapse:collapse;margin:10px 0;font-size:13.5px}
+  table.cmp th,table.cmp td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+  table.cmp th{background:#f2f5fa;white-space:nowrap}
+  .tblwrap{overflow-x:auto}
+  .tip{background:#fffaf0;border-left:3px solid var(--warn);border-radius:0 8px 8px 0;padding:9px 13px;margin:10px 0;font-size:14px}
+  .good{background:#effaf3;border-left:3px solid var(--ok);border-radius:0 8px 8px 0;padding:9px 13px;margin:10px 0;font-size:14px}
+  .navrow{display:flex;justify-content:space-between;gap:8px;margin-top:14px}
+  ol.steps{padding-left:24px;margin:8px 0} ol.steps li{margin:5px 0}
+
+  .qnum{color:var(--dim);font-size:13px;font-weight:700}
+  .qtext{font-size:17px;font-weight:700;margin:6px 0 12px;line-height:1.5}
+  .choice{display:block;width:100%;text-align:left;border:1px solid var(--line);background:var(--card);
+          border-radius:10px;padding:12px 14px;margin-bottom:8px;cursor:pointer;font-size:15px;color:var(--tx)}
+  .choice:hover:not(:disabled){border-color:var(--pri)}
+  .choice.correct{border-color:var(--ok);background:#eafaf1}
+  .choice.wrong{border-color:var(--no);background:#fdeeee}
+  .numrow{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+  .numrow input{width:120px;font-size:18px;padding:9px 10px;border:1px solid var(--line);border-radius:10px}
+  .numrow input.correct{border-color:var(--ok);background:#eafaf1}
+  .numrow input.wrong{border-color:var(--no);background:#fdeeee}
+  .ordpool,.ordpick{display:flex;flex-direction:column;gap:6px;margin:6px 0}
+  .ordpick{min-height:40px;border:1px dashed var(--line);border-radius:10px;padding:6px}
+  .ordbtn{text-align:left;border:1px solid var(--line);background:#fff;border-radius:10px;padding:10px 12px;font-size:14.5px;cursor:pointer;color:var(--tx)}
+  .ordbtn:disabled{opacity:.35;cursor:default}
+  .ordpick .it{border-radius:10px;padding:9px 12px;background:#eef4ff;font-size:14.5px}
+  .ordpick .it.ok{background:#eafaf1} .ordpick .it.no{background:#fdeeee}
+  .explain{background:#f8fafc;border-left:3px solid var(--pri);border-radius:0 8px 8px 0;padding:10px 14px;margin-top:10px;color:#334}
+  .progress{height:8px;background:#e8ebf0;border-radius:99px;overflow:hidden;margin:10px 0 16px}
+  .progress > i{display:block;height:100%;background:var(--pri);width:0;transition:width .25s}
+  .score{font-size:34px;font-weight:900;letter-spacing:-1px}
+  @media (max-width:520px){ .card{padding:14px 13px} .qtext{font-size:16px} }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>🏭 3D프린터 실기 공개도면</h1>
+    <span class="sub" id="hdSub"></span>
+    <a href="index.html">← 3D프린터 마스터</a>
+  </header>
+  <div id="view"></div>
+</div>
+
+<!-- 그림 도구(links 공용) → 틀 · 01~03(prac-data.js) → 그림(prac-figs.js) -->
+<script src="https://hongyul67-cpu.github.io/links/fig.js"></script>
+<script src="prac-data.js"></script>
+<script src="prac-figs.js"></script>
+<!-- 상자 G 는 이 아래에 <script src="prac-d2.js"></script>, 상자 H 는 <script src="prac-d3.js"></script> 를 한 줄씩 더한다 -->
+<script>
+/* ══════════════════════════════════════════════════════════════
+   3D프린터 마스터 — 실기 공개도면 화면 (상자 F · 2026-12-04)
+   첫 화면 : 🧾 시험 안내 → 📖 공통 배우기 → 🎯 공통 테스트 → 🧩 공개도면 고르기
+   도면마다 : 📖 배우기(정답 다 보여 줌) → 🎯 테스트(치수 찾기 · 어느 명령? · 순서 맞추기 · 조립 공차 · 슬라이서 판단, 채점 1회)
+   자료는 prac-data.js(틀 · 01~03) · prac-d2.js(04~15) · prac-d3.js(16~27), 그림은 prac-figs.js.
+   바로가기 : practical.html?only=d02 (그 도면만) · ?only=common (공통 배우기만)
+   ══════════════════════════════════════════════════════════════ */
+'use strict';
+
+var CFG = { storeKey: 'p3d-practical_v1', tool: '3D프린터 마스터' };
+var $ = function (s) { return document.querySelector(s); };
+var el = function (h) { var d = document.createElement('div'); d.innerHTML = h.trim(); return d.firstElementChild; };
+var plain = function (s) { return String(s).replace(/<[^>]+>/g, ''); };
+function shuffle(a) { return a.map(function (v) { return [Math.random(), v]; }).sort(function (x, y) { return x[0] - y[0]; }).map(function (v) { return v[1]; }); }
+function pick(a, k) { return shuffle(a).slice(0, k); }
+
+var ST = (function () { try { return Object.assign({ best: {}, learned: {} }, JSON.parse(localStorage.getItem(CFG.storeKey) || '{}')); } catch (e) { return { best: {}, learned: {} }; } }());
+function save() { try { localStorage.setItem(CFG.storeKey, JSON.stringify(ST)); } catch (e) {} }
+
+var ONLY = (location.search.match(/[?&]only=(d\d+|common)/) || [])[1] || null;
+var VIEW = 'home', lastResult = null;
+
+/* 뒤로 단추(links/backbar.js) — 안쪽 화면에서는 실기 첫 화면으로 */
+window.BACKBAR_HOME = function () { goHome(); };
+window.BACKBAR_ATHOME = function () { return VIEW === 'home'; };
+
+var FIGX = window.FIG || { figure: function () { return ''; }, gallery: function () { return ''; }, has: function () { return false; } };
+function figHTML(key, o) { return key && FIGX.has(key) ? '<div class="figwrap">' + FIGX.figure(key, o) + '</div>' : ''; }
+function figsHTML(keys) { keys = [].concat(keys || []).filter(function (k) { return FIGX.has(k); }); return keys.length ? '<div class="figwrap">' + FIGX.gallery(keys) + '</div>' : ''; }
+
+/* ══ 첫 화면 ════════════════════════════════════════════════ */
+function goHome() { VIEW = 'home'; render(); }
+function render() {
+  var v = $('#view'); v.innerHTML = ''; window.scrollTo(0, 0);
+  var L = PRAC3D.list;
+  $('#hdSub').textContent = '공개도면 ' + L.length + '형 준비 · 2026 공개문제(27형) 기준';
+  if (ONLY === 'common') { openCommon(0); return; }
+  if (ONLY && PRAC3D.byId[ONLY]) {
+    var d = PRAC3D.byId[ONLY];
+    v.appendChild(el('<div class="card"><div class="muted">바로가기 — 이 도면만 보고 있어요. <a href="practical.html">실기 첫 화면 →</a></div></div>'));
+    v.appendChild(drawingCard(d));
+    return;
+  }
+
+  /* 1. 시험 안내 */
+  var E = PRAC3D.exam;
+  var ex = el('<div class="card"><details class="exam"><summary>🧾 시험 안내 — 무엇을 하고, 무엇이 실격인가</summary>' + examHTML() + '</details>' +
+    '<div class="muted" style="margin-top:6px">' + E.total + '</div></div>');
+  v.appendChild(ex);
+
+  /* 2. 공통 배우기 · 공통 테스트 */
+  var nl = PRAC3D.learn.length, cb = ST.best.common;
+  var cc = el('<div class="card"><h3>📖 공통 배우기 <span class="pill">' + nl + '쪽</span>' + (ST.learned.common ? ' <span class="pill ok">✓ 다 읽음</span>' : '') + '</h3>' +
+    '<div class="lead">작업 흐름 → 도면 읽기 → 인벤터 명령 → 조립 구속 → 조립부 공차 A·B → 비번호 음각 → 저장 → 슬라이서 → 프린터 세팅 → 후처리 · 안전 → 실격 요점</div>' +
+    '<div class="row" style="margin-top:10px"><button class="btn btn-primary" data-a="learn">📖 공통 배우기</button>' +
+    '<button class="btn" data-a="test">🎯 공통 테스트' + (cb != null ? ' · 최고 ' + cb + '점' : '') + '</button></div></div>');
+  cc.querySelector('[data-a=learn]').onclick = function () { openCommon(0); };
+  cc.querySelector('[data-a=test]').onclick = function () { startTest(null); };
+  v.appendChild(cc);
+
+  /* 3. 공개도면 고르기 */
+  var gc = el('<div class="card"><h3>🧩 공개도면 고르기</h3><div class="muted" style="margin-bottom:10px">도면마다 📖 배우기(모델링 순서 · 조립 공차를 다 보여 줌)를 먼저, 🎯 테스트는 그다음에.</div><div class="homegrid"></div></div>');
+  var grid = gc.querySelector('.homegrid');
+  L.forEach(function (d) { grid.appendChild(drawingCard(d)); });
+  var have = {}; L.forEach(function (d) { have[d.no] = 1; });
+  var todo = []; for (var i = 1; i <= 27; i++) if (!have[i]) todo.push(PRAC3D.pad(i));
+  if (todo.length) grid.appendChild(el('<div class="tcard todo"><div class="no">공개도면 ' + todo[0] + ' ~ ' + todo[todo.length - 1] + '</div>' +
+    '<div class="muted">준비 중(' + todo.length + '형) — 2026 공개문제에는 27형이 실려 있습니다.</div></div>'));
+  v.appendChild(gc);
+
+  v.appendChild(el('<div class="card muted">필기 공부는 <a href="index.html">3D프린터 마스터(필기)</a> · 기출은 <a href="past.html">📜 기출 CBT</a>. ' +
+    '이 화면의 도면 그림은 공개문제를 보고 <b>직접 그린 약도</b>입니다(주요 치수만) — 실제 시험 도면을 함께 보세요.</div>'));
+}
+
+function drawingCard(d) {
+  var b = ST.best[d.id];
+  var c = el('<div class="tcard"><div class="no">공개도면 ' + PRAC3D.pad(d.no) + ' <span class="pill mv">' + (PRAC3D.MOTION[d.motion] || '') + '</span>' +
+    (ST.learned[d.id] ? ' <span class="pill ok">📖 ✓</span>' : '') + '</div>' +
+    '<div class="nm">' + d.name + '</div><div class="muted" style="margin-bottom:10px">' + d.motionText + '</div>' +
+    '<div class="row"><button class="btn btn-primary" data-a="learn">📖 배우기</button><button class="btn" data-a="test">🎯 테스트' + (b != null ? ' · ' + b + '점' : '') + '</button></div></div>');
+  c.querySelector('[data-a=learn]').onclick = function () { openLearn(d, 0); };
+  c.querySelector('[data-a=test]').onclick = function () { startTest(d); };
+  return c;
+}
+
+function examHTML() {
+  var E = PRAC3D.exam, h = '<div class="muted" style="margin:6px 0">근거: ' + E.src + '</div>';
+  E.tests.forEach(function (t) {
+    h += '<h4>' + t.name + ' · ' + t.time + '</h4><ol class="tight">' + t.flow.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ol>';
+    if (t.files) h += filesTable(t.files);
+    h += '<div class="muted" style="font-weight:700;margin-top:6px">지킬 것</div><ul class="tight">' + t.rules.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul>';
+    h += '<div style="font-weight:700;color:var(--no);margin-top:6px">실격</div><ul class="tight">' + t.out.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul>';
+  });
+  return h;
+}
+function filesTable(rows) {
+  return '<div class="tblwrap"><table class="cmp"><tr><th>구분</th><th>작업</th><th>파일 (비번호 02)</th><th>비고</th></tr>' +
+    rows.map(function (r) { return '<tr><td>' + r[0] + '</td><td>' + r[1] + '</td><td><code>' + r[2] + '</code></td><td>' + r[3] + '</td></tr>'; }).join('') + '</table></div>';
+}
+
+/* ══ 📖 공통 배우기 ════════════════════════════════════════ */
+function commonBody(p) {
+  if (p.html === 'FILES') return '<p>[시험 1] 이 끝나면 아래 4개를 USB · SD 카드로 낸다. 파일 이름은 모두 <b>비번호</b>.</p>' + filesTable(PRAC3D.exam.tests[0].files) +
+    '<div class="tip">⚠️ 어셈블리 · 슬라이싱 파일 중 하나라도 빠지면 실격. 모델링 채점은 STP 로 하니, STP 를 다시 열어 모양 · 각인을 확인한다.</div>';
+  if (p.html === 'CMDS') return '<div class="tblwrap"><table class="cmp"><tr><th>명령</th><th>하는 일</th><th>요령</th></tr>' +
+    PRAC3D.CMDS.map(function (c) { return '<tr><td><b>' + c.icon + ' ' + c.k + '</b></td><td>' + c.what + '</td><td>' + c.tip + '</td></tr>'; }).join('') + '</table></div>' +
+    '<div class="muted">이름은 인벤터 한글판 기준 — 다른 프로그램(솔리드웍스 · 퓨전 등)도 같은 일을 하는 명령이 있다.</div>';
+  if (p.html === 'OUT') return PRAC3D.exam.tests.map(function (t) {
+    return '<h3 style="margin:10px 0 4px">' + t.name + '</h3><ul class="tight">' + t.out.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul>';
+  }).join('') + '<div class="good">✅ 이제 🎯 공통 테스트로 확인하고, 공개도면을 하나 골라 📖 배우기부터.</div>';
+  return p.html;
+}
+function openCommon(i) {
+  VIEW = 'learn';
+  var pages = PRAC3D.learn, p = pages[i];
+  var v = $('#view'); v.innerHTML = ''; window.scrollTo(0, 0);
+  v.appendChild(el('<div class="row" style="justify-content:space-between;margin-bottom:6px"><b>📖 공통 배우기</b><span class="muted">' + (i + 1) + ' / ' + pages.length + '</span></div>'));
+  var pager = el('<div class="pager"></div>');
+  pages.forEach(function (q, k) { var b = el('<button class="' + (k === i ? 'on' : '') + '" title="' + q.t + '">' + (k + 1) + '</button>'); b.onclick = function () { openCommon(k); }; pager.appendChild(b); });
+  v.appendChild(pager);
+  v.appendChild(el('<div class="card pg"><h2>' + p.t + '</h2>' + figHTML(p.fig) + commonBody(p) + '</div>'));
+  var last = i === pages.length - 1;
+  if (last && !ST.learned.common) { ST.learned.common = 1; save(); }
+  var nav = el('<div class="navrow"><button class="btn" id="lpPrev">' + (i ? '← 앞' : '🏠 실기 첫 화면') + '</button>' +
+    (last ? '<button class="btn btn-primary" id="lpTest">🎯 공통 테스트</button>' : '<button class="btn btn-primary" id="lpNext">다음 →</button>') + '</div>');
+  nav.querySelector('#lpPrev').onclick = function () { if (i) openCommon(i - 1); else goHome(); };
+  if (last) nav.querySelector('#lpTest').onclick = function () { startTest(null); };
+  else nav.querySelector('#lpNext').onclick = function () { openCommon(i + 1); };
+  v.appendChild(nav);
+}
+
+/* ══ 📖 도면별 배우기 ══════════════════════════════════════ */
+function stepsHTML(list) {
+  return '<ol class="steps">' + (list || []).map(function (s) { return '<li><span class="chip">' + s.cmd + '</span> ' + s.do + '</li>'; }).join('') + '</ol>';
+}
+function fitsTable(d) {
+  return '<div class="tblwrap"><table class="cmp"><tr><th>기호</th><th>어디</th><th>기준</th><th>맞물리는 곳</th><th>정할 값</th></tr>' +
+    d.fits.map(function (f) {
+      return '<tr><td><b style="color:var(--no)">' + f.k + '</b></td><td>' + f.what + '</td><td>' + f.ref + '</td><td>' + f.mate + '</td>' +
+        '<td><b>' + f.use + '</b> <span class="muted">(' + (f.dir < 0 ? '들어가는 쪽 → 1 작게' : '감싸는 쪽 → 1 크게') + ')</span></td></tr>';
+    }).join('') + '</table></div>';
+}
+function learnPages(d) {
+  var P1 = d.parts[0], P2 = d.parts[1], eng = d.parts.filter(function (p) { return p.engrave; })[0];
+  var pages = [];
+  pages.push({ t: '한눈에 — ' + d.name, html:
+    '<p>' + d.motionText + '</p>' +
+    '<div class="tblwrap"><table class="cmp">' +
+    d.parts.map(function (p) { return '<tr><th>부품 ' + (p.n === 1 ? '①' : '②') + '</th><td><b>' + p.name + '</b> <span class="muted">(' + p.size + ')</span><br>' + p.look + '</td></tr>'; }).join('') +
+    '<tr><th>움직임</th><td>' + (PRAC3D.MOTION[d.motion] || '') + '</td></tr>' +
+    '<tr><th>조립부 공차</th><td>' + d.fits.map(function (f) { return '<b style="color:var(--no)">' + f.k + '</b> ' + f.what; }).join(' · ') + '</td></tr>' +
+    '<tr><th>비번호 음각</th><td>' + (eng ? '부품 ' + (eng.n === 1 ? '①' : '②') + ' — ' + eng.engrave : '도면의 「01」 자리') + '</td></tr>' +
+    '<tr><th>주서</th><td>' + (d.notes.length ? d.notes.join('<br>') : '없음') + '</td></tr>' +
+    (d.book ? '<tr><th>교재</th><td class="muted">실기 인벤터편 ' + d.book + '쪽부터</td></tr>' : '') +
+    '</table></div>' + figsHTML([P1.fig, P2.fig]) +
+    '<div class="muted">그림은 직접 그린 약도(주요 치수만). 누르면 크게 보입니다.</div>' });
+  d.parts.forEach(function (p) {
+    pages.push({ t: '부품 ' + (p.n === 1 ? '①' : '②') + ' ' + p.name + ' 모델링', html:
+      figHTML(p.fig) + '<p class="lead">' + p.look + '</p>' + stepsHTML(d.steps[p.n]) +
+      (p.engrave ? '<div class="tip">🔤 비번호 음각 자리: <b>' + p.engrave + '</b></div>' : '') });
+  });
+  pages.push({ t: '조립 · 조립부 공차 A · B', html:
+    figHTML(d.asmFig) + fitsTable(d) +
+    '<h3 style="margin:12px 0 4px">어셈블리 순서</h3><ol class="steps">' + d.asm.map(function (s) { return '<li>' + s + '</li>'; }).join('') + '</ol>' });
+  pages.push({ t: '저장 · 슬라이싱 · 출력', html:
+    '<ul class="tight"><li><code>1.ipt</code> · <code>2.ipt</code> → <code>02.iam</code> → <code>02.stp</code>(각인 확인) · <code>02.stl</code> → 슬라이싱 파일(<code>02.gcode</code> 등)</li>' +
+    '<li>슬라이서: 1:1 · 출력 예상 시간 <b>1시간 20분 이내</b> · 틈 안 서포트 확인</li></ul>' +
+    '<div class="tip">🖨️ ' + d.print + '</div>' });
+  pages.push({ t: '자주 틀리는 곳', html:
+    '<ul class="tight">' + d.traps.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul>' +
+    '<div class="good">✅ 다 봤으면 🎯 테스트 — 치수 찾기 · 어느 명령? · 순서 맞추기 · 조립 공차 · 슬라이서 판단.</div>' });
+  return pages;
+}
+function openLearn(d, i) {
+  VIEW = 'learn';
+  var pages = learnPages(d), p = pages[i];
+  var v = $('#view'); v.innerHTML = ''; window.scrollTo(0, 0);
+  v.appendChild(el('<div class="row" style="justify-content:space-between;margin-bottom:6px"><b>📖 ' + d.title + ' 배우기</b><span class="muted">' + (i + 1) + ' / ' + pages.length + '</span></div>'));
+  var pager = el('<div class="pager"></div>');
+  pages.forEach(function (q, k) { var b = el('<button class="' + (k === i ? 'on' : '') + '" title="' + plain(q.t) + '">' + (k + 1) + '</button>'); b.onclick = function () { openLearn(d, k); }; pager.appendChild(b); });
+  v.appendChild(pager);
+  v.appendChild(el('<div class="card pg"><h2>' + p.t + '</h2>' + p.html + '</div>'));
+  var last = i === pages.length - 1;
+  if (last && !ST.learned[d.id]) { ST.learned[d.id] = 1; save(); }
+  var nav = el('<div class="navrow"><button class="btn" id="lpPrev">' + (i ? '← 앞' : '🏠 실기 첫 화면') + '</button>' +
+    (last ? '<button class="btn btn-primary" id="lpTest">🎯 ' + d.title + ' 테스트</button>' : '<button class="btn btn-primary" id="lpNext">다음 →</button>') + '</div>');
+  nav.querySelector('#lpPrev').onclick = function () { if (i) openLearn(d, i - 1); else goHome(); };
+  if (last) nav.querySelector('#lpTest').onclick = function () { startTest(d); };
+  else nav.querySelector('#lpNext').onclick = function () { openLearn(d, i + 1); };
+  v.appendChild(nav);
+}
+
+/* ══ 🎯 문제 만들기 ═══════════════════════════════════════ */
+function mc(sec, q, right, wrongs, ex, fig) {
+  var ch = shuffle([right].concat(wrongs));
+  return { type: 'mc', sec: sec, q: q, ch: ch, a: ch.indexOf(right), ex: ex, fig: fig };
+}
+function fitQ(d, f) {
+  var r = f.ref, u = f.use, back = r - f.dir, over = r + 2 * f.dir;
+  var nm = function (x) { return String(Math.round(x * 10) / 10); };
+  var part = d.parts.filter(function (p) { return p.n === f.part; })[0];
+  return mc('조립 공차', '<b>' + f.k + '</b> 는 ' + f.what + ' — 기준치수 ' + r + ', ' + f.mate + '. 요구사항(기준 ±1 이내)을 지키면서 움직이게 하려면 ' + f.k + ' 를 몇으로 그릴까?',
+    nm(u), [nm(r), nm(back), nm(over)],
+    f.k + ' = ' + nm(u) + '. ' + (f.dir < 0 ? '들어가는 쪽이라 1 작게' : '감싸는 쪽이라 1 크게') + ' → 양쪽에 0.5 씩 틈. ' +
+    nm(r) + ' 그대로면 틈이 없어 출력하면 붙고, ' + nm(back) + ' 이면 오히려 꽉 끼며, ' + nm(over) + ' 는 기준과 2 차이라 요구사항(±1) 위반.',
+    part ? part.fig : null);
+}
+function buildQuestions(d) {
+  var Q = [];
+  if (!d) {   /* 공통 테스트 — 10문항 */
+    pick(PRAC3D.commonQ, 10).forEach(function (q) { Q.push(mc('공통', q.q, q.c[0], q.c.slice(1), q.e)); });
+    return Q;
+  }
+  d.dims.forEach(function (x) { Q.push({ type: 'num', sec: '치수 찾기', q: x.ask, answer: x.answer, unit: x.unit || 'mm', hint: x.hint, why: x.why, fig: x.fig }); });
+  d.cmdQ.forEach(function (x) { Q.push(mc('어느 명령?', x.q, x.a, x.wrong, x.ex)); });
+  d.order.forEach(function (x) { Q.push({ type: 'order', sec: '순서 맞추기', q: x.q, items: x.items, ex: x.why }); });
+  d.fits.forEach(function (f) { Q.push(fitQ(d, f)); });
+  pick(PRAC3D.slicerQ, 2).forEach(function (q) { Q.push(mc('슬라이서 판단', q.q, q.c[0], q.c.slice(1), q.e)); });
+  return Q;
+}
+
+/* ══ 🎯 테스트 화면 ══════════════════════════════════════════ */
+var TS = null;
+function startTest(d) {
+  VIEW = 'test';
+  TS = { d: d, id: d ? d.id : 'common', title: d ? d.title : '공통', Q: buildQuestions(d), i: 0, ok: 0, bad: [], t0: Date.now() };
+  try { if (window.FX && FX.reset) FX.reset(); } catch (e) {}
+  showQ();
+}
+function afterGrade(card, ok, target, exHTML) {
+  if (ok) TS.ok++;
+  try { if (window.FX && target) ok ? FX.ok(target) : FX.no(target); } catch (e) { console.warn('FX', e); }
+  card.appendChild(el('<div class="explain">' + exHTML + '</div>'));
+  var N = TS.Q.length;
+  var nx = el('<div class="navrow"><span></span><button class="btn btn-primary">' + (TS.i < N - 1 ? '다음 →' : '결과 보기') + '</button></div>');
+  nx.querySelector('button').onclick = function () { if (TS.i < N - 1) { TS.i++; showQ(); } else showResult(); };
+  card.appendChild(nx);
+  nx.querySelector('button').focus();
+}
+function showQ() {
+  var v = $('#view'); v.innerHTML = ''; window.scrollTo(0, 0);
+  var q = TS.Q[TS.i], N = TS.Q.length;
+  v.appendChild(el('<div class="row" style="justify-content:space-between"><b>🎯 ' + TS.title + ' 테스트</b><span class="muted">' + (TS.i + 1) + ' / ' + N + '</span></div>'));
+  v.appendChild(el('<div class="progress"><i style="width:' + (TS.i / N * 100) + '%"></i></div>'));
+  var figs = q.fig ? figsHTML([].concat(q.fig)) : '';
+  var card = el('<div class="card"><div class="qnum">' + q.sec + '</div><div class="qtext">' + q.q + '</div>' + figs + '<div class="ans"></div></div>');
+  v.appendChild(card);
+  var box = card.querySelector('.ans'), done = false;
+
+  if (q.type === 'mc') {
+    q.ch.forEach(function (c, k) {
+      var b = el('<button class="choice">' + (k + 1) + '. ' + c + '</button>');
+      b.onclick = function () {
+        if (done) return; done = true;                          /* 채점은 한 번만 */
+        var ok = k === q.a;
+        box.querySelectorAll('.choice').forEach(function (x, j) { x.disabled = true; if (j === q.a) x.classList.add('correct'); });
+        if (!ok) { b.classList.add('wrong'); TS.bad.push({ q: q, mine: c, right: q.ch[q.a] }); }
+        afterGrade(card, ok, b, (ok ? '⭕ 맞았다. ' : '❌ 정답은 ' + (q.a + 1) + '번. ') + q.ex);
+      };
+      box.appendChild(b);
+    });
+  } else if (q.type === 'num') {
+    var row = el('<div><div class="numrow"><input type="number" inputmode="decimal" step="any" placeholder="숫자"> <span>' + q.unit + '</span>' +
+      '<button class="btn btn-primary" data-a="go">채점</button><button class="btn" data-a="idk">모르겠어요</button></div>' +
+      '<div class="muted" style="margin-top:6px">💡 ' + q.hint + '</div></div>');
+    box.appendChild(row);
+    var inp = row.querySelector('input');
+    var grade = function (gave) {
+      if (done) return;
+      var raw = String(inp.value).trim();
+      if (gave !== 'idk' && raw === '') { inp.focus(); return; }
+      done = true;
+      var val = parseFloat(raw), ok = gave !== 'idk' && Math.abs(val - q.answer) < 0.01;
+      inp.disabled = true; row.querySelectorAll('button').forEach(function (b) { b.disabled = true; });
+      inp.classList.add(ok ? 'correct' : 'wrong');
+      if (!ok) TS.bad.push({ q: q, mine: gave === 'idk' ? '모르겠어요' : raw, right: q.answer + q.unit });
+      afterGrade(card, ok, inp, (ok ? '⭕ 맞았다. ' : '❌ 정답은 <b>' + q.answer + q.unit + '</b>. ') + q.why);
+    };
+    row.querySelector('[data-a=go]').onclick = function () { grade('go'); };
+    row.querySelector('[data-a=idk]').onclick = function () { grade('idk'); };
+    inp.addEventListener('keydown', function (e) { if (e.key === 'Enter') grade('go'); });
+  } else if (q.type === 'order') {
+    var mine = [];
+    var wrap = el('<div><div class="muted">눌러서 차례대로 고르세요.</div><div class="ordpool"></div>' +
+      '<div class="muted" style="margin-top:8px">내 순서</div><div class="ordpick"></div>' +
+      '<div class="row" style="margin-top:8px"><button class="btn" data-a="undo">↺ 다시 고르기</button><button class="btn btn-primary" data-a="go" disabled>채점</button></div></div>');
+    box.appendChild(wrap);
+    var pool = wrap.querySelector('.ordpool'), pickBox = wrap.querySelector('.ordpick'), go = wrap.querySelector('[data-a=go]');
+    var paint = function () {
+      pickBox.innerHTML = mine.map(function (x, j) { return '<div class="it">' + (j + 1) + '. ' + x + '</div>'; }).join('');
+      pool.querySelectorAll('.ordbtn').forEach(function (b) { b.disabled = done || mine.indexOf(b.dataset.v) >= 0; });
+      go.disabled = done || mine.length !== q.items.length;
+    };
+    shuffle(q.items.slice()).forEach(function (x) {
+      var b = el('<button class="ordbtn"></button>'); b.textContent = x; b.dataset.v = x;
+      b.onclick = function () { if (done || mine.indexOf(x) >= 0) return; mine.push(x); paint(); };
+      pool.appendChild(b);
+    });
+    wrap.querySelector('[data-a=undo]').onclick = function () { if (done) return; mine = []; paint(); };
+    go.onclick = function () {
+      if (done || mine.length !== q.items.length) return;
+      done = true;
+      var ok = mine.every(function (x, j) { return x === q.items[j]; });
+      pickBox.innerHTML = mine.map(function (x, j) { return '<div class="it ' + (x === q.items[j] ? 'ok' : 'no') + '">' + (j + 1) + '. ' + x + '</div>'; }).join('');
+      paint(); wrap.querySelector('[data-a=undo]').disabled = true;
+      if (!ok) TS.bad.push({ q: q, mine: mine.join(' → '), right: q.items.join(' → ') });
+      afterGrade(card, ok, go, (ok ? '⭕ 맞았다. ' : '❌ 바른 순서: <b>' + q.items.join(' → ') + '</b>. ') + q.ex);
+    };
+    paint();
+  }
+}
+function showResult() {
+  var N = TS.Q.length, pct = Math.round(TS.ok / N * 100), sec = Math.round((Date.now() - TS.t0) / 1000);
+  ST.best[TS.id] = Math.max(ST.best[TS.id] || 0, pct); save();
+  VIEW = 'result';
+  var v = $('#view'); v.innerHTML = ''; window.scrollTo(0, 0);
+  var mode = '실기 ' + (TS.d ? '공개도면 ' + PRAC3D.pad(TS.d.no) : '공통') + ' — 테스트';
+  var card = el('<div class="card"><div class="muted">' + TS.title + ' 테스트 결과</div><div class="score">' + pct + '점</div>' +
+    '<div>' + N + '문항 중 ' + TS.ok + '개 맞음 · ' + Math.floor(sec / 60) + '분 ' + (sec % 60) + '초</div><div id="rankBox"></div>' +
+    '<div id="rSubmitAnchor" style="margin-top:12px"></div>' +
+    '<div class="row" style="margin-top:12px"><button class="btn" id="rLearn">📖 다시 배우기</button><button class="btn" id="rAgain">🎯 다시 테스트</button><button class="btn" id="rHome">🏠 실기 첫 화면</button></div></div>');
+  v.appendChild(card);
+  card.querySelector('#rLearn').onclick = function () { if (TS.d) openLearn(TS.d, 0); else openCommon(0); };
+  card.querySelector('#rAgain').onclick = function () { startTest(TS.d); };
+  card.querySelector('#rHome').onclick = goHome;
+  TS.bad.forEach(function (b) {
+    v.appendChild(el('<div class="card"><span class="pill">' + b.q.sec + '</span><div class="qtext">' + b.q.q + '</div>' +
+      '<div class="muted">내가 고른 답 : ' + b.mine + '</div><div style="color:var(--ok);font-weight:700">정답 : ' + b.right + '</div>' +
+      '<div class="explain">' + (b.q.ex || b.q.why || '') + '</div></div>'));
+  });
+  /* 결과 제출(규약 1) — tool 은 늘 「3D프린터 마스터」, 파트는 mode 로. 번호가 아니라 무엇을 틀렸는지 */
+  lastResult = { mode: mode, score: pct, correct: TS.ok, total: N, durationSec: sec,
+    wrong: TS.bad.map(function (b) { return b.q.sec + ' · ' + plain(b.q.q).slice(0, 24) + '… → ' + plain(b.mine).slice(0, 18) + ' (정답 ' + plain(b.right).slice(0, 18) + ')'; }) };
+  if (window.ResultCollector && ResultCollector.attach) {
+    var btn = ResultCollector.attach($('#rSubmitAnchor'), function () { return lastResult; }, {
+      id: 'rcBtn', className: 'btn btn-primary', mode: mode, extra: ['3D 모델링 · 출력 실무', '실기 ' + TS.title + ' ' + pct + '점'] });
+    if (btn) { btn.style.width = '100%'; btn.textContent = '📤 [실기 ' + TS.title + '] 결과 제출'; }
+  }
+  try { if (window.FX && pct >= 60) FX.banner({ title: pct >= 90 ? TS.title + ' 완벽!' : TS.title + ' 통과!', sub: pct + '점', stars: FX.starsFor ? FX.starsFor(TS.bad.length) : 0 }); } catch (e) { console.warn('FX', e); }
+  try { if (window.Rank) { var res = Rank.award(pct, { mode: mode }); $('#rankBox').innerHTML = Rank.resultBox(res); } } catch (e) { console.warn('Rank', e); }
+}
+
+render();
+</script>
+
+<script>
+/* 다른 화면(index · practical · past)으로 갈 때 제출 링크 설정(?rc= 등)을 그대로 가져간다.
+   collector.js 는 설정을 주소에서만 읽으므로, 이게 없으면 화면을 옮기는 순간 제출 단추가 「링크 없음」이 된다. */
+(function () {
+  var KEEP = ['rc', 'cls', 'max', 'sec', 'fixcls', 'name', 'grade', 'dept', 'fix', 'tool'];
+  var q = new URLSearchParams(location.search), keep = [];
+  KEEP.forEach(function (k) { if (q.has(k)) keep.push([k, q.get(k)]); });
+  window.carryQ = function (href) {
+    if (!keep.length) return href;
+    var u = new URL(href, location.href);
+    keep.forEach(function (kv) { if (!u.searchParams.has(kv[0])) u.searchParams.set(kv[0], kv[1]); });
+    return u.href;
+  };
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href]');
+    if (!a || !keep.length) return;
+    var h = a.getAttribute('href');
+    if (/^(index|practical|past)\.html/.test(h)) a.href = carryQ(h);
+  }, true);
+})();
+</script>
+<!-- 공용 위젯 — 순서 그대로 (규약 1 · 3 · 3-1). 계급은 필기와 같이 쌓이게 rank 의 data-tool="3D프린터운용기능사" -->
+<script src="https://hongyul67-cpu.github.io/links/collector.js" data-tool="3D프린터 마스터"></script>
+<script src="https://hongyul67-cpu.github.io/links/fx.js"></script>
+<script src="https://hongyul67-cpu.github.io/links/rank.js" data-tool="3D프린터운용기능사" data-pace="self"></script>
+<script src="https://hongyul67-cpu.github.io/links/reset.js"></script>
+<script src="https://hongyul67-cpu.github.io/links/backbar.js"></script>
+<script src="https://hongyul67-cpu.github.io/links/chalk.js"></script>
+</body>
+</html>
