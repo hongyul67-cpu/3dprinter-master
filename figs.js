@@ -695,6 +695,256 @@ var FIGS = (function () {
         t(397, 104, '가슴압박 30', { a: 'm', size: 15, b: 1, halo: false }) + t(397, 128, ': 인공호흡 2', { a: 'm', size: 15, b: 1, halo: false });
       s += t(397, 186, '119 · AED 먼저', { a: 'm', size: 14, b: 1 });
       return F.svg(480, 226, s);
+    } },
+
+  /* ═══════════ 새 필기책(2025) 대조로 더한 그림 — 2026-12-04 상자 A ═══════════ */
+
+  am7: { topics: ['method'], cards: ['AM 7대 공정 분류'],
+    cap: '국제 표준은 적층제조를 7가지 공정으로 나눈다 — 무엇을 어떻게 굳히느냐가 기준',
+    draw: function () {
+      var rows = [['수조 광경화', 'SLA · DLP', '액체 수지에 빛'], ['재료 분사', '폴리젯(MJ)', '수지 방울 + UV'],
+        ['재료 압출', 'FDM', '녹인 실을 짜냄'], ['분말 융접', 'SLS · SLM · EBM', '분말에 레이저 등'],
+        ['접착제 분사', '3DP', '분말에 접착제'], ['방향성 에너지 침착', 'DED', '보내면서 바로 녹임'], ['시트 적층', 'LOM', '얇은 판을 붙임']];
+      var s = t(20, 26, '공정 이름', { b: 1, size: 14, c: C.sub }) + t(210, 26, '대표 방식', { b: 1, size: 14, c: C.sub }) +
+        t(350, 26, '굳히는 법', { b: 1, size: 14, c: C.sub });
+      for (var i = 0; i < rows.length; i++) {
+        var y = 40 + i * 31;
+        s += box(12, y, 456, 27, { fill: i % 2 ? C.paper : C.grayL, c: C.edge, r: 4, w: 1 });
+        s += t(22, y + 14, rows[i][0], { b: 1, size: 14.5, halo: false });
+        s += t(210, y + 14, rows[i][1], { b: 1, size: 14.5, c: C.blue, halo: false, ans: 1 });
+        s += t(350, y + 14, rows[i][2], { size: 13, c: C.sub, halo: false });
+      }
+      return F.svg(480, 262, s);
+    } },
+
+  vat: { topics: ['method'], cards: ['자유 액면 vs 규제 액면', '주사 방식 vs 전사 방식'],
+    cap: '빛을 위에서 쏘면 플랫폼이 내려가고(자유 액면), 바닥 아래에서 쏘면 플랫폼이 올라간다(규제 액면)',
+    draw: function () {
+      var s = t(120, 24, '자유 액면', { a: 'm', b: 1, size: 17, ans: 1 }) + t(360, 24, '규제 액면', { a: 'm', b: 1, size: 17, ans: 1 }) + divider(240, 14, 262);
+      /* 왼쪽: 위에서 빛, 플랫폼 내려감 */
+      s += box(104, 38, 32, 20, { fill: C.grayM, r: 3, w: 1.2 }) + t(144, 48, '빛', { size: 13, c: C.red, b: 1 });
+      s += line(120, 58, 120, 104, { c: C.red, w: 2.4 });
+      s += box(40, 104, 160, 112, { fill: C.purpleL, c: C.ink, r: 3, w: 2 }) + t(48, 120, '수지', { size: 12.5, c: C.purple });
+      s += box(96, 106, 48, 62, { fill: C.grayM, c: C.ink, r: 2, w: 1.4 });
+      s += line(64, 170, 176, 170, { w: 4 }) + line(120, 170, 120, 208, { w: 2 });
+      s += arrow(188, 136, 188, 186, { c: C.blue, w: 2.2, head: 9 }) + t(120, 238, '한 층씩 아래로 ↓', { a: 'm', size: 14, b: 1, c: C.blue });
+      /* 오른쪽: 바닥 아래에서 빛, 플랫폼 올라감 */
+      s += line(360, 42, 360, 66, { w: 2 }) + line(304, 66, 416, 66, { w: 4 });
+      s += box(336, 68, 48, 92, { fill: C.grayM, c: C.ink, r: 2, w: 1.4 });
+      s += F.path('M280,120 V200 H440 V120', { w: 2 }) + box(282, 120, 156, 78, { fill: C.purpleL, c: 'none', r: 0, w: 0 });
+      s += box(336, 120, 48, 40, { fill: C.grayM, c: C.ink, r: 0, w: 1.4 });
+      s += line(282, 200, 438, 200, { c: C.blue, w: 2.4, dash: '6 4' }) + t(284, 214, '투명 바닥', { size: 12, c: C.blue });
+      s += line(360, 202, 360, 222, { c: C.red, w: 2.4 }) + box(344, 222, 32, 16, { fill: C.grayM, r: 3, w: 1.2 }) + t(384, 232, '빛', { size: 13, c: C.red, b: 1 });
+      s += arrow(428, 112, 428, 70, { c: C.blue, w: 2.2, head: 9 }) + t(360, 258, '한 층씩 위로 ↑ (거꾸로 매달림)', { a: 'm', size: 14, b: 1, c: C.blue });
+      return F.svg(480, 270, s);
+    } },
+
+  nozzletemp: { topics: ['mat'], cards: ['소재별 노즐 온도', '히팅베드가 필요한 소재'],
+    cap: '소재마다 노즐 온도 범위가 다르다 — PC 가 가장 높고, ABS·HIPS·PC 는 히팅베드가 꼭 필요',
+    draw: function () {
+      var d = [['PLA', 180, 230], ['ABS', 220, 250], ['나일론', 240, 260], ['PC', 250, 305], ['PVA', 220, 230], ['HIPS', 215, 250], ['나무', 175, 250], ['TPU', 210, 230]];
+      var X = function (v) { return 104 + (v - 150) * 2.0; }, s = '';
+      for (var v = 150; v <= 310; v += 50) {
+        s += line(X(v), 30, X(v), 246, { c: C.edge, w: 1 }) + t(X(v), 262, v + '℃', { a: 'm', size: 12.5, c: C.sub });
+      }
+      for (var i = 0; i < d.length; i++) {
+        var y = 40 + i * 26, bedNeed = (d[i][0] === 'ABS' || d[i][0] === 'HIPS' || d[i][0] === 'PC');
+        s += t(98, y + 9, d[i][0], { a: 'e', b: 1, size: 14 });
+        s += box(X(d[i][1]), y, X(d[i][2]) - X(d[i][1]), 18, { fill: bedNeed ? C.red : C.blue, c: 'none', r: 4, w: 0 });
+        s += t(X(d[i][2]) + 6, y + 9, d[i][1] + '~' + d[i][2], { size: 12.5, c: C.ink });
+      }
+      s += box(14, 274, 14, 12, { fill: C.blue, c: 'none', r: 2, w: 0 }) + t(34, 280, '히팅베드 없어도 됨(쓰면 50℃ 이하)', { size: 13 });
+      s += box(270, 274, 14, 12, { fill: C.red, c: 'none', r: 2, w: 0 }) + t(290, 280, '히팅베드 필수(80℃ 이상)', { size: 13, b: 1, c: C.red });
+      return F.svg(480, 296, s);
+    } },
+
+  scanpick: { topics: ['scan'], cards: ['대상에 맞는 스캐너 고르기', 'CT 스캐너', 'TOF 장단점', '접촉식 장단점'],
+    cap: '무엇을 재느냐가 스캐너를 정한다 — 왼쪽 상황을 보고 오른쪽을 먼저 떠올려 보자',
+    draw: function () {
+      var r = [['투명·반사인데 코팅도 못 함', '접촉식'], ['눌리면 모양이 변하는 무른 것', '비접촉식'],
+        ['겉이 아니라 속 모양까지', 'CT'], ['멀리 있는 큰 구조물', 'TOF'], ['크지만 일부분만', '이동식(핸드헬드)']];
+      var s = t(120, 24, '재야 할 대상', { a: 'm', b: 1, size: 14, c: C.sub }) + t(380, 24, '알맞은 스캐너', { a: 'm', b: 1, size: 14, c: C.sub });
+      for (var i = 0; i < r.length; i++) {
+        var y = 38 + i * 42;
+        s += box(14, y, 232, 32, { fill: C.grayL, c: C.line, r: 6, w: 1 }) + t(130, y + 16, r[i][0], { a: 'm', size: 14, halo: false });
+        s += arrow(252, y + 16, 300, y + 16, { w: 1.6, head: 9 });
+        s += box(306, y, 160, 32, { fill: C.blueL, c: C.blue, r: 6, w: 1.4 }) + t(386, y + 16, r[i][1], { a: 'm', size: 15, b: 1, c: C.blue, halo: false, ans: 1 });
+      }
+      return F.svg(480, 250, s);
+    } },
+
+  scanflow: { topics: ['scan'], cards: ['정합용 볼', '클리닝·필터링·스무딩', '페어링(Fairing)'],
+    cap: '여러 번 찍은 점들을 맞추고(정합) 합친 뒤(병합), 다듬어서(보정) 삼각형 메시로 완성한다(페어링)',
+    draw: function () {
+      var st = [['정합', '볼 3개 이상을\n기준으로 맞춤', C.blue, C.blueL], ['병합', '겹친 부분을\n하나로 합침', C.blue, C.blueL],
+        ['보정', '클리닝 · 필터링\n· 스무딩', C.orange, C.orangeL], ['페어링', '삼각형 메시\n완성 → STL', C.green, C.greenL]];
+      var s = '';
+      for (var i = 0; i < st.length; i++) {
+        var x = 14 + i * 118;
+        s += box(x, 40, 100, 120, { fill: st[i][3], c: st[i][2], r: 8, w: 1.6 });
+        s += t(x + 50, 66, st[i][0], { a: 'm', b: 1, size: 17, c: st[i][2], halo: false, ans: 1 });
+        s += t(x + 50, 108, st[i][1], { a: 'm', size: 12.5, halo: false });
+        if (i < 3) s += arrow(x + 102, 100, x + 116, 100, { w: 1.6, head: 8 });
+      }
+      /* 정합용 볼 그림 */
+      s += F.circle(60, 196, 7, { fill: C.grayM, c: C.ink, w: 1.2 }) + F.circle(84, 210, 7, { fill: C.grayM, c: C.ink, w: 1.2 }) +
+        F.circle(108, 192, 7, { fill: C.grayM, c: C.ink, w: 1.2 }) + t(122, 200, '정합용 볼 — 맞춘 뒤 볼 데이터는 지운다', { size: 13, c: C.sub });
+      s += t(240, 236, '클리닝=필요 없는 점 잘라 냄 · 필터링=겹친 점 줄임 · 스무딩=튄 점 매끄럽게', { a: 'm', size: 12.5 });
+      return F.svg(480, 252, s);
+    } },
+
+  stlcount: { topics: ['format'], cards: ['STL 꼭짓점·모서리 수', 'STL 작성 규칙'],
+    cap: '닫힌 삼각형 메시는 삼각형 수만 알면 꼭짓점·모서리 수가 정해진다',
+    draw: function () {
+      var A = [40, 190], B = [190, 205], Cc = [150, 150], D = [110, 40], s = '';
+      s += F.poly([A, B, D], { close: 1, fill: C.blueL, c: C.blue, w: 2 }) + F.poly([B, Cc, D], { close: 1, fill: C.grayL, c: C.blue, w: 2 });
+      s += line(A[0], A[1], Cc[0], Cc[1], { c: C.blue, w: 1.4, dash: '5 4' });
+      [A, B, Cc, D].forEach(function (p) { s += dot(p[0], p[1], 6, C.red); });
+      s += t(110, 234, '삼각뿔 — 삼각형 4개', { a: 'm', b: 1, size: 14 });
+      s += box(232, 34, 236, 70, { fill: C.blueL, c: C.blue }) + t(244, 56, '꼭짓점 수', { b: 1, c: C.blue, halo: false }) +
+        t(244, 84, '= 삼각형 수 ÷ 2 + 2', { size: 15, b: 1, halo: false });
+      s += box(232, 116, 236, 70, { fill: C.orangeL, c: C.orange }) + t(244, 138, '모서리 수', { b: 1, c: C.orange, halo: false }) +
+        t(244, 166, '= 꼭짓점 수 × 3 − 6', { size: 15, b: 1, halo: false });
+      s += t(350, 212, '4 ÷ 2 + 2 = 4,   4 × 3 − 6 = 6', { a: 'm', size: 14, b: 1, c: C.red, ans: 1 });
+      s += t(350, 236, '꼭짓점은 반시계 순서 → 법선이 바깥', { a: 'm', size: 12.5, c: C.sub });
+      return F.svg(480, 252, s);
+    } },
+
+  hand: { topics: ['model'], cards: ['왼손·오른손 좌표계'],
+    cap: 'X·Y 는 같고 Z 만 반대 — 프로그램마다 좌표계가 달라 모델이 뒤집혀 보일 수 있다',
+    draw: function () {
+      function triad(ox, oy, zUp, col) {
+        var r = arrow(ox, oy, ox + 90, oy, { w: 2.2, head: 10 }) + t(ox + 98, oy + 1, 'X', { b: 1 }) +
+          arrow(ox, oy, ox + 52, oy - 44, { w: 2.2, head: 10 }) + t(ox + 60, oy - 52, 'Y', { b: 1 });   /* Y 는 화면 안쪽 */
+        r += zUp ? arrow(ox, oy, ox, oy - 90, { c: col, w: 2.6, head: 11 }) + t(ox + 8, oy - 92, 'Z', { b: 1, c: col, size: 17 })
+                 : arrow(ox, oy, ox, oy + 86, { c: col, w: 2.6, head: 11 }) + t(ox + 8, oy + 86, 'Z', { b: 1, c: col, size: 17 });
+        return r + dot(ox, oy, 4);
+      }
+      var s = t(120, 26, '오른손 좌표계', { a: 'm', b: 1, size: 16 }) + t(360, 26, '왼손 좌표계', { a: 'm', b: 1, size: 16 }) + divider(240, 14, 232);
+      s += triad(110, 156, true, C.blue) + triad(350, 112, false, C.red);
+      s += t(240, 250, 'Z 축 방향만 서로 반대', { a: 'm', b: 1, size: 15, c: C.red, ans: 1 });
+      return F.svg(480, 264, s);
+    } },
+
+  printtol: { topics: ['model'], cards: ['출력 공차', 'FDM 최소 크기'],
+    cap: '끼울 부품에는 0.2~0.3mm 틈을 주되, 맞물리는 두 부품 중 한쪽에만 준다',
+    draw: function () {
+      var s = '';
+      /* 구멍 판 (단면) + 축 */
+      s += box(40, 70, 70, 120, { fill: C.grayL, w: 2.2, r: 0 }) + F.hatch(40, 70, 70, 120, { gap: 9 });
+      s += box(170, 70, 70, 120, { fill: C.grayL, w: 2.2, r: 0 }) + F.hatch(170, 70, 70, 120, { gap: 9 });
+      s += box(124, 44, 32, 172, { fill: C.blueL, c: C.blue, w: 2.2, r: 2 });
+      s += line(110, 70, 110, 190, { w: 2.2 }) + line(170, 70, 170, 190, { w: 2.2 });
+      s += callout(117, 150, 128, 236, '틈 0.2~0.3mm', { c: C.red, tc: C.red, b: 1, ans: 1 });
+      s += t(140, 30, '축', { a: 'm', b: 1, c: C.blue });
+      s += box(268, 40, 200, 96, { fill: C.blueL, c: C.blue }) + t(280, 62, '공차는 한쪽에만', { b: 1, c: C.blue, halo: false }) +
+        t(280, 88, '축이 가늘면 → 구멍을 키움', { size: 13.5, halo: false }) + t(280, 112, '구멍 벽이 얇으면 → 축을 줄임', { size: 13.5, halo: false });
+      s += box(268, 148, 200, 96, { fill: C.orangeL, c: C.orange }) + t(280, 170, 'FDM 최소 크기', { b: 1, c: C.orange, halo: false }) +
+        t(280, 196, '구멍·축 지름 1mm 넘게', { size: 13.5, halo: false }) + t(280, 220, '간격 0.5mm↑ · 벽 1mm↑', { size: 13.5, halo: false });
+      return F.svg(480, 256, s);
+    } },
+
+  paper: { topics: ['draw'], cards: ['도면 크기(A열)', '도면 접기·보관'],
+    cap: 'A0 를 긴 변 쪽으로 반씩 자르면 A1 → A2 → A3 → A4 — 가로:세로는 늘 1:√2',
+    draw: function () {
+      var x = 30, y = 30, W = 280, H = 198, s = '';
+      s += box(x, y, W, H, { fill: C.grayL, w: 2 });
+      s += line(x + W / 2, y, x + W / 2, y + H, { w: 1.6 }) + t(x + W / 4, y + H / 2, 'A1', { a: 'm', b: 1, size: 20 });
+      s += line(x + W / 2, y + H / 2, x + W, y + H / 2, { w: 1.6 }) + t(x + W * 3 / 4, y + H * 3 / 4, 'A2', { a: 'm', b: 1, size: 18 });
+      s += line(x + W * 3 / 4, y, x + W * 3 / 4, y + H / 2, { w: 1.6 }) + t(x + W * 5 / 8, y + H / 4, 'A3', { a: 'm', b: 1, size: 16 });
+      s += box(x + W * 3 / 4, y, W / 4, H / 4, { fill: C.blueL, c: C.blue, w: 1.6, r: 0 }) + t(x + W * 7 / 8, y + H / 8, 'A4', { a: 'm', b: 1, size: 15, c: C.blue });
+      s += line(x + W * 3 / 4, y + H / 4, x + W, y + H / 4, { w: 1.6 });
+      s += t(x + W / 2, y + H + 22, 'A0 = 넓이 1㎡', { a: 'm', b: 1, size: 14 });
+      s += box(330, 40, 140, 82, { fill: C.blueL, c: C.blue }) + t(400, 64, 'A4', { a: 'm', b: 1, c: C.blue, halo: false }) +
+        t(400, 92, '210 × 297 mm', { a: 'm', size: 15, b: 1, halo: false, ans: 1 });
+      s += t(400, 150, '가로 : 세로', { a: 'm', size: 13, c: C.sub }) + t(400, 172, '1 : √2', { a: 'm', size: 17, b: 1, ans: 1 });
+      s += t(400, 204, '접으면 A4 크기,', { a: 'm', size: 12.5, c: C.sub }) + t(400, 222, '표제란은 오른쪽 아래', { a: 'm', size: 12.5, c: C.sub });
+      return F.svg(480, 262, s);
+    } },
+
+  fit3: { topics: ['draw'], cards: ['끼워맞춤 3종류', '치수 공차 용어'],
+    cap: '구멍과 축의 크기 차이 — 늘 틈새면 헐거운, 늘 죔새면 억지, 둘 다 생길 수 있으면 중간 끼워맞춤',
+    draw: function () {
+      var cs = [['헐거운', 40, '늘 틈새', C.blue], ['중간', 28, '틈새 또는 죔새', C.orange], ['억지', 18, '늘 죔새', C.red]], s = '';
+      for (var i = 0; i < 3; i++) {
+        var cx = 82 + i * 158, hw = 32, sw = cs[i][1] / 2 + 10;
+        s += t(cx, 26, cs[i][0], { a: 'm', b: 1, size: 17, c: cs[i][3], ans: 1 });
+        s += box(cx - 60, 50, 60 - hw, 130, { fill: C.grayL, w: 2, r: 0 }) + F.hatch(cx - 60, 50, 60 - hw, 130, { gap: 9 });
+        s += box(cx + hw, 50, 60 - hw, 130, { fill: C.grayL, w: 2, r: 0 }) + F.hatch(cx + hw, 50, 60 - hw, 130, { gap: 9 });
+        var shaftW = i === 0 ? 2 * hw - 12 : (i === 1 ? 2 * hw : 2 * hw + 10);
+        s += box(cx - shaftW / 2, 38, shaftW, 154, { fill: C.blueL, c: C.blue, w: 2, r: 2, op: 0.9 });
+        s += t(cx, 214, cs[i][2], { a: 'm', size: 14, b: 1 });
+      }
+      s += t(240, 244, '최대 틈새 = 구멍 최대 − 축 최소   ·   최대 죔새 = 축 최대 − 구멍 최소', { a: 'm', size: 12.5, c: C.sub });
+      return F.svg(480, 258, s);
+    } },
+
+  maskpick: { topics: ['safety'], cards: ['방진 마스크 등급', '방독 마스크', '송기 마스크', '공기정화식 vs 공기공급식'],
+    cap: '산소가 18% 보다 모자라면 거르는 마스크는 소용없다 — 바깥 공기를 받는 송기 마스크',
+    draw: function () {
+      var s = '';
+      s += box(150, 18, 180, 40, { fill: C.yellowL, c: C.orange, r: 8 }) + t(240, 38, '산소 18% 이상인가?', { a: 'm', b: 1, size: 15, halo: false });
+      s += F.route([[200, 58], [100, 58], [100, 92]], { w: 1.6, head: 9 }) + t(140, 76, '아니오', { size: 13, c: C.red, b: 1 });
+      s += box(20, 96, 160, 54, { fill: C.redL, c: C.red, r: 8 }) + t(100, 116, '송기 마스크', { a: 'm', b: 1, size: 16, c: C.red, halo: false, ans: 1 }) +
+        t(100, 138, '바깥 공기를 보내 줌', { a: 'm', size: 12.5, halo: false });
+      s += F.route([[280, 58], [370, 58], [370, 92]], { w: 1.6, head: 9 }) + t(330, 76, '예 — 걸러 마신다', { size: 13, c: C.blue, b: 1 });
+      s += box(292, 96, 168, 40, { fill: C.grayL, c: C.line, r: 8 }) + t(376, 116, '무엇을 막나?', { a: 'm', b: 1, size: 14, halo: false });
+      s += arrow(330, 136, 290, 170, { w: 1.6, head: 8 }) + arrow(420, 136, 420, 170, { w: 1.6, head: 8 });
+      s += box(200, 174, 150, 52, { fill: C.blueL, c: C.blue, r: 8 }) + t(275, 194, '분진 → 방진', { a: 'm', b: 1, size: 15, c: C.blue, halo: false, ans: 1 }) +
+        t(275, 214, '특급 99 · 1급 94 · 2급 80%', { a: 'm', size: 11.5, halo: false });
+      s += box(360, 174, 110, 52, { fill: C.greenL, c: C.green, r: 8 }) + t(415, 194, '가스 → 방독', { a: 'm', b: 1, size: 15, c: C.green, halo: false, ans: 1 }) +
+        t(415, 214, '파과되면 교체', { a: 'm', size: 11.5, halo: false });
+      s += t(100, 186, '공기공급식', { a: 'm', size: 13, c: C.red }) + t(100, 206, '↔ 공기정화식', { a: 'm', size: 13, c: C.sub });
+      return F.svg(480, 240, s);
+    } },
+
+  extinguish: { topics: ['safety'], cards: ['D급·K급 화재와 소화기', '소화 방법 4가지'],
+    cap: '소화기마다 끌 수 있는 화재가 다르다 — 주방 기름불(K급)은 K급 소화기나 할로겐화합물',
+    draw: function () {
+      var cols = ['A 일반', 'B 유류', 'C 전기', 'K 주방'], rows = [['분말', [1, 1, 1, 0]], ['이산화탄소', [0, 1, 1, 0]], ['할로겐화합물', [1, 1, 1, 1]], ['K급 소화기', [0, 0, 0, 1]]];
+      var s = '';
+      for (var j = 0; j < 4; j++) s += t(196 + j * 74, 30, cols[j], { a: 'm', b: 1, size: 14 });
+      for (var i = 0; i < rows.length; i++) {
+        var y = 46 + i * 38;
+        s += box(14, y, 456, 32, { fill: i % 2 ? C.paper : C.grayL, c: C.edge, r: 4, w: 1 });
+        s += t(24, y + 16, rows[i][0], { b: 1, size: 14.5, halo: false });
+        for (var k = 0; k < 4; k++) s += rows[i][1][k] ? t(196 + k * 74, y + 17, '○', { a: 'm', b: 1, size: 18, c: C.blue, halo: false, ans: 1 })
+                                                       : t(196 + k * 74, y + 17, '–', { a: 'm', size: 15, c: C.line, halo: false });
+      }
+      s += t(240, 218, 'D급(금속 화재: 마그네슘·티타늄·나트륨 등)은 물을 쓰지 않는다', { a: 'm', size: 13, c: C.red, b: 1 });
+      s += t(240, 244, '제거=연료 없앰 · 질식=산소 막음 · 냉각=열 빼앗음 · 억제=연쇄 반응 끊음', { a: 'm', size: 12.5, c: C.sub });
+      return F.svg(480, 258, s);
+    } },
+
+  mtemp: { topics: ['gcode'], cards: ['M109 · M140 · M190', 'M104 / M106·M107'],
+    cap: '온도 M코드는 “정하기만” 과 “정하고 기다리기” 두 짝 — 노즐도 베드도 마찬가지',
+    draw: function () {
+      var s = t(210, 30, '정하기만 하고 다음 줄로', { a: 'm', b: 1, size: 14, c: C.sub }) + t(380, 30, '그 온도까지 기다림', { a: 'm', b: 1, size: 14, c: C.sub });
+      var r = [['노즐', 'M104', 'M109'], ['베드', 'M140', 'M190']];
+      for (var i = 0; i < 2; i++) {
+        var y = 48 + i * 74;
+        s += t(60, y + 32, r[i][0], { a: 'm', b: 1, size: 17 });
+        s += box(130, y, 160, 62, { fill: C.blueL, c: C.blue, r: 8 }) + t(210, y + 32, r[i][1], { a: 'm', b: 1, size: 22, c: C.blue, halo: false, ans: 1 });
+        s += box(300, y, 160, 62, { fill: C.orangeL, c: C.orange, r: 8 }) + t(380, y + 32, r[i][2], { a: 'm', b: 1, size: 22, c: C.orange, halo: false, ans: 1 });
+      }
+      s += t(240, 222, '예) M190 S70 → 베드가 70℃ 가 될 때까지 기다린다', { a: 'm', size: 13.5 });
+      return F.svg(480, 240, s);
+    } },
+
+  grit: { topics: ['post'], cards: ['사포 번호 고르기', '사포(연마)'],
+    cap: '사포 번호가 클수록 입자가 곱다 — 거칠게 깎고, 부드럽게 다듬고, 마지막에 광을 낸다',
+    draw: function () {
+      var z = [['60~120', '거친 연마', C.orange, 30, 150], ['320~600', '부드러운 연마', C.blue, 175, 290], ['800~2000', '광택 연마', C.green, 315, 450]], s = '';
+      s += arrow(24, 120, 462, 120, { w: 1.6, head: 10 }) + t(240, 150, '번호가 클수록 입자가 곱다 →', { a: 'm', size: 13.5, c: C.sub });
+      for (var i = 0; i < 3; i++) {
+        var a = z[i][3], b = z[i][4];
+        s += box(a, 54, b - a, 46, { fill: i === 0 ? C.orangeL : (i === 1 ? C.blueL : C.greenL), c: z[i][2], r: 8 });
+        for (var k = 0; k < (3 - i) * 9; k++) s += dot(a + 8 + ((k * 37) % (b - a - 16)), 62 + ((k * 13) % 30), 3.2 - i, z[i][2]);
+        s += t((a + b) / 2, 36, z[i][0] + '번', { a: 'm', b: 1, size: 15, c: z[i][2], ans: 1 });
+        s += t((a + b) / 2, 178, z[i][1], { a: 'm', b: 1, size: 14 });
+      }
+      s += t(240, 212, '스펀지=곡면 · 종이=접어서 안쪽 · 천=질겨서 오래', { a: 'm', size: 13, c: C.sub });
+      return F.svg(480, 228, s);
     } }
   };
 })();
