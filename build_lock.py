@@ -1,4 +1,4 @@
-# 기출 원문(_src/20NN-N.js)과 문제 그림(img/) -> 암호화(exams.enc · enc/*.enc)
+# 기출 원문(_src/20NN-N.js · rYYYY.js · ys-pNN.js)과 문제 그림(img/) -> 암호화(exams.enc · enc/*.enc)
 #
 #   python build_lock.py
 #
@@ -9,7 +9,7 @@
 #   (자동화설비 필기·반도체설비보전·신재생 등과 같은 방식)
 #
 # 무엇을 잠그고 무엇을 여는가:
-#   잠근다 — 기출 회차 문항(_src/20NN-N.js)과 문제 그림(img/*.png)  = 교재 저작물
+#   잠근다 — 기출 회차 문항(_src/20NN-N.js · rYYYY.js · ys-pNN.js)과 문제 그림(img/*.png)  = 교재 저작물
 #   연다   — data.js ~ data5.js 의 자작 문항·개념 카드             = 직접 만든 것
 #
 # 암호 두 종류 (도구 공용 · _weekly/secret.json):
@@ -37,10 +37,18 @@ OUT = os.path.join(HERE, "exams.enc")
 ITER = 200_000
 
 
+# 회차 파일 이름 — 세 묶음(group)
+#   old      옛 판 교재 기출(PART 09 최신기출문제)       _src/2018-1.js …   (group 칸 없으면 old)
+#   restored 2025판 기출복원(PART 07 최신 기출복원문제)  _src/r2025.js · r2020-1.js …
+#   expect   2025판 단원별 출제 예상 문제(PART 01~06)   _src/ys-p01.js …
+SRC_RE = re.compile(r"^(\d{4}-\d+|r\d{4}(-\d+)?|ys-p\d{2})\.js$")
+GROUPS = ["old", "restored", "expect"]
+
+
 def load_exams():
-    files = sorted(f for f in os.listdir(SRC) if re.match(r"^\d{4}-\d+\.js$", f))
+    files = sorted(f for f in os.listdir(SRC) if SRC_RE.match(f))
     if not files:
-        raise SystemExit("_src/ 에 기출 회차 파일(YYYY-N.js)이 없습니다")
+        raise SystemExit("_src/ 에 기출 회차 파일(YYYY-N.js · rYYYY.js · ys-pNN.js)이 없습니다")
     js = "global.window=global;" + "".join(
         "require(%s);" % json.dumps(os.path.join(SRC, f).replace("\\", "/")) for f in files
     ) + "process.stdout.write(JSON.stringify(EXAMS3D))"
@@ -48,12 +56,32 @@ def load_exams():
     if r.returncode:
         raise SystemExit("node 평가 실패:\n" + r.stderr)
     exams = json.loads(r.stdout)
-    exams.sort(key=lambda e: (e["year"], e["round"]))
+    keys = [e["key"] for e in exams]
+    dup = sorted({k for k in keys if keys.count(k) > 1})
+    if dup:
+        raise SystemExit("회차 key 가 겹칩니다: " + ", ".join(dup))
+    for e in exams:
+        e.setdefault("group", "old")
+        if e["group"] not in GROUPS:
+            raise SystemExit("%s: group 은 %s 중 하나여야 합니다" % (e["key"], "/".join(GROUPS)))
+        e.pop("pdf", None)                                   # 크롭용(crop.py) — 화면엔 필요 없음
+    exams.sort(key=lambda e: (GROUPS.index(e["group"]), e.get("year") or 0, e.get("round") or 0, e["key"]))
     for e in exams:
         for q in e["questions"]:
             if q.pop("crop", None):
                 q["img"] = "%s-q%02d.png" % (e["key"], q["no"])
     return exams
+
+
+def check_plain_not_tracked():
+    """평문(_src/ · img/)이 git 에 올라가 있으면 멈춘다 — 교재 저작물."""
+    try:
+        out = subprocess.run(["git", "-C", HERE, "ls-files", "_src", "img"],
+                             capture_output=True, text=True, encoding="utf-8").stdout.split()
+    except Exception:
+        return
+    if out:
+        raise SystemExit("  ⚠ 평문이 git 에 있습니다(커밋 금지): " + ", ".join(out[:10]))
 
 
 def main():
@@ -122,7 +150,8 @@ def main():
 
     io.open(OUT, "w", encoding="utf-8").write(json.dumps({
         "v": 2, "cipher": "AES-GCM", "gz": True, "build": build_id,
-        "rounds": [{"key": e["key"], "title": e["title"], "n": len(e["questions"])} for e in exams],
+        "rounds": [{"key": e["key"], "title": e["title"], "group": e["group"], "n": len(e["questions"])}
+                   for e in exams],
         "n": nq,
         "kdf": {"name": "PBKDF2", "hash": "SHA-256", "iter": ITER,
                 "salt": base64.b64encode(salt).decode()},
@@ -130,12 +159,18 @@ def main():
         "keys": keys,
     }, ensure_ascii=False))
 
+    for g in GROUPS:
+        gs = [e for e in exams if e["group"] == g]
+        if gs:
+            print("    %-8s %d묶음 %d문항  (%s)" % (g, len(gs), sum(len(e["questions"]) for e in gs),
+                                            " · ".join(e["key"] for e in gs)))
     print("  기출 %d회차 · %d문항 · 원본 %dKB -> gzip %dKB -> exams.enc %dKB"
           % (len(exams), nq, len(payload.encode("utf-8")) // 1024, len(gz) // 1024,
              os.path.getsize(OUT) // 1024))
     print("  문제 그림 %d장 -> enc/  (빌드 표식 %s)" % (len(used) - len(missing), build_id))
     if missing:
         raise SystemExit("  ⚠ img/ 에 없는 그림: " + ", ".join(missing) + "  (python _src/crop.py 먼저)")
+    check_plain_not_tracked()
     cur = weekly.this_week(cfg)
     if cur:
         print("  이번 주 학생 코드: %s %s   (%s ~ %s)" % (cur[3][:4], cur[3][4:], cur[1], cur[2]))
