@@ -875,7 +875,7 @@ renderHome();
     var a = e.target.closest && e.target.closest('a[href]');
     if (!a || !keep.length) return;
     var h = a.getAttribute('href');
-    if (/^(index|practical|past)\.html/.test(h)) a.href = carryQ(h);
+    if (/^(index|practical|past|theory)\.html/.test(h)) a.href = carryQ(h);
   }, true);
 })();
 </script>
