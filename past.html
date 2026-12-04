@@ -124,7 +124,7 @@
 </head>
 <body>
 <div class="wrap">
-  <header><div class="logo">📜 기출 CBT<small id="hdrSub">3D프린터운용기능사 필기 · 교재 수록 기출</small></div></header>
+  <header><div class="logo">📜 기출 CBT<small id="hdrSub">3D프린터운용기능사 · 교재 수록 기출</small></div></header>
 
   <!-- HOME -->
   <section class="screen on" id="s-home">
@@ -393,7 +393,7 @@ function renderHome(){
   const rounds=roundsAll();
   if(!rounds.length){box.innerHTML='<div class="empty">회차 목록을 불러오는 중…</div>';}
   else{
-    $('hdrSub').textContent='3D프린터운용기능사 필기 · '+groupSummary(rounds);
+    $('hdrSub').textContent='3D프린터운용기능사 · '+groupSummary(rounds);
     $('heroTxt').innerHTML='교재에 실린 '+groupSummary(rounds,true).replace(/<b>/g,'<b style="color:#fff">')+'입니다.';
     $('footSrc').textContent=srcLine(rounds);
     if(EX) $('mixMeta').textContent=mixDesc()+'에서 20문항을 고르게 뽑아요. 푸는 동안 정답·점수는 감추고 마지막에 한 번 채점합니다.';
@@ -492,7 +492,7 @@ function encImgUrl(nm){
     .then(p=>{const url=URL.createObjectURL(new Blob([p],{type:'image/png'}));ENC_CACHE[nm]=url;return url;});
 }
 if(window.PrintExam) PrintExam.attach({
-  tool:'3D프린터운용기능사 필기', mount:'#pePrint',
+  tool:'3D프린터운용기능사', mount:'#pePrint',
   isTeacher:()=>!!(LOCK_INFO&&LOCK_INFO.role==='teacher'),
   sets:()=>(EX||[]).map(e=>({id:e.key, title:e.title, group:GROUPS[grpOf(e)].t,
     items:e.questions.map(q=>({q:qHtml(q), o:(q.c||[]).map(esc), a:q.a-1,
@@ -548,7 +548,7 @@ function cbtSet(){
   clearInterval(timerId);
   const P=Q, mix=$('mixChk').checked, lab=setLabel(), prac=P.mode!=='exam';
   let prev=[];
-  CBTExam.start({tool:'3D프린터운용기능사 필기', title:lab+(mix&&P.key!=='mix'&&P.key!=='wrong'?' · 섞어서':''),
+  CBTExam.start({tool:'3D프린터운용기능사', title:lab+(mix&&P.key!=='mix'&&P.key!=='wrong'?' · 섞어서':''),
     items:P.list.map((q,i)=>({q:qHtml(q), o:(q.c||[]).map(esc), a:q.a-1,
       e:esc(q.e||'').replace(/\n/g,'<br>'), no:i+1})),
     practice:prac, minutes:prac?0:(P.minutes||0), pass:prac?undefined:{score:60}, calc:true, paint:node=>fillEnc(node),
@@ -796,10 +796,11 @@ function finish(){
   $('rRank').innerHTML='';
   if(window.Rank){try{const rk=Rank.award(pct,{mode});if(Rank.resultBox)$('rRank').innerHTML=Rank.resultBox(rk)||'';
     if(rk&&rk.tierUp&&window.FX)FX.banner({icon:rk.tierAfter.icon,title:rk.tierAfter.name+' 승급!',sub:rk.after+' RP',stars:3});}catch(_){}}
-  if(window.FX&&FX.banner){try{FX.banner({title:pass?'합격선 통과!':'완주!',sub:`${c} / ${n} 정답 · ${pct}점`,
-    stars:pct>=90?3:pct>=60?2:pct>=40?1:0});}catch(_){}}
   renderReview();
   mountSubmit(pct,c,n,mode);
+  /* 배너는 화면 전체를 덮어 「결과 제출」 단추가 안 보인다 — 제출 단추를 먼저 붙이고, 배너 단추로 닫으면 그 단추로 데려다 준다 */
+  if(window.FX&&FX.banner){try{FX.banner({title:pass?'합격선 통과!':'완주!',sub:`${c} / ${n} 정답 · ${pct}점`,
+    stars:pct>=90?3:pct>=60?2:pct>=40?1:0,btn:$('rcBtn')?'📤 결과 제출하러 가기':'계속하기 →',onClose:showSubmitBtn});}catch(_){}}
   go('result');
 }
 function renderReview(){
@@ -827,6 +828,14 @@ function submitMode(){
   return '3D프린터운용기능사 — 기출 '+e.title.replace(' 기출문제','')+tail;
 }
 const shortTxt=(t,l)=>{t=String(t==null?'':t);return t.length>l?t.slice(0,l-1)+'…':t;};
+/* 클리어 배너를 닫으면 「결과 제출」 단추를 화면 가운데로 가져와 잠깐 반짝이게 한다 */
+function showSubmitBtn(){
+  const b=$('rcBtn'); if(!b) return;
+  try{ b.scrollIntoView({block:'center',behavior:'smooth'}); }catch(_){ b.scrollIntoView(); }
+  b.style.transition='box-shadow .3s'; b.style.boxShadow='0 0 0 4px #fbbf24';
+  setTimeout(()=>{ b.style.boxShadow=''; },1600);
+  try{ b.focus({preventScroll:true}); }catch(_){}
+}
 function mountSubmit(pct,c,n,mode,anchorEl){
   lastResult={mode,score:pct,correct:c,total:n,
     wrong:Q.list.map((q,i)=>({q,i,ch:Q.ans[i]})).filter(x=>x.ch!==x.q.a-1)

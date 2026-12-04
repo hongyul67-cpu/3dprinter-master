@@ -171,7 +171,7 @@ function render() {
     '<div class="muted">준비 중(' + todo.length + '형) — 2026 공개문제에는 27형이 실려 있습니다.</div></div>'));
   v.appendChild(gc);
 
-  v.appendChild(el('<div class="card muted">필기 공부는 <a href="index.html">3D프린터 마스터(필기)</a> · 기출은 <a href="past.html">📜 기출 CBT</a>. ' +
+  v.appendChild(el('<div class="card muted">필기 공부는 <a href="index.html">🖨️ 3D프린터 마스터 홈</a> · 기출은 <a href="past.html">📜 기출 CBT</a>. ' +
     '이 화면의 도면 그림은 공개문제를 보고 <b>직접 그린 약도</b>입니다(주요 치수만) — 실제 시험 도면을 함께 보세요.</div>'));
 }
 
@@ -412,6 +412,14 @@ function showQ() {
     paint();
   }
 }
+/* 클리어 배너를 닫으면 「결과 제출」 단추를 화면 가운데로 가져와 잠깐 반짝이게 한다 */
+function showSubmitBtn() {
+  var b = document.getElementById('rcBtn'); if (!b) return;
+  try { b.scrollIntoView({ block: 'center', behavior: 'smooth' }); } catch (e) { b.scrollIntoView(); }
+  b.style.transition = 'box-shadow .3s'; b.style.boxShadow = '0 0 0 4px #fbbf24';
+  setTimeout(function () { b.style.boxShadow = ''; }, 1600);
+  try { b.focus({ preventScroll: true }); } catch (e) {}
+}
 function showResult() {
   var N = TS.Q.length, pct = Math.round(TS.ok / N * 100), sec = Math.round((Date.now() - TS.t0) / 1000);
   ST.best[TS.id] = Math.max(ST.best[TS.id] || 0, pct); save();
@@ -439,7 +447,9 @@ function showResult() {
       id: 'rcBtn', className: 'btn btn-primary', mode: mode, extra: ['3D 모델링 · 출력 실무', '실기 ' + TS.title + ' ' + pct + '점'] });
     if (btn) { btn.style.width = '100%'; btn.textContent = '📤 [실기 ' + TS.title + '] 결과 제출'; }
   }
-  try { if (window.FX && pct >= 60) FX.banner({ title: pct >= 90 ? TS.title + ' 완벽!' : TS.title + ' 통과!', sub: pct + '점', stars: FX.starsFor ? FX.starsFor(TS.bad.length) : 0 }); } catch (e) { console.warn('FX', e); }
+  try { if (window.FX && pct >= 60) FX.banner({ title: pct >= 90 ? TS.title + ' 완벽!' : TS.title + ' 통과!', sub: pct + '점', stars: FX.starsFor ? FX.starsFor(TS.bad.length) : 0,
+    /* 배너는 화면 전체를 덮어 아래 「결과 제출」 단추가 안 보인다 — 배너 단추로 닫으면 제출 단추로 데려다 준다 */
+    btn: $('#rcBtn') ? '📤 결과 제출하러 가기' : '계속하기 →', onClose: showSubmitBtn }); } catch (e) { console.warn('FX', e); }
   try { if (window.Rank) { var res = Rank.award(pct, { mode: mode }); $('#rankBox').innerHTML = Rank.resultBox(res); } } catch (e) { console.warn('Rank', e); }
 }
 

@@ -780,7 +780,7 @@ function cxRun(list,opt){
   quiz=P;
   let prev=[];
   CBTExam.start({
-    tool:'3D프린터운용기능사 필기', title:opt.title, items:built.map(b=>b.it),
+    tool:'3D프린터운용기능사', title:opt.title, items:built.map(b=>b.it),
     practice:!!opt.practice, minutes:0, pass:opt.practice?undefined:{score:60},
     subjects:TOPICS.map(t=>t.icon+' '+t.name),
     onChange:opt.practice?st=>{
