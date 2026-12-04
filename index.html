@@ -8,7 +8,7 @@
 <script src="https://hongyul67-cpu.github.io/links/cbt-exam.js"></script>
 <script src="https://hongyul67-cpu.github.io/links/cbt-home.js"></script>   <!-- cbt-exam.js 다음 -->
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>🖨️ 3D프린터 마스터 — 운용기능사 필기 학습게임</title>
+<title>🖨️ 3D프린터 마스터 — 운용기능사 필기·실기 학습게임</title>
 <style>
   :root{
     --bg:#0f1424; --bg2:#161d33; --card:#1e2740; --card2:#25314f;
@@ -210,7 +210,7 @@
 <div class="flash" id="flash"></div>
 <div class="wrap">
   <header>
-    <div class="logo">🖨️ 3D프린터 마스터<small>운용기능사 필기 학습게임</small></div>
+    <div class="logo">🖨️ 3D프린터 마스터<small>운용기능사 필기·실기 학습게임</small></div>
     <div class="hud">
       <div class="chip" id="whoChip" style="display:none;cursor:pointer" onclick="go('login')" title="프로필 변경"><span class="sync-dot" id="syncDot"></span> <b id="whoName">-</b></div>
       <div class="chip" id="hudScoreChip">⭐ <b id="hudScore">0</b></div>
@@ -234,7 +234,7 @@
   <!-- HOME -->
   <section class="screen on" id="s-home">
     <div class="hero">
-      <h1>3D프린터운용기능사 필기, 게임으로 정복! 🎮</h1>
+      <h1>3D프린터운용기능사 필기·실기, 게임으로 정복! 🎮</h1>
       <p>처음 배우는 학생도 OK. <b style="color:#fff">개념 학습</b>으로 익히고 → <b style="color:#fff">연습 문제</b>로 다진 뒤 → <b style="color:#fff">종합시험</b>으로 실력을 확인해요.<br>틀린 문제는 자동으로 <b style="color:#fff">오답노트</b>에 모입니다.</p>
     </div>
     <div class="modes">
@@ -250,9 +250,13 @@
         <div class="ic">🧪</div><h3>종합시험 (20문항)</h3>
         <p>실전처럼 20문항. 푸는 동안에는 정답·해설·점수를 알려주지 않고, 끝나면 <b>오답노트</b>와 함께 채점해 줘요.</p>
       </div>
-      <div class="mode" onclick="location.href='past.html'">
-        <div class="ic">📜</div><h3>기출 CBT <small style="opacity:.7">(5회 300문항 · 🔒코드)</small></h3>
-        <p>교재에 실린 실제 기출 2018~2021 5회. <b>풀이 보기 → 연습 → 60분 실전</b> 순서로 풀어요. 선생님 코드가 있어야 열려요.</p>
+      <div class="mode" onclick="location.href=(window.carryQ||String)('practical.html')">
+        <div class="ic">🏭</div><h3>실기 공개도면 <small style="opacity:.7">(27형)</small></h3>
+        <p>시험 안내 → 작업 흐름·인벤터 명령·슬라이서·프린터 세팅 배우기 → <b>도면별 배우기 → 테스트</b>. 공개도면 01~27.</p>
+      </div>
+      <div class="mode" onclick="location.href=(window.carryQ||String)('past.html')">
+        <div class="ic">📜</div><h3>기출 CBT <small style="opacity:.7">(15묶음 705문항 · 🔒코드)</small></h3>
+        <p>옛 판 기출 5회 · 2025판 기출복원 2022~2025 · 단원별 예상 문제. <b>풀이 보기 → 연습 → 실전</b> 순서로 풀어요. 선생님 코드가 있어야 열려요.</p>
       </div>
       <div class="mode" onclick="openBoard()">
         <div class="ic">📽️</div><h3>수업 슬라이드 열기 <small style="opacity:.7">(선생님용)</small></h3>
@@ -268,7 +272,7 @@
       <div class="bar"><span id="homeBar"></span></div>
     </div>
     <div class="foot">
-      3D프린터운용기능사 필기 대비 · 개념 학습 + 기출 스타일 문제은행<br>
+      3D프린터운용기능사 필기·실기 대비 · 개념 학습 + 기출 스타일 문제은행 + 실기 공개도면<br>
       진행상황은 이 브라우저에 저장됩니다.
     </div>
   </section>
@@ -690,8 +694,10 @@ function homeNew(){
      desc:`${scopeName} · ${Math.min(setupCount,avail)}문항 — 고르면 바로 정답·해설 · 범위는 아래 칸에서`,onClick:startQuizFromSetup},
     {id:'exam',kind:'exam',icon:'🧪',title:'종합시험 20문항',primary:true,
      desc:'전 범위 주제별로 고르게 · 푸는 동안 정답·점수는 감추고 끝나면 한 번에 채점 · 결과 제출',onClick:startExam},
+    {id:'prac',kind:'exam',icon:'🏭',title:'실기 공개도면',badge:'27형',
+     desc:'시험 안내 → 작업 흐름·인벤터 명령·슬라이서·프린터 세팅 배우기 → 도면별 배우기 → 테스트(치수·명령·순서·조립 공차)',href:'practical.html'},
     {id:'past',kind:'exam',icon:'📜',title:'기출 CBT',badge:'🔒 코드',
-     desc:'교재 실제 기출 2018~2021 5회 300문항 · 풀이 보기 → 연습 → 60분 실전',href:'past.html'},
+     desc:'교재 기출 705문항 — 옛 판 기출 5회 · 2025판 기출복원 4회 · 단원별 예상 문제 6묶음 · 풀이 보기 → 연습 → 실전',href:'past.html'},
     {id:'wrong',kind:'review',icon:'📕',title:'오답노트',badge:wn?wn+'문항':'',
      desc:wn?'틀린 문제의 정답·해설을 모아 봐요':'아직 쌓인 오답이 없어요',disabled:!wn,onClick:()=>go('wrong')},
     {id:'retry',kind:'review',icon:'🔁',title:'오답 다시 풀기',
@@ -740,22 +746,23 @@ function homeNew(){
     after(el){el.querySelector('#chReset').onclick=resetAll;}});
 
   CBTHome.render({
-    tool:'3D프린터 마스터', icon:'🖨️', sub:'3D프린터운용기능사 필기 · 배우기 → 게임 → 연습 → 시험',
+    tool:'3D프린터 마스터', icon:'🖨️', sub:'3D프린터운용기능사 필기·실기 · 배우기 → 게임 → 연습 → 시험 → 실기',
     who: ST.name?esc((ST.cls?ST.cls+' ':'')+ST.name):'이름 없음',
     onWho:()=>{whoEdit=true;homeNew();setTimeout(()=>{const i=document.getElementById('chName');if(i){i.scrollIntoView({block:'center'});i.focus();}},50);},
     stats:[{value:total+'문항',label:'연습 문제은행'},{value:seen,label:'풀어 본 문항',sub:pct+'%'},
            {value:ok,label:'맞힌 문항'},{value:'⭐ '+ST.score,label:'내 점수'}]
       .concat(rk&&rk.tier?[{value:rk.tier.full||rk.tier.name,label:'내 계급',sub:(rk.rp||0)+' RP'}]:[]),
     notice:'처음이면 <b>📚 개념 학습</b>부터 — 카드를 뒤집으면 정답이 적혀 있어 맞힐 필요가 없어요. '+
-      '<b>🧩 짝 맞추기</b>로 손에 익히고 → <b>🏆 연습 문제</b>로 다진 뒤 → <b>🧪 종합시험</b>·<b>📜 기출 CBT</b>로 실력을 확인해요. 틀린 문제는 자동으로 오답노트에 모입니다.',
+      '<b>🧩 짝 맞추기</b>로 손에 익히고 → <b>🏆 연습 문제</b>로 다진 뒤 → <b>🧪 종합시험</b>·<b>📜 기출 CBT</b>로 실력을 확인해요. 실기는 <b>🏭 실기 공개도면</b>에서 도면마다 배우고 테스트해요. 틀린 문제는 자동으로 오답노트에 모입니다.',
     modes, sections:secs,
     teacher:{
       html:`<div class="ch-row"><button type="button" class="ch-btn" data-ch="board" id="chBoard">📽️ 수업 슬라이드 열기${nLesson?' · '+nLesson+'장':''}</button></div>`+
         '<div class="ch-muted" style="margin-top:6px">교실 앞에 띄우는 화면 — <b>요점 → 발문 → 퀴즈 → 정답</b> 순서로 하나씩 열고, 정답 뒤 단추로 그 항목 문제풀이로 넘어가요. '+
         '교재 기출 시험지 PDF는 <b>📜 기출 CBT</b> 쪽 선생님용 칸에 있어요(교사 암호로 열었을 때).</div>',
       after(el){el.querySelector('#chBoard').onclick=openBoard;}},
-    foot:'3D프린터운용기능사 필기 대비 · 연습 문제 521문항은 기출을 보고 개념을 새로 문제로 만든 것(원문 아님)입니다.<br>'+
-      '기출 CBT는 교재 수록 실제 기출이라 코드로 잠겨 있어요.'
+    foot:'3D프린터운용기능사 필기·실기 대비 · 연습 문제 '+total+'문항은 기출을 보고 개념을 새로 문제로 만든 것(원문 아님)입니다.<br>'+
+      '기출 CBT는 교재 수록 기출이라 코드로 잠겨 있어요. 옛 판 기출 5회(2018-1 ~ 2021-2)는 2025판 기출복원 2018~2021과 같은 시험이라 한 번만 실었어요.<br>'+
+      '실기 도면 그림은 공단 공개도면을 보고 직접 그린 약도(주요 치수만)예요 — 실제 연습은 공개도면으로 하세요.'
   });
 }
 
@@ -1353,6 +1360,27 @@ hud();
   var t; try{ t=new URLSearchParams(location.search).get('t'); }catch(e){ return }
   if(!t || !TOPMAP[t]) return;
   renderHome(); hud(); startQuiz(t, 8);
+})();
+</script>
+<script>
+/* 다른 화면(index · practical · past)으로 갈 때 제출 링크 설정(?rc= 등)을 그대로 가져간다(공유압 마스터와 같은 스니펫).
+   collector.js 는 설정을 주소에서만 읽으므로, 이게 없으면 화면을 옮기는 순간 제출 단추가 「링크 없음」이 된다. */
+(function () {
+  var KEEP = ['rc', 'cls', 'max', 'sec', 'fixcls', 'name', 'grade', 'dept', 'fix', 'tool'];
+  var q = new URLSearchParams(location.search), keep = [];
+  KEEP.forEach(function (k) { if (q.has(k)) keep.push([k, q.get(k)]); });
+  window.carryQ = function (href) {
+    if (!keep.length) return href;
+    var u = new URL(href, location.href);
+    keep.forEach(function (kv) { if (!u.searchParams.has(kv[0])) u.searchParams.set(kv[0], kv[1]); });
+    return u.href;
+  };
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href]');
+    if (!a || !keep.length) return;
+    var h = a.getAttribute('href');
+    if (/^(index|practical|past)\.html/.test(h)) a.href = carryQ(h);
+  }, true);
 })();
 </script>
 <!-- 공용 기록 초기화 (교실 공용 PC용) -->

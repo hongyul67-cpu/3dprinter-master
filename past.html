@@ -128,7 +128,7 @@
 
   <!-- HOME -->
   <section class="screen on" id="s-home">
-    <button class="back" onclick="location.href='index.html'">🏠 처음으로</button>
+    <button class="back" onclick="location.href=(window.carryQ||String)('index.html')">🏠 처음으로</button>
     <div class="hero">
       <h1>📜 3D프린터운용기능사 기출 CBT</h1>
       <p><span id="heroTxt">교재에 실린 기출입니다.</span><br>
@@ -593,7 +593,7 @@ function cbtSet(){
 }
 
 /* ═════════════ 새 첫 화면 — 공용 틀 links/cbt-home.js (CBT 도구 11곳이 같은 배치, 2026-12-03) ═════════════
-   위 띠 → 숫자 타일 → 잠금 → 큰 카드(풀이 보기 → 연습 → 5회 섞어 종합시험 → 기출 오답) → 시험 설정(섞기) →
+   위 띠 → 숫자 타일 → 잠금 → 큰 카드(풀이 보기 → 연습 → 섞어 종합시험(옛 판 + 기출복원) → 기출 오답) → 시험 설정(섞기) →
    회차 목록(회차마다 📖 풀이 보기 · ✏️ 연습 · 🧪 실전 60분) → 선생님용(시험지 PDF · 이번 주 학생 코드).
    틀이 떠 있는 동안 예전 .wrap 은 숨기고, 풀이 보기로 가면(go) 다시 보인다.
    id 겹침 함정 — 새 잠금 칸도 lockPw·lockGo·lockMsg·lockN 을 쓴다(unlock()·시험 스크립트가 이 id 로 찾음).
@@ -690,7 +690,8 @@ function homeNew(){
           if(w) w.innerHTML=`🔑 이번 주 학생 코드 — <b>${c?c.slice(0,4)+' '+c.slice(4):'–'}</b> (${semNote()})`;}).catch(()=>{});
       }} : null,
     foot:esc(rounds.length?srcLine(rounds):'문항 출처: 3D프린터운용기능사 교재')+' · 수업용으로만 씁니다.<br>'+
-      '교재 원문의 인쇄 오류는 고치지 않고 문항 아래 📝 메모로 알려 줍니다.'
+      '교재 원문의 인쇄 오류는 고치지 않고 문항 아래 📝 메모로 알려 줍니다(정답·발문이 분명히 틀린 몇 문항만 바로잡고 메모로 표시).<br>'+
+      '옛 판 기출 5회(2018-1 ~ 2021-2)는 2025판 기출복원 2018~2021과 같은 시험이라 한 번만 실었어요.'
   });
   if(window.PrintExam) PrintExam.refresh();   // 교사로 열렸으면 「시험지 PDF」 단추
 }
@@ -847,6 +848,27 @@ getMeta().then(m=>{ const n=$('lockN'); if(n) n.textContent=groupSummary(roundsA
   (function next(i){ if(i>=t.length)return; unlock(t[i],true).then(ok=>{ if(!ok)next(i+1); }); })(0);
 }catch(_){}})();
 renderHome();
+</script>
+<script>
+/* 다른 화면(index · practical · past)으로 갈 때 제출 링크 설정(?rc= 등)을 그대로 가져간다(공유압 마스터와 같은 스니펫).
+   collector.js 는 설정을 주소에서만 읽으므로, 이게 없으면 화면을 옮기는 순간 제출 단추가 「링크 없음」이 된다. */
+(function () {
+  var KEEP = ['rc', 'cls', 'max', 'sec', 'fixcls', 'name', 'grade', 'dept', 'fix', 'tool'];
+  var q = new URLSearchParams(location.search), keep = [];
+  KEEP.forEach(function (k) { if (q.has(k)) keep.push([k, q.get(k)]); });
+  window.carryQ = function (href) {
+    if (!keep.length) return href;
+    var u = new URL(href, location.href);
+    keep.forEach(function (kv) { if (!u.searchParams.has(kv[0])) u.searchParams.set(kv[0], kv[1]); });
+    return u.href;
+  };
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href]');
+    if (!a || !keep.length) return;
+    var h = a.getAttribute('href');
+    if (/^(index|practical|past)\.html/.test(h)) a.href = carryQ(h);
+  }, true);
+})();
 </script>
 <script src="https://hongyul67-cpu.github.io/links/reset.js"></script>
 <script src="https://hongyul67-cpu.github.io/links/backbar.js"></script>
