@@ -762,8 +762,8 @@ function homeNew(){
       '<b>🧩 짝 맞추기</b>로 손에 익히고 → <b>🏆 연습 문제</b>로 다진 뒤 → <b>🧪 종합시험</b>·<b>📜 기출 CBT</b>로 실력을 확인해요. 실기는 <b>🏭 실기 공개도면</b>에서 도면마다 배우고 테스트해요. 틀린 문제는 자동으로 오답노트에 모입니다.',
     modes, sections:secs,
     teacher:{
-      html:`<div class="ch-row"><a class="ch-btn pri" data-ch="theory" href="theory.html">📽️ 이론 수업 12차시 (차시별 슬라이드 · 퀴즈 · 과제)</a>`+
-        `<button type="button" class="ch-btn" data-ch="board" id="chBoard">📽️ 요약 슬라이드 열기${nLesson?' · '+nLesson+'장':''}</button></div>`+
+      html:`<div class="ch-row"><a class="ch-btn pri" data-ch="theory" href="theory.html" style="white-space:normal;text-align:center;max-width:100%">📽️ 이론 수업 12차시 (차시별 슬라이드 · 퀴즈 · 과제)</a>`+
+        `<button type="button" class="ch-btn" data-ch="board" id="chBoard" style="white-space:normal;text-align:center;max-width:100%">📽️ 요약 슬라이드 열기${nLesson?' · '+nLesson+'장':''}</button></div>`+
         '<div class="ch-muted" style="margin-top:6px"><b>이론 수업 12차시</b>는 차시마다 학습목표 → 본 슬라이드 → 정리(빈칸) → 과제 안내까지 한 벌이고, 학생은 같은 화면에서 확인 퀴즈 · 과제를 제출해요. '+
         '<b>요약 슬라이드</b>는 전 범위를 '+nLesson+'장으로 훑는 복습용 — <b>요점 → 발문 → 퀴즈 → 정답</b> 순서로 하나씩 열고, 정답 뒤 단추로 그 항목 문제풀이로 넘어가요. '+
         '교재 기출 시험지 PDF는 <b>📜 기출 CBT</b> 쪽 선생님용 칸에 있어요(교사 암호로 열었을 때).</div>',
