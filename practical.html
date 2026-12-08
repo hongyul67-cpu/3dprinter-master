@@ -8,8 +8,8 @@
 <script src="https://hongyul67-cpu.github.io/links/fixorder.js"></script>
 <style>
   :root{
-    --bg:#f5f6f8; --card:#fff; --line:#e2e5ea; --tx:#1c2430; --dim:#6b7684;
-    --pri:#2563eb; --ok:#12a150; --no:#e5484d; --warn:#f5a524; --p1:#dbeafe; --p2:#ffedd5;
+    --bg:#f6f7fb; --card:#fff; --line:#e8ebf2; --tx:#2b2f3a; --dim:#5f667a;
+    --pri:#2563eb; --ok:#12a150; --no:#e5484d; --warn:#c87f09; --p1:#dbeafe; --p2:#ffedd5;
   }
   *{box-sizing:border-box}
   body{margin:0;background:var(--bg);color:var(--tx);
@@ -81,6 +81,24 @@
   .progress > i{display:block;height:100%;background:var(--pri);width:0;transition:width .25s}
   .score{font-size:34px;font-weight:900;letter-spacing:-1px}
   @media (max-width:520px){ .card{padding:14px 13px} .qtext{font-size:16px} }
+
+  /* ── 귀여운 키트 (lighten.py 2026-12-08) — 통통한 단추·둥근 카드 ── */
+  .panel,.card{border-width:2px;border-radius:24px;box-shadow:0 4px 0 #e8ebf2}
+  .tab{border-width:2px;border-radius:16px;font-weight:800;box-shadow:0 3px 0 #e8ebf2;transition:transform .07s,box-shadow .07s}
+  .tab:active{transform:translateY(3px);box-shadow:none}
+  .tab[aria-pressed="true"],.tab.on,.tab.active{box-shadow:0 3px 0 #3361e0}
+  .tab.arcade{background:#ffb020;color:#fff;border-color:#ffb020;box-shadow:0 3px 0 #e0900a}
+  .tab.arcade:hover{color:#fff;filter:brightness(1.05)}
+  .btn{border-radius:16px;font-weight:900;transition:transform .07s,box-shadow .07s}
+  .btn:not(.ghost):not(:disabled){box-shadow:0 4px 0 #3361e0}
+  .btn.ghost{border-width:2px;box-shadow:0 4px 0 #e8ebf2}
+  .btn.sec:not(:disabled){box-shadow:0 4px 0 #dfe3ec}
+  .btn.green:not(:disabled){box-shadow:0 4px 0 #11803a}
+  .btn.red:not(:disabled){box-shadow:0 4px 0 #b8304a}
+  .btn:active:not(:disabled){transform:translateY(4px);box-shadow:none}
+  .choice{border-radius:16px;box-shadow:0 3px 0 #e8ebf2}
+  .choice.correct{box-shadow:0 3px 0 #58cc6a}
+  .choice.wrong{box-shadow:0 3px 0 #ff8a9a}
 </style>
 </head>
 <body>

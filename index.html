@@ -11,16 +11,16 @@
 <title>🖨️ 3D프린터 마스터 — 운용기능사 필기·실기 학습게임</title>
 <style>
   :root{
-    --bg:#0f1424; --bg2:#161d33; --card:#1e2740; --card2:#25314f;
-    --line:#33406a; --txt:#eaf0ff; --sub:#9fb0d6; --dim:#6c7ba6;
-    --accent:#37c2ff; --accent2:#5b8bff; --good:#34d399; --bad:#fb7185;
-    --gold:#ffcf5c; --shadow:0 8px 30px rgba(0,0,0,.35);
+    --bg:#f6f7fb; --bg2:#f3f5fa; --card:#ffffff; --card2:#f3f5fa;
+    --line:#e8ebf2; --txt:#2b2f3a; --sub:#5f667a; --dim:#5f667a;
+    --accent:#0098da; --accent2:#5b8bff; --good:#229d70; --bad:#fa536b;
+    --gold:#b88200; --shadow:0 8px 30px rgba(0,0,0,.35);
   }
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   html,body{margin:0;padding:0}
   body{
     font-family:'Malgun Gothic','맑은 고딕',system-ui,-apple-system,sans-serif;
-    background:radial-gradient(1200px 600px at 50% -10%,#1b2540 0,var(--bg) 60%);
+    background:radial-gradient(1200px 600px at 50% -10%,#e9ecf6 0,var(--bg) 60%);
     color:var(--txt); min-height:100vh; padding-bottom:40px;
   }
   .wrap{max-width:860px;margin:0 auto;padding:14px}
@@ -40,15 +40,15 @@
   .btn{cursor:pointer;border:none;border-radius:14px;font-family:inherit;font-weight:800;
     transition:transform .08s, box-shadow .15s, background .15s;user-select:none}
   .btn:active{transform:scale(.97)}
-  .btn-primary{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#04101f;
-    padding:14px 20px;font-size:16px;box-shadow:0 6px 18px rgba(55,194,255,.3)}
+  .btn-primary{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#f3f6fa;
+    padding:14px 20px;font-size:16px;box-shadow:0 6px 18px rgba(0,152,218,.3)}
   .btn-ghost{background:var(--card);color:var(--txt);border:1px solid var(--line);padding:12px 16px;font-size:14px}
   .btn-ghost:hover{background:var(--card2)}
   .screen{display:none;animation:fade .3s}
   .screen.on{display:block}
   @keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
   /* home */
-  .hero{background:linear-gradient(135deg,#20305a,#17203a);border:1px solid var(--line);
+  .hero{background:linear-gradient(135deg,#e2e7f4,#eaeef7);border:1px solid var(--line);
     border-radius:20px;padding:22px;margin:8px 0 16px;box-shadow:var(--shadow)}
   .hero h1{margin:0 0 6px;font-size:24px}
   .hero p{margin:0;color:var(--sub);font-size:14px;line-height:1.6}
@@ -62,7 +62,7 @@
   .row{display:flex;gap:10px;flex-wrap:wrap}
   .subbtns{display:flex;gap:10px;margin-top:6px;flex-wrap:wrap}
   .progress-line{margin-top:14px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:13px;color:var(--sub)}
-  .bar{height:8px;background:#0c1226;border-radius:99px;overflow:hidden;margin-top:8px}
+  .bar{height:8px;background:#f0f2f9;border-radius:99px;overflow:hidden;margin-top:8px}
   .bar>span{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--good));width:0}
   /* topic grid */
   .back{background:none;border:none;color:var(--sub);font-size:14px;cursor:pointer;padding:8px 4px;font-weight:700}
@@ -86,13 +86,13 @@
   .face.front{background:linear-gradient(135deg,var(--card2),var(--card));font-weight:800;font-size:16px}
   .face.front .q{font-size:16.5px}
   .face.front .hint{margin-top:10px;font-size:11px;color:var(--dim);font-weight:600}
-  .face.back{background:linear-gradient(135deg,#173a34,#14302e);transform:rotateY(180deg);
-    font-size:13.5px;line-height:1.55;color:#d9f7ec;border-color:#245;overflow-y:auto}
+  .face.back{background:linear-gradient(135deg,#eaf7f5,#edf8f7);transform:rotateY(180deg);
+    font-size:13.5px;line-height:1.55;color:#1f503e;border-color:#245;overflow-y:auto}
   /* quiz */
   .qbox{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:var(--shadow)}
   .qmeta{display:flex;justify-content:space-between;align-items:center;font-size:12.5px;color:var(--sub);margin-bottom:6px}
   .qtag{background:var(--card2);border:1px solid var(--line);border-radius:99px;padding:3px 10px;font-weight:800}
-  .qbar{height:6px;background:#0c1226;border-radius:99px;overflow:hidden;margin:10px 0 14px}
+  .qbar{height:6px;background:#f0f2f9;border-radius:99px;overflow:hidden;margin:10px 0 14px}
   .qbar>span{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--good));transition:width .3s}
   .qtext{font-size:18px;font-weight:800;line-height:1.5;margin:6px 0 16px}
   .choices{display:flex;flex-direction:column;gap:10px}
@@ -102,15 +102,15 @@
   .choice:hover{border-color:var(--accent2)}
   .choice .no{flex:none;width:26px;height:26px;border-radius:8px;background:var(--card2);
     display:flex;align-items:center;justify-content:center;font-weight:900;font-size:13px;color:var(--sub)}
-  .choice.sel{border-color:var(--accent);background:#12233c}
+  .choice.sel{border-color:var(--accent);background:#ebf0f7}
   .choice.sel .no{background:var(--accent);color:#042}
-  .choice.correct{border-color:var(--good);background:#123528}
+  .choice.correct{border-color:var(--good);background:#ecf8f3}
   .choice.correct .no{background:var(--good);color:#043}
-  .choice.wrong{border-color:var(--bad);background:#33161f}
+  .choice.wrong{border-color:var(--bad);background:#f7ecf0}
   .choice.wrong .no{background:var(--bad);color:#400}
   .choice.lock{cursor:default;pointer-events:none}
-  .explain{margin-top:14px;background:#0d1830;border:1px solid var(--line);
-    border-radius:12px;padding:14px;font-size:14px;line-height:1.6;color:#cfe0ff;display:none}
+  .explain{margin-top:14px;background:#eef1f9;border:1px solid var(--line);
+    border-radius:12px;padding:14px;font-size:14px;line-height:1.6;color:#1f3152;display:none}
   .explain.on{display:block;animation:fade .3s}
   .explain b{color:var(--good)}
   .qfoot{display:flex;gap:10px;margin-top:16px}
@@ -125,7 +125,7 @@
   .result .score{font-size:20px;color:var(--sub);margin:6px 0 2px}
   .result .msg{color:var(--sub);font-size:14px;margin:10px 0 18px;line-height:1.6}
   /* 종합시험 카드 · 시험 뒤 오답노트 */
-  .mode.exam{grid-column:1/-1;background:linear-gradient(135deg,#2a2340,#1c2038);border-color:#4b3f7a}
+  .mode.exam{grid-column:1/-1;background:linear-gradient(135deg,#ece9f3,#ebedf5);border-color:#4b3f7a}
   .mode.exam:hover{border-color:var(--gold)}
   #examReview{margin-top:16px}
   .ansline{background:var(--bg2);border:1px solid var(--line);border-radius:10px;
@@ -133,8 +133,8 @@
   .ansline b{color:var(--txt)}
   .ansline.bad{border-color:var(--bad)} .ansline.bad b{color:var(--bad)}
   .ansline.good{border-color:var(--good)} .ansline.good b{color:var(--good)}
-  .examnote{background:#2a2135;border:1px solid #574372;border-radius:12px;padding:12px 14px;
-    font-size:13.5px;line-height:1.6;color:#e6dcff;margin-top:12px}
+  .examnote{background:#f0edf3;border:1px solid #c5b8d5;border-radius:12px;padding:12px 14px;
+    font-size:13.5px;line-height:1.6;color:#291c4a;margin-top:12px}
   .stars{font-size:26px;letter-spacing:4px;margin:8px 0}
   .toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(20px);
     background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:10px 18px;font-weight:800;
@@ -152,14 +152,14 @@
   .tab{flex:1;min-width:100px;background:var(--card);border:1px solid var(--line);color:var(--sub);
     border-radius:12px;padding:11px 8px;cursor:pointer;font-weight:800;font-size:13.5px;transition:.12s}
   .tab:hover{background:var(--card2)}
-  .tab.on{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#04101f;border-color:transparent}
+  .tab.on{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#f3f6fa;border-color:transparent}
   /* mastery */
   .mastery{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:8px 0 4px;font-size:13px;color:var(--sub);display:flex;align-items:center;gap:10px;flex-wrap:wrap}
   .mastery .mstars{color:var(--gold);letter-spacing:1px;font-size:15px}
-  .mastery .mbar{flex:1;min-width:120px;height:8px;background:#0c1226;border-radius:99px;overflow:hidden}
+  .mastery .mbar{flex:1;min-width:120px;height:8px;background:#f0f2f9;border-radius:99px;overflow:hidden}
   .mastery .mbar>span{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--good));width:0;transition:width .4s}
   .tgrade{margin-top:8px;font-size:11px;color:var(--gold);font-weight:800}
-  .tbar{height:6px;background:#0c1226;border-radius:99px;overflow:hidden;margin-top:6px}
+  .tbar{height:6px;background:#f0f2f9;border-radius:99px;overflow:hidden;margin-top:6px}
   .tbar>span{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--good));width:0}
   /* flip self-check */
   .selfcheck{display:flex;gap:8px;margin-top:10px;justify-content:center}
@@ -187,8 +187,8 @@
     display:flex;align-items:center}
   .mtile.term{font-weight:800;font-size:14.5px;justify-content:center;text-align:center}
   .mtile:hover{border-color:var(--accent2)}
-  .mtile.sel{border-color:var(--accent);background:#12233c}
-  .mtile.done{border-color:var(--good);background:#123528;opacity:.5;pointer-events:none}
+  .mtile.sel{border-color:var(--accent);background:#ebf0f7}
+  .mtile.done{border-color:var(--good);background:#ecf8f3;opacity:.5;pointer-events:none}
   .mtile.miss{animation:shake .35s}
   @keyframes shake{0%,100%{transform:translateX(0)}20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
   .confetti{position:fixed;top:-10px;font-size:20px;z-index:70;pointer-events:none;animation:fall linear forwards}
@@ -204,6 +204,26 @@
   .sync-dot{width:8px;height:8px;border-radius:50%;background:var(--dim);display:inline-block}
   .sync-dot.on{background:var(--good)}
   .sync-dot.off{background:var(--dim)}
+
+  /* ── 귀여운 키트 (lighten.py 2026-12-08) — 통통한 단추·둥근 카드 ── */
+  .panel,.card{border-width:2px;border-radius:24px;box-shadow:0 4px 0 #e8ebf2}
+  .tab{border-width:2px;border-radius:16px;font-weight:800;box-shadow:0 3px 0 #e8ebf2;transition:transform .07s,box-shadow .07s}
+  .tab:active{transform:translateY(3px);box-shadow:none}
+  .tab[aria-pressed="true"],.tab.on,.tab.active{box-shadow:0 3px 0 #3361e0}
+  .tab.arcade{background:#ffb020;color:#fff;border-color:#ffb020;box-shadow:0 3px 0 #e0900a}
+  .tab.arcade:hover{color:#fff;filter:brightness(1.05)}
+  .btn{border-radius:16px;font-weight:900;transition:transform .07s,box-shadow .07s}
+  .btn:not(.ghost):not(:disabled){box-shadow:0 4px 0 #3361e0}
+  .btn.ghost{border-width:2px;box-shadow:0 4px 0 #e8ebf2}
+  .btn.sec:not(:disabled){box-shadow:0 4px 0 #dfe3ec}
+  .btn.green:not(:disabled){box-shadow:0 4px 0 #11803a}
+  .btn.red:not(:disabled){box-shadow:0 4px 0 #b8304a}
+  .btn:active:not(:disabled){transform:translateY(4px);box-shadow:none}
+  .choice{border-radius:16px;box-shadow:0 3px 0 #e8ebf2}
+  .choice.correct{box-shadow:0 3px 0 #58cc6a}
+  .choice.wrong{box-shadow:0 3px 0 #ff8a9a}
+  /* 수업 슬라이드 칠판은 예전 어두운 변수 그대로 */
+  #bp,#bp-menu,.bp-ov{--bg:#0f1424;--bg2:#161d33;--card:#1e2740;--card2:#25314f;--line:#33406a;--txt:#eaf0ff;--sub:#9fb0d6;--dim:#6c7ba6;--accent:#37c2ff;--accent2:#5b8bff;--good:#34d399;--bad:#fb7185;--gold:#ffcf5c;--shadow:0 8px 30px rgba(0,0,0,.35)}
 </style>
 </head>
 <body>
@@ -222,7 +242,7 @@
   <section class="screen" id="s-login">
     <div class="hero">
       <h1>👋 시작하기 전에</h1>
-      <p>이름과 반을 입력하면 진행상황이 저장돼요.<br><b style="color:#fff">다른 기기(폰·PC)에서도 같은 반·이름</b>을 입력하면 이어서 할 수 있어요.</p>
+      <p>이름과 반을 입력하면 진행상황이 저장돼요.<br><b style="color:#2b2f3a">다른 기기(폰·PC)에서도 같은 반·이름</b>을 입력하면 이어서 할 수 있어요.</p>
     </div>
     <div class="field"><label>반</label><input id="inCls" placeholder="예: 3-2" autocomplete="off"></div>
     <div class="field"><label>이름</label><input id="inName" placeholder="예: 홍길동" autocomplete="off"></div>
@@ -235,7 +255,7 @@
   <section class="screen on" id="s-home">
     <div class="hero">
       <h1>3D프린터운용기능사 필기·실기, 게임으로 정복! 🎮</h1>
-      <p>처음 배우는 학생도 OK. <b style="color:#fff">개념 학습</b>으로 익히고 → <b style="color:#fff">연습 문제</b>로 다진 뒤 → <b style="color:#fff">종합시험</b>으로 실력을 확인해요.<br>틀린 문제는 자동으로 <b style="color:#fff">오답노트</b>에 모입니다.</p>
+      <p>처음 배우는 학생도 OK. <b style="color:#2b2f3a">개념 학습</b>으로 익히고 → <b style="color:#2b2f3a">연습 문제</b>로 다진 뒤 → <b style="color:#2b2f3a">종합시험</b>으로 실력을 확인해요.<br>틀린 문제는 자동으로 <b style="color:#2b2f3a">오답노트</b>에 모입니다.</p>
     </div>
     <div class="modes">
       <div class="mode" onclick="go('concept')">
@@ -336,7 +356,7 @@
     <button class="back" onclick="go('home')">🏠 처음으로</button>
     <div class="hero">
       <h1>🧪 종합시험</h1>
-      <p>전 범위에서 <b style="color:#fff">20문항</b>이 주제별로 고르게 출제됩니다.</p>
+      <p>전 범위에서 <b style="color:#2b2f3a">20문항</b>이 주제별로 고르게 출제됩니다.</p>
     </div>
     <div class="examnote">
       ⚠️ <b>시험 규칙</b><br>
@@ -546,7 +566,7 @@ function bdSlide(s){
   var o={}; for(var k in s) o[k]=s[k];
   o.anse=(s.anse||'')+'<a href="'+bdRc(s.go[1])+'" target="_blank" rel="noopener" '+
     'style="display:block;text-align:center;margin-top:12px;padding:11px;border-radius:11px;'+
-    'background:linear-gradient(135deg,#0e9f6e,#3ad995);color:#062a1c;font-weight:800;'+
+    'background:linear-gradient(135deg,#0e9f6e,#1fa26a);color:#f0f9f6;font-weight:800;'+
     'text-decoration:none">'+s.go[0]+' ↗</a>';
   return o;
 }
@@ -807,9 +827,9 @@ function cxRun(list,opt){
       if(window.RankKit){ const rk=RankKit.award(pct,submitMode());
         try{ if(rk&&window.Rank&&Rank.resultBox) rkHtml=Rank.resultBox(rk)||''; }catch(e){} }
       hud(); sWin();
-      return {html:`<div style="font-size:16px;font-weight:800">${g.emoji} 등급 ${g.grade} <span style="color:#e8a400">${g.stars}</span></div>`+
-          `<div style="color:#5a6878;font-size:13.5px;margin:4px 0 6px">${g.msg}${P.exam?'':' · 최고 콤보 '+P.best}</div>`+rkHtml+
-          '<div style="color:#5a6878;font-size:13px;margin-top:6px">틀린 문제는 📕 오답노트에 모였어요.</div><div class="cxRsa" style="margin-top:10px"></div>',
+      return {html:`<div style="font-size:16px;font-weight:800">${g.emoji} 등급 ${g.grade} <span style="color:#b58000">${g.stars}</span></div>`+
+          `<div style="color:#a8b2be;font-size:13.5px;margin:4px 0 6px">${g.msg}${P.exam?'':' · 최고 콤보 '+P.best}</div>`+rkHtml+
+          '<div style="color:#a8b2be;font-size:13px;margin-top:6px">틀린 문제는 📕 오답노트에 모였어요.</div><div class="cxRsa" style="margin-top:10px"></div>',
         after:el=>mountSubmit(pct,res.correct,res.total,el.querySelector('.cxRsa'))};
     }
   });
