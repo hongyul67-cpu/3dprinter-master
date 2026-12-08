@@ -17,7 +17,7 @@ var C = { ink:'#111827', dim:'#6b7280', red:'#dc2626', blue:'#2563eb',
           green:'#059669', gold:'#b45309', orange:'#ea580c' };
 
 function svg(w, h, body){
-  return '<svg viewBox="0 0 ' + w + ' ' + h + '" width="100%" style="max-height:38vh" '
+  return '<svg viewBox="0 0 ' + w + ' ' + h + '" width="100%" ' /* 높이는 뷰어(board-pro)에 맡긴다 — 인라인 max-height 는 뷰어가 그림칸을 조이는 규칙을 이겨 그림 아래가 잘렸다(12-08 검수) */
        + 'xmlns="http://www.w3.org/2000/svg" font-family="sans-serif">'
        + '<defs><marker id="ar" markerWidth="9" markerHeight="9" refX="8" refY="3" orient="auto">'
        + '<path d="M0,0 L8,3 L0,6 z" fill="' + C.ink + '"/></marker></defs>'
