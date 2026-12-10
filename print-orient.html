@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>모델의 출력 방향과 설정 비교하기 · 3D프린터 운용</title>
+<style>:root{--accent:#1f6a73;--tint:#ecf6f6}*{box-sizing:border-box}html{scroll-padding:12px}body{margin:0;background:#f2f6f6;color:#1f3034;font:16px/1.65 system-ui,"맑은 고딕",sans-serif}main{max-width:880px;margin:0 auto;padding:20px 16px 70px}header,section{margin:16px 0;padding:clamp(18px,4vw,34px);background:white;border:1px solid #c9d9da;border-radius:10px}header{border-top:5px solid var(--accent)}h1,h2,h3{line-height:1.35;margin:.35em 0 .65em}header p{margin:0}a{color:var(--accent);font-weight:700}nav,.controls,.identity,.pair{display:flex;gap:10px;flex-wrap:wrap;align-items:center}nav{margin-top:16px}nav a,button,select{padding:8px 13px;border:1px solid #a3bcbf;border-radius:6px;font:inherit;font-weight:650;background:#fff;color:var(--accent);cursor:pointer}button:disabled{opacity:.45;cursor:default}button[aria-pressed=true]{background:var(--accent);color:white}.primary{background:var(--accent);color:white}.slide{padding:18px;background:var(--tint);border-left:4px solid var(--accent);margin:14px 0}.slide p{margin:.45em 0}.prompt{font-weight:650}.case{padding:12px 17px;background:var(--tint);margin:10px 0}.case p{margin:5px 0}.write{border-bottom:1px solid #a3bcbf;min-height:30px}.identity label{flex:1 1 90px}label{display:block;margin:12px 0;font-weight:650}input,textarea{display:block;width:100%;font:inherit;background:white;color:#18282b;padding:7px;border:1px solid #86a0a3;border-radius:4px}input[type=range]{padding:0}textarea{min-height:70px}.paper{display:none}.task-row p{margin:6px 0}.task-row{margin:15px 0}#status{color:var(--accent);font-weight:600}.status{color:var(--accent);font-weight:650}.back{display:inline-block;margin-bottom:12px}[hidden]{display:none!important}svg.fig{display:block;width:100%;height:auto;background:white;border:1px solid #d5e3e4}.pair>figure{flex:1 1 240px;margin:6px 0}.pair>.text{flex:1 1 260px}figure{margin:8px 0}figcaption{font-size:.85em;color:#475a5e}.note{font-size:.9em;color:#475a5e}.calc{display:flex;gap:12px;flex-wrap:wrap;align-items:flex-end}.calc label{flex:1 1 150px;margin:4px 0}.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;background:white;font-size:.92em}th,td{border:1px solid #9fb5b8;padding:5px 7px;text-align:left;vertical-align:top}thead th{background:#dcebec}
+@page{size:A4 portrait;margin:11mm}@media print{body,main{background:white;color:black;padding:0;margin:0;max-width:none}main>*:not(#worksheet),#worksheet button,.screen{display:none!important}#worksheet{border:0;padding:0;margin:0}h2{font-size:16pt;margin:0 0 2mm}.paper{display:block;margin:0 0 2mm;font-size:10pt}.case{background:white;border:1px solid #555;padding:1.5mm 3mm;margin:1.5mm 0}.case p{font-size:9.3pt;line-height:1.3;margin:.6mm 0}.pair{flex-wrap:nowrap;gap:3mm;align-items:center}.pair>figure{margin:0;flex:1 1 0}svg.fig{border:0;max-height:46mm}figcaption{font-size:8pt;text-align:center}table{font-size:8.4pt}th,td{padding:.6mm 1.5mm;line-height:1.25}.task-row{break-inside:avoid;margin:1.5mm 0}.task-row b{font-size:10pt}.task-row p{font-size:9pt;line-height:1.25;margin:.4mm 0}.write{height:5.2mm;min-height:0}}</style></head><body><main>
+<header><a class="back" href="./">3D프린터운용기능사 홈</a><p>3D프린터 운용 · 집중 수업 5~8차시 · 학기 편성 6~11주</p><h1>모델의 출력 방향과 설정 비교하기</h1><p>같은 모델을 두 방향으로 놓아 바닥면·서포터·구멍 모양을 비교하고, 레이어 높이와 인필을 한 번에 하나씩만 바꿔 시간·재료·품질이 어떻게 달라지는지 예상한 뒤 목표에 맞는 설정을 고르세요.</p><nav aria-label="수업 자료"><a href="#slides">설명 슬라이드</a><a href="#worksheet">인쇄 학습지</a><a href="#assignment">파일 과제</a></nav></header>
+<section id="slides"><h2>설명 슬라이드</h2><p class="note">예시는 모터 커버 캡 MC-1(바깥지름 40 mm, 높이 30 mm, 벽·천장 두께 3 mm, 옆벽에 Ø8 케이블 구멍)입니다. 학습지의 센서 브래킷 SB-2는 학생이 직접 판단합니다. 기존 「이론 수업 12차시」의 8차시(슬라이싱 — 레이어·인필·쉘·서포터)를 함께 씁니다.</p>
+<article class="slide"><small>6주 · 두 방향으로 놓기</small><h3>베드에 닿는 면부터 비교</h3><p>같은 모델도 어느 면을 베드에 놓느냐에 따라 닿는 면의 넓이, 출력 높이, 서포터가 달라집니다. 단추로 MC-1을 두 방향으로 놓아 보세요.</p><div class="controls" role="group" aria-label="MC-1 놓는 방향"><button type="button" data-orient="open" aria-pressed="true">열린 쪽 아래</button><button type="button" data-orient="closed" aria-pressed="false">막힌 쪽 아래</button></div><figure><svg class="fig" id="capSvg" viewBox="0 0 340 200" role="img" aria-label="MC-1을 베드에 놓은 옆 단면과 현재 쌓는 층"></svg><figcaption id="capCap"></figcaption></figure><p class="prompt">테두리 고리만 닿는 방향과 둥근 판 전체가 닿는 방향 중 첫 층이 들뜨기 쉬운 쪽은 어디일까요?</p></article>
+<article class="slide" hidden><small>7주 · 층별 미리보기</small><h3>아래가 비는 첫 층 찾기</h3><p>슬라이서의 층별 미리보기를 한 층씩 올리면, 아래층이 없는 자리에 처음 쌓이는 층에서 서포터가 시작됩니다. 막대를 움직여 두 방향을 비교하세요(레이어 0.2 mm).</p><label>쌓은 높이<input type="range" id="layerRange" min="1" max="150" value="1" aria-describedby="layerOut"></label><p class="status" id="layerOut" aria-live="polite"></p><div class="controls" role="group" aria-label="MC-1 놓는 방향(미리보기)"><button type="button" data-orient="open" aria-pressed="true">열린 쪽 아래</button><button type="button" data-orient="closed" aria-pressed="false">막힌 쪽 아래</button></div><figure><svg class="fig" id="capSvg2" viewBox="0 0 340 200" role="img" aria-label="층별 미리보기. 이미 쌓은 층은 진하게, 지금 쌓는 높이는 주황 선"></svg></figure><p class="prompt">「열린 쪽 아래」에서 서포터가 시작되는 높이는 몇 mm일까요? 「막힌 쪽 아래」에서는요?</p></article>
+<article class="slide" hidden><small>8주 · 레이어 높이</small><h3>방향은 고정하고 레이어만 바꾸기</h3><p>레이어 수 = 전체 높이 ÷ 레이어 두께입니다. 레이어를 절반으로 줄이면 층이 2배가 되어 시간도 약 2배가 되고, 곡면과 구멍 둘레는 매끈해집니다. 레이어 높이는 노즐 지름보다 작게 잡습니다.</p><div class="calc"><label>출력 높이(mm)<input type="number" id="hIn" min="1" max="300" step="1" value="30"></label><label>레이어 두께<select id="lIn"><option>0.1</option><option>0.15</option><option selected>0.2</option><option>0.25</option><option>0.3</option></select></label></div><p class="status" id="calcOut" aria-live="polite"></p><p class="prompt">MC-1을 0.1 mm로 바꾸면 무엇이 좋아지고 무엇을 잃을까요?</p></article>
+<article class="slide" hidden><small>9주 · 인필</small><h3>속 채움만 바꾸면 무엇이 달라지나</h3><p>인필은 내부 채움 비율(0~100 %)입니다. 높일수록 강도가 오르지만 재료와 시간이 함께 늘어납니다. 바깥 벽(쉘)은 외형 강도에 가장 큰 영향을 주므로, 강도가 조금 모자랄 때는 쉘을 한 겹 더하는 방법도 있습니다.</p><div class="controls" role="group" aria-label="인필 비율"><button type="button" data-infill="20" aria-pressed="true">인필 20 %</button><button type="button" data-infill="50" aria-pressed="false">인필 50 %</button></div><figure><svg class="fig" id="infillSvg" viewBox="0 0 340 170" role="img" aria-label="한 층 단면의 쉘과 인필 격자"></svg><figcaption id="infillCap"></figcaption></figure><p class="prompt">인필을 20 %에서 50 %로 바꿨을 때 슬라이서 예상값에서 함께 바뀌는 두 값은 무엇일까요?</p></article>
+<article class="slide" hidden><small>10주 · 조립면 방향</small><h3>구멍의 축이 눕는가, 서는가</h3><p>구멍의 축이 베드와 <b>수직</b>이면 층마다 둥근 원을 그려 치수가 고르게 나옵니다. 축이 <b>수평</b>이면 구멍 윗부분이 아래가 빈 다리(브리지)가 되어 조금 처지므로, 세로로 약간 짧은 구멍이 되기 쉽습니다. 층과 층 사이는 다른 방향보다 약하므로, 힘이 층을 떼어 내는 방향이 되지 않게 놓습니다.</p><p>MC-1의 케이블 구멍은 옆벽에 있어 어느 방향으로 놓아도 축이 수평입니다. 그래서 출력 뒤 Ø8 게이지로 위아래 지름을 따로 확인합니다.</p><p class="prompt">축이 수평인 구멍에 센서를 꽉 끼워야 한다면 출력 전에 무엇을 바꿀 수 있을까요?</p></article>
+<article class="slide" hidden><small>11주 · 설정 고르기</small><h3>한 조건씩 바꾼 비교로 하나 고르기</h3><p>두 설정을 비교할 때는 <b>한 번에 한 조건만</b> 바꿔야 차이의 원인을 말할 수 있습니다. 방향, 레이어, 인필을 동시에 바꾸면 시간이 왜 늘었는지 알 수 없습니다.</p><p>설정을 고른 뒤에는 슬라이서가 알려 준 <b>예상</b>(시간·재료·서포터)과 출력 뒤 <b>실제로 확인할 항목</b>(구멍 지름·처짐·휨·걸린 시간)을 나누어 적습니다. 다음 차시의 출력 점검은 이 목록으로 시작합니다.</p><p class="prompt">예상 시간과 실제 걸린 시간이 다르면 다음 출력에서 무엇을 고쳐야 할까요?</p></article>
+<div class="controls"><button type="button" id="prev">이전 장</button><output id="position" aria-live="polite"></output><button type="button" id="next">다음 장</button></div></section>
+<section id="worksheet"><h2>출력 방향과 설정 비교 학습지</h2><p class="paper">3D프린터 운용 5~8차시 · 6~11주　반 ______　번호 ______　이름 ____________</p>
+<div class="case"><p><b>센서 브래킷 SB-2 20개 · FDM 2대(1대에 1개씩) · 장비 가동 16시간 · PETG 1.8 kg</b>　1~5주에 FDM으로 정한 브래킷을 어떤 방향과 설정으로 뽑을지 정한다. 옆모습 치수: 바닥판 60 × 8, 세운 판 높이 50 · 두께 8, 세운 판 위 끝 차양 20 × 8(아랫면 높이 42). 폭(그림 안쪽 방향)은 30. B 센서 구멍 Ø12는 세운 판을 가로로 뚫고, A 볼트 장공은 바닥판을 위아래로 뚫는다.</p>
+<div class="pair"><figure><svg class="fig" id="ws1" viewBox="0 0 220 170" role="img" aria-label="방향 1. 바닥판을 베드에 놓은 SB-2 옆모습. 출력 높이 50 mm"></svg><figcaption>방향 1 · 바닥판 아랫면을 베드에</figcaption></figure><figure><svg class="fig" id="ws2" viewBox="0 0 220 170" role="img" aria-label="방향 2. 세운 판 뒷면을 베드에 놓은 SB-2 옆모습. 출력 높이 60 mm"></svg><figcaption>방향 2 · 세운 판 뒷면을 베드에</figcaption></figure></div>
+<div class="scroll"><table><thead><tr><th>교사 슬라이서 예상(1개)</th><th>방향</th><th>레이어</th><th>인필</th><th>시간</th><th>본체 + 서포터</th></tr></thead><tbody><tr><th>설정 ①</th><td>1</td><td>0.2 mm</td><td>20 %</td><td>95분</td><td>34 g + 4 g</td></tr><tr><th>설정 ②</th><td>2</td><td>0.2 mm</td><td>20 %</td><td>88분</td><td>34 g + 0 g</td></tr><tr><th>설정 ③</th><td>2</td><td>0.1 mm</td><td>20 %</td><td>171분</td><td>34 g + 0 g</td></tr><tr><th>설정 ④</th><td>2</td><td>0.2 mm</td><td>50 %</td><td>109분</td><td>45 g + 0 g</td></tr></tbody></table></div></div>
+<div class="task-row"><b>1. 두 방향의 바닥면과 높이</b><p>방향 1·2에서 베드에 닿는 면과 출력 높이, 레이어 0.2 mm일 때의 레이어 수를 적으세요.</p><div class="write"></div><div class="write"></div></div>
+<div class="task-row"><b>2. 서포터가 시작되는 곳</b><p>두 방향 각각에서 아래가 비어 서포터가 필요한 부분과 그 시작 높이를 적으세요. 필요 없으면 그 이유를 적으세요.</p><div class="write"></div><div class="write"></div></div>
+<div class="task-row"><b>3. 레이어만 바꾼 비교</b><p>설정 ②와 ③을 비교해 레이어 수·시간·표면이 어떻게 달라지는지 적으세요.</p><div class="write"></div><div class="write"></div></div>
+<div class="task-row"><b>4. 인필만 바꾼 비교</b><p>설정 ②와 ④를 비교해 재료·시간·강도가 어떻게 달라지는지 적으세요.</p><div class="write"></div><div class="write"></div></div>
+<div class="task-row"><b>5. 조립면 방향 판단</b><p>B 센서 구멍과 A 장공의 축이 각 방향에서 눕는지 서는지 적고, 센서 조립에 유리한 방향을 근거와 함께 고르세요.</p><div class="write"></div><div class="write"></div></div>
+<div class="task-row"><b>6. 두 설정과 결과 예상</b><p>20개·16시간 조건에 맞는 설정 하나를 계산으로 고르고, 출력 뒤 실제로 확인할 항목과 방법을 예상과 나누어 적으세요.</p><div class="write"></div><div class="write"></div></div>
+<button id="print" type="button">빈 학습지 A4 인쇄</button></section>
+<section id="assignment"><h2>개인 파일 과제 · 두 설정과 결과 예상</h2><p><a href="#worksheet">SB-2 두 방향 그림과 슬라이서 예상 다시 보기</a></p>
+<form id="answer"><div class="identity"><label>반<input name="cls" maxlength="40" required></label><label>번호<input name="num" maxlength="20" required></label><label>이름<input name="student" maxlength="40" required></label></div>
+<label>두 방향의 바닥면과 높이<textarea name="base" placeholder="방향 1·2에서 베드에 닿는 면과 출력 높이, 레이어 0.2 mm일 때의 레이어 수를 적으세요." maxlength="700" required></textarea></label>
+<label>서포터가 시작되는 곳<textarea name="support" placeholder="두 방향 각각에서 아래가 비어 서포터가 필요한 부분과 그 시작 높이를 적으세요. 필요 없으면 그 이유를 적으세요." maxlength="700" required></textarea></label>
+<label>레이어만 바꾼 비교<textarea name="layer" placeholder="설정 ②와 ③을 비교해 레이어 수·시간·표면이 어떻게 달라지는지 적으세요." maxlength="700" required></textarea></label>
+<label>인필만 바꾼 비교<textarea name="infill" placeholder="설정 ②와 ④를 비교해 재료·시간·강도가 어떻게 달라지는지 적으세요." maxlength="700" required></textarea></label>
+<label>조립면 방향 판단<textarea name="fit" placeholder="B 센서 구멍과 A 장공의 축이 각 방향에서 눕는지 서는지 적고, 센서 조립에 유리한 방향을 근거와 함께 고르세요." maxlength="700" required></textarea></label>
+<label>두 설정과 결과 예상<textarea name="choice" placeholder="20개·16시간 조건에 맞는 설정 하나를 계산으로 고르고, 출력 뒤 실제로 확인할 항목과 방법을 예상과 나누어 적으세요." maxlength="800" required></textarea></label>
+<button class="primary" type="submit">답안 파일 내려받기</button><p role="status" id="status"></p><p>내려받은 답안 파일 한 개를 선생님이 안내한 곳에 제출하세요.</p></form><p><a href="theory.html">이론 수업 12차시 · 8차시 슬라이싱 다시 보기</a> · <a href="print-method.html">1~5주 출력 방식과 설계 조건 찾기</a></p></section></main>
+<script>
+const NS='http://www.w3.org/2000/svg';
+function el(tag,attrs,parent,text){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(text!=null)e.textContent=text;if(parent)parent.append(e);return e;}
+/* 슬라이드 1·2 · MC-1 옆 단면(케이블 구멍을 지나는 면), 1 mm = 3.5 px, 베드 y=170 */
+let orient='open',layer=1;
+const S=3.5,OX=118,BED=170,X=x=>OX+x*S,Y=z=>BED-z*S;
+function rect(x0,z0,x1,z1){return `M${X(x0)} ${Y(z0)}H${X(x1)}V${Y(z1)}H${X(x0)}Z`;}
+function capParts(){
+  /* 왼쪽 옆벽에 Ø8 구멍(높이 11~19 mm) — 단면에서는 벽이 끊겨 보인다 */
+  if(orient==='open')return {solid:[rect(0,0,3,11),rect(0,19,3,27),rect(37,0,40,27),rect(0,27,40,30)],support:rect(3,0,37,27),supportFrom:27};
+  return {solid:[rect(0,0,40,3),rect(0,3,3,11),rect(0,19,3,30),rect(37,3,40,30)],support:null,supportFrom:null};
+}
+function drawCap(){for(const id of ['capSvg','capSvg2'])drawCapIn(id);}
+function drawCapIn(svgId){
+  const svg=document.querySelector('#'+svgId);svg.replaceChildren();
+  const z=layer*0.2,p=capParts();
+  const d=el('defs',{},svg),cp=el('clipPath',{id:svgId+'Done'},d);el('rect',{x:0,y:Y(z),width:340,height:BED-Y(z)},cp);
+  const hp=el('pattern',{id:svgId+'Hatch',width:6,height:6,patternUnits:'userSpaceOnUse'},d);el('path',{d:'M0 6L6 0',stroke:'#c27a3a','stroke-width':1},hp);
+  el('path',{d:`M20 ${BED}H320`,stroke:'#1f3034','stroke-width':3},svg);el('text',{x:24,y:BED+16,class:'s'},svg,'베드');
+  if(p.support){el('path',{d:p.support,fill:`url(#${svgId}Hatch)`,stroke:'#c27a3a','stroke-dasharray':'3 2'},svg);}
+  for(const s of p.solid)el('path',{d:s,fill:'#e7eeee',stroke:'#1f3034','stroke-width':1.5},svg);
+  const g=el('g',{'clip-path':`url(#${svgId}Done)`},svg);
+  for(const s of p.solid)el('path',{d:s,fill:'#7fb3b8'},g);
+  if(p.support)el('path',{d:p.support,fill:'#ebc79f',opacity:.8},g);
+  el('path',{d:`M${X(-4)} ${Y(z)}H${X(43)}`,stroke:'#b55a1c','stroke-width':2},svg);
+  el('text',{x:X(44),y:Y(z)+4,class:'s',fill:'#b55a1c'},svg,z.toFixed(1)+' mm');
+  el('text',{x:X(-2),y:Y(15)+4,class:'s','text-anchor':'end'},svg,'케이블 구멍 Ø8');
+  if(p.support)el('text',{x:X(20),y:Y(13),class:'s','text-anchor':'middle'},svg,'서포터');
+  if(svgId!=='capSvg')return;
+  document.querySelector('#capCap').textContent=orient==='open'?'열린 쪽 아래 — 베드에 닿는 것은 두께 3 mm 테두리 고리뿐이고, 천장 아래 빈 공간에 서포터가 섭니다.':'막힌 쪽 아래 — 지름 40 mm 둥근 판 전체가 베드에 닿고, 모든 층이 아래층 위에 올라갑니다.';
+  document.querySelectorAll('[data-orient]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.orient===orient)));
+  let msg='레이어 '+layer+' / 150 · 높이 '+z.toFixed(1)+' mm — ';
+  if(z>11&&z<=19)msg+='옆벽에 구멍 자리가 비어 있습니다. 구멍 윗부분(19 mm 가까이)은 짧은 다리처럼 걸쳐 쌓입니다.';
+  else if(p.supportFrom!=null&&z>p.supportFrom)msg+='천장 층입니다. 아래가 비어 있어 서포터 위에 쌓습니다.';
+  else msg+='모든 선이 아래층 위에 올라갑니다.';
+  document.querySelector('#layerOut').textContent=msg;
+}
+document.querySelectorAll('[data-orient]').forEach(b=>b.onclick=()=>{orient=b.dataset.orient;drawCap();});
+document.querySelector('#layerRange').oninput=e=>{layer=+e.target.value;drawCap();};drawCap();
+/* 슬라이드 3 · 레이어 수 */
+function calc(){
+  const h=+document.querySelector('#hIn').value,l=+document.querySelector('#lIn').value,out=document.querySelector('#calcOut');
+  if(!(h>0)){out.textContent='출력 높이를 넣으세요.';return;}
+  const n=Math.ceil(h/l-1e-9);
+  out.textContent=`레이어 수 ${h} ÷ ${l} = ${n}층 · 0.2 mm로 뽑을 때보다 시간 약 ${(0.2/l).toFixed(2).replace(/\.?0+$/,'')}배`;
+}
+document.querySelector('#hIn').oninput=calc;document.querySelector('#lIn').onchange=calc;calc();
+/* 슬라이드 4 · 인필 단면 */
+function drawInfill(pct){
+  const svg=document.querySelector('#infillSvg');svg.replaceChildren();
+  const x0=90,y0=20,w=160,h=130,shell=8,gap=pct===20?26:10;
+  el('rect',{x:x0,y:y0,width:w,height:h,fill:'#7fb3b8',stroke:'#1f3034','stroke-width':1.5},svg);
+  el('rect',{x:x0+shell,y:y0+shell,width:w-2*shell,height:h-2*shell,fill:'white'},svg);
+  const g=el('g',{stroke:'#2f6f74','stroke-width':2.2},svg);
+  for(let x=x0+shell+gap/2;x<x0+w-shell;x+=gap)el('path',{d:`M${x} ${y0+shell}V${y0+h-shell}`},g);
+  for(let y=y0+shell+gap/2;y<y0+h-shell;y+=gap)el('path',{d:`M${x0+shell} ${y}H${x0+w-shell}`},g);
+  el('text',{x:x0-6,y:y0+12,class:'s','text-anchor':'end'},svg,'쉘(바깥 벽)');el('text',{x:x0+w+6,y:y0+h/2,class:'s'},svg,'인필 '+pct+' %');
+  document.querySelector('#infillCap').textContent=pct===20?'인필 20 % — 격자가 성글어 재료와 시간이 적게 듭니다.':'인필 50 % — 격자가 촘촘해 단단하지만, 같은 쉘이라도 재료와 시간이 늘어납니다.';
+  document.querySelectorAll('[data-infill]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.infill===pct)));
+}
+document.querySelectorAll('[data-infill]').forEach(b=>b.onclick=()=>drawInfill(+b.dataset.infill));drawInfill(20);
+/* 학습지 · SB-2 두 방향 옆모습 (서포터·구멍 모양은 그리지 않는다) — 1 mm = 2.3 px */
+function sb2(svgId,pts,hole,slot,height){
+  const svg=document.querySelector('#'+svgId),k=2.3,ox=40,bed=150,P=([x,z])=>[ox+x*k,bed-z*k];
+  el('path',{d:`M10 ${bed}H210`,stroke:'#1f3034','stroke-width':3},svg);el('text',{x:208,y:bed+16,class:'s','text-anchor':'end'},svg,'베드');
+  el('path',{d:'M'+pts.map(p=>P(p).join(' ')).join('L')+'Z',fill:'#e7eeee',stroke:'#1f3034','stroke-width':2},svg);
+  for(const [a,b] of hole.lines)el('path',{d:`M${P(a).join(' ')}L${P(b).join(' ')}`,stroke:'#1f3034','stroke-dasharray':'5 3','stroke-width':1.2},svg);
+  for(const [a,b] of slot.lines)el('path',{d:`M${P(a).join(' ')}L${P(b).join(' ')}`,stroke:'#1f3034','stroke-dasharray':'5 3','stroke-width':1.2},svg);
+  const [hx,hy]=P(hole.at),[sx,sy]=P(slot.at);
+  el('text',{x:hx+hole.dx,y:hy+hole.dy,class:'t'},svg,'B');el('text',{x:sx+slot.dx,y:sy+slot.dy,class:'t'},svg,'A');
+  const [,top]=P([0,height]);el('path',{d:`M24 ${bed}V${top}`,stroke:'#475a5e','stroke-width':1},svg);el('path',{d:`M20 ${top}H28M20 ${bed}H28`,stroke:'#475a5e'},svg);
+  el('text',{x:14,y:(bed+top)/2,class:'s','text-anchor':'middle',transform:`rotate(-90 14 ${(bed+top)/2})`},svg,height+' mm');
+}
+sb2('ws1',[[0,0],[60,0],[60,8],[8,8],[8,42],[28,42],[28,50],[0,50]],{lines:[[[0,19],[8,19]],[[0,31],[8,31]]],at:[8,25],dx:6,dy:5},{lines:[[[40,0],[40,8]],[[48,0],[48,8]]],at:[44,8],dx:-4,dy:-7},50);
+sb2('ws2',[[0,0],[0,60],[8,60],[8,8],[42,8],[42,28],[50,28],[50,0]],{lines:[[[19,0],[19,8]],[[31,0],[31,8]]],at:[25,8],dx:-4,dy:-7},{lines:[[[0,40],[8,40]],[[0,48],[8,48]]],at:[8,44],dx:6,dy:5},60);
+/* 슬라이드 넘김 · 인쇄 · 과제 */
+const slides=Array.from(document.querySelectorAll('#slides article'));
+const prev=document.querySelector('#prev'), next=document.querySelector('#next');
+let current=0;
+function showSlide(index){
+  current=index;
+  slides.forEach((s,i)=>s.hidden=i!==index);
+  document.querySelector('#position').textContent=(index+1)+' / '+slides.length;
+  prev.disabled=index===0;next.disabled=index===slides.length-1;
+}
+prev.onclick=()=>showSlide(current-1);next.onclick=()=>showSlide(current+1);showSlide(0);
+document.querySelector('#print').onclick=()=>window.print();
+const form=document.querySelector('#answer');
+form.addEventListener('input',e=>e.target.setCustomValidity(''));
+let previous='', id='';
+form.onsubmit=e=>{
+  e.preventDefault();
+  for(const field of form.querySelectorAll('[required]')){
+    if(!field.value.trim()){field.setCustomValidity('내용을 입력하세요.');field.reportValidity();return;}
+  }
+  const read=k=>form.elements.namedItem(k).value.trim();
+  const answers=Array.from(form.querySelectorAll('textarea'),field=>field.labels[0].textContent+' · '+field.value.trim());
+  const content={type:'practice-answer-v1',tool:'printorient',cls:read('cls'),num:read('num'),name:read('student'),task:'3D프린터 운용 5~8차시 · 두 설정과 결과 예상',answers};
+  const signature=JSON.stringify(content);
+  if(signature!==previous){id=crypto.randomUUID();previous=signature;}
+  const url=URL.createObjectURL(new Blob([JSON.stringify({...content,id},null,2)],{type:'application/json'}));
+  const a=document.createElement('a');a.href=url;
+  a.download=([content.cls,content.num,content.name,'두 설정과 결과 예상'].join('_')).replace(/[<>:"/\\|?*]/g,'_')+'.json';
+  document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);
+  document.querySelector('#status').textContent='답안 파일을 내려받았습니다. 제출할 곳에 전달하세요.';
+};
+</script><script src="https://hongyul67-cpu.github.io/links/answer-submit.js" defer></script>
+</body></html>
