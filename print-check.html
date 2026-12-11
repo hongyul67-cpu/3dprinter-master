@@ -3,18 +3,113 @@
 <style>:root{--accent:#1f6a73;--tint:#ecf6f6}*{box-sizing:border-box}html{scroll-padding:12px}body{margin:0;background:#f2f6f6;color:#1f3034;font:16px/1.65 system-ui,"맑은 고딕",sans-serif}main{max-width:880px;margin:0 auto;padding:20px 16px 70px}header,section{margin:16px 0;padding:clamp(18px,4vw,34px);background:white;border:1px solid #c9d9da;border-radius:10px}header{border-top:5px solid var(--accent)}h1,h2,h3{line-height:1.35;margin:.35em 0 .65em}header p{margin:0}a{color:var(--accent);font-weight:700}nav,.controls,.identity,.pair{display:flex;gap:10px;flex-wrap:wrap;align-items:center}nav{margin-top:16px}nav a,button{padding:8px 13px;border:1px solid #a3bcbf;border-radius:6px;font:inherit;font-weight:650;background:#fff;color:var(--accent);cursor:pointer}button:disabled{opacity:.45;cursor:default}button[aria-pressed=true]{background:var(--accent);color:white}.primary{background:var(--accent);color:white}.slide{padding:18px;background:var(--tint);border-left:4px solid var(--accent);margin:14px 0}.slide p{margin:.45em 0}.slide ol,.slide ul{margin:.4em 0;padding-left:1.3em}.prompt{font-weight:650}.case{padding:12px 17px;background:var(--tint);margin:10px 0}.case p{margin:5px 0}.write{border-bottom:1px solid #a3bcbf;min-height:30px}.identity label{flex:1 1 90px}label{display:block;margin:12px 0;font-weight:650}input,textarea{display:block;width:100%;font:inherit;background:white;color:#18282b;padding:7px;border:1px solid #86a0a3;border-radius:4px}textarea{min-height:70px}.paper{display:none}.task-row p{margin:6px 0}.task-row{margin:15px 0}#status{color:var(--accent);font-weight:600}.status{color:var(--accent);font-weight:650}.back{display:inline-block;margin-bottom:12px}[hidden]{display:none!important}svg.fig{display:block;width:100%;height:auto;background:white;border:1px solid #d5e3e4}figure{margin:8px 0}figcaption{font-size:.85em;color:#475a5e}.note{font-size:.9em;color:#475a5e}.code{font-family:Consolas,"D2Coding",monospace}.gcode{display:flex;flex-direction:column;gap:6px;margin:8px 0}.gcode button{text-align:left;font-family:Consolas,"D2Coding",monospace;font-weight:600}.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;background:white;font-size:.92em}th,td{border:1px solid #9fb5b8;padding:5px 7px;text-align:left;vertical-align:top}thead th{background:#dcebec}.pair>.col{flex:1 1 260px}.case th{white-space:nowrap}.s{font:12px system-ui,"맑은 고딕",sans-serif;fill:#1f3034}
 @page{size:A4 portrait;margin:11mm}@media print{body,main{background:white;color:black;padding:0;margin:0;max-width:none}main>*:not(#worksheet),#worksheet button,.screen{display:none!important}#worksheet{border:0;padding:0;margin:0}h2{font-size:16pt;margin:0 0 2mm}.paper{display:block;margin:0 0 2mm;font-size:10pt}.case{background:white;border:1px solid #555;padding:1.5mm 3mm;margin:1.5mm 0}.case p{font-size:9pt;line-height:1.28;margin:.5mm 0}.pair{flex-wrap:nowrap;gap:3mm;align-items:flex-start}.pair>.col{flex:1 1 0}table{font-size:8.2pt}th,td{padding:.5mm 1.5mm;line-height:1.22}.task-row{break-inside:avoid;margin:1.4mm 0}.task-row b{font-size:10pt}.task-row p{font-size:9pt;line-height:1.25;margin:.4mm 0}.write{height:5.2mm;min-height:0}}</style><link rel="stylesheet" href="weekly.css"></head><body><main>
 <header><a class="back" href="./">3D프린터운용기능사 홈</a><p>3D프린터 운용 · 집중 수업 9~12차시 · 학기 편성 12~17주</p><h1>출력 명령·오류·후처리·안전 함께 점검하기</h1><p>출력 전에 시작 코드와 안전 항목을 점검하고, 첫 층과 출력물의 결함을 위치와 함께 기록한 뒤, 요구 조건과 대조해 다음 시험에서 바꿀 설정 하나와 확인 방법을 정하세요.</p><nav aria-label="수업 자료"><a href="#slides">설명 슬라이드</a><a href="#worksheet">인쇄 학습지</a><a href="#assignment">파일 과제</a></nav></header>
-<section id="slides"><h2>설명 슬라이드</h2><p class="note">예시는 모터 커버 캡 MC-1(PLA)입니다. 학습지의 센서 브래킷 SB-2(PETG) 첫 시험 출력은 학생이 직접 점검합니다. 기존 「이론 수업 12차시」의 9차시(G코드·M코드), 10차시(출력 오류), 11차시(회수와 후처리), 12차시(안전)를 함께 씁니다.</p>
-<article class="slide"><small>12주 · 출력 전 점검</small><h3>시작 코드를 한 줄씩 우리말로</h3><p>MC-1을 PLA로 뽑는 시작 코드입니다. 줄을 눌러 뜻을 확인하세요. 온도를 <b>정하는</b> 코드와 그 온도까지 <b>기다리는</b> 코드가 따로 있다는 점이 핵심입니다.</p><div class="gcode" role="group" aria-label="MC-1 시작 코드"><button type="button" data-g="M140 S60">M140 S60</button><button type="button" data-g="M104 S200">M104 S200</button><button type="button" data-g="G28">G28</button><button type="button" data-g="M190 S60">M190 S60</button><button type="button" data-g="M109 S200">M109 S200</button><button type="button" data-g="G1 Z0.3 F3000">G1 Z0.3 F3000</button></div><p class="status" id="gOut" aria-live="polite">줄을 누르면 뜻이 여기에 나옵니다.</p><p>출력 전 점검표는 <b>내가 직접 확인할 것</b>(시작 코드, 베드 위 이물질, 필라멘트 남은 양, 환풍기 켜기, 주변 가연물 치우기)과 <b>지도교사에게 확인받을 것</b>(전원·배선 이상, 소화기 위치, 무인 운전 금지와 중지 보고 절차)으로 나눕니다.</p><p class="prompt">M104만 있고 M109가 없으면 노즐은 어떤 상태로 움직이기 시작할까요?</p></article>
-<article class="slide" hidden><small>13주 · 첫 층 관찰</small><h3>첫 층의 단면으로 노즐 간격 읽기</h3><p>출력이 시작되면 첫 층이 잘 붙는지 지켜봅니다. 노즐–베드 간격은 장비별 교사 시범 기준을 따릅니다. 학생은 화면에서만 간격을 바꿉니다. 단추로 간격을 바꿔 첫 층 선의 단면을 비교하세요.</p><div class="controls" role="group" aria-label="노즐–베드 간격"><button type="button" data-gap="near" aria-pressed="false">너무 가까움</button><button type="button" data-gap="good" aria-pressed="true">알맞음</button><button type="button" data-gap="far" aria-pressed="false">너무 멂</button></div><figure><svg class="fig" id="gapSvg" viewBox="0 0 340 130" role="img" aria-label="노즐 아래 첫 층 선 세 가닥의 단면"></svg><figcaption id="gapCap"></figcaption></figure><p>관찰표에는 <b>어느 위치</b>(예: 오른쪽 앞 모서리)에서 무엇이 보였는지, 슬라이서 미리보기의 같은 위치와 짝지어 적습니다.</p><p class="prompt">첫 층 선이 둥근 채 떨어져 있다면 간격을 줄여야 할까요, 늘려야 할까요?</p></article>
-<article class="slide" hidden><small>14주 · 이상 현상</small><h3>보이는 현상과 더 확인할 조건 나누기</h3><p>이상 출력은 <b>보이는 현상</b>(어디에 무엇이)과 <b>원인 후보</b>, 원인을 가리기 위해 <b>더 확인할 조건</b>을 따로 적습니다. 현상을 눌러 비교하세요.</p><div class="controls" role="group" aria-label="이상 현상"><button type="button" data-defect="warp" aria-pressed="true">워핑</button><button type="button" data-defect="string" aria-pressed="false">스트링</button><button type="button" data-defect="shift" aria-pressed="false">층 밀림</button><button type="button" data-defect="sag" aria-pressed="false">처짐</button></div><figure><svg class="fig" id="defSvg" viewBox="0 0 340 140" role="img" aria-label="MC-1 이상 출력 그림"></svg></figure><div class="scroll"><table><tbody><tr><th>보이는 현상</th><td id="dSee"></td></tr><tr><th>원인 후보</th><td id="dWhy"></td></tr><tr><th>더 확인할 조건</th><td id="dCheck"></td></tr></tbody></table></div><p class="prompt">원인 후보가 둘일 때, 한 번에 둘 다 바꾸면 무엇을 알 수 없게 될까요?</p></article>
-<article class="slide" hidden><small>15주 · 회수와 후처리</small><h3>멈춘 것부터 확인하고 꺼내기</h3><ol><li>작동 정지·냉각과 교사 승인 확인 → 문 개방 → 플랫폼 분리 → 출력물 분리 → 정리</li><li>FDM은 플랫폼을 떼어 낸 뒤 전용 공구로 분리합니다. 장착된 채 힘을 주면 구동부가 상합니다. 식은 뒤 장갑을 끼고 꺼냅니다.</li><li>서포터·실 같은 군더더기를 떼고, 사포는 거친 번호(60~120번)에서 고운 번호(320~600번)로 올라갑니다.</li></ol><p>후처리 스케치에는 <b>지지·군더더기를 떼는 부위</b>와 <b>외관을 점검할 부위</b>를 다른 표시로 나눕니다.</p><p class="prompt">MC-1 천장 안쪽 서포터를 떼어 낸 자리를 처음부터 2000번 사포로 문지르면 어떻게 될까요?</p></article>
-<article class="slide" hidden><small>16주 · 두 출력물 비교</small><h3>부착면과 지지 자국으로 다음 방향 고르기</h3><p>같은 모델을 두 방향으로 뽑은 출력물을 나란히 놓고, 베드에 닿았던 부착면(매끈하고 평평함)과 서포터 자국(거칠고 점이 남음)의 위치를 비교합니다. 형상이 변한 곳(들린 모서리, 처진 다리)을 위치도에 표시하면 어느 방향을 다시 시험할지 근거가 생깁니다.</p><p>MC-1은 「열린 쪽 아래」 출력물 천장 안쪽에 서포터 자국이 넓게 남았고, 「막힌 쪽 아래」 출력물은 케이블 구멍 윗부분만 살짝 처졌습니다.</p><p class="prompt">두 출력물 중 다시 시험할 방향을 고를 때 가장 먼저 볼 것은 무엇일까요?</p></article>
-<article class="slide" hidden><small>17주 · 변경안</small><h3>요구 조건과 대조하고 하나만 바꾸기</h3><p>측정값을 1~11주에 정한 <b>요구 조건</b>(구멍 허용 범위, 조립, 시간)과 한 줄씩 대조해 합격·불합격을 적습니다. 불합격 항목은 <b>결함 위치</b>와 <b>바꿀 설정</b>을 짝지어, 다음 시험에서는 <b>한 조건만</b> 바꾸고 같은 위치를 같은 방법으로 다시 확인합니다.</p><p>예) MC-1 케이블 구멍 위아래 지름이 7.6 mm(요구 Ø8 ± 0.2) → 구멍 윗부분 처짐 → 다음 시험: 지지 조건만 변경 → 식은 시편의 수평·수직 내경을 같은 측정기로 대조.</p><p class="prompt">바꾼 조건과 확인 방법이 서로 다른 위치를 가리키면 어떤 문제가 생길까요?</p></article>
+<section id="slides"><h2>설명 슬라이드</h2><p class="note">예시는 모터 커버 캡 MC-1(PLA)입니다. 학습지의 센서 브래킷 SB-2(PETG) 수정 시험 출력은 학생이 직접 점검합니다. 기존 「이론 수업 12차시」의 9차시(G코드·M코드), 10차시(출력 오류), 11차시(회수와 후처리), 12차시(안전)를 함께 씁니다.</p>
+<article class="slide"><small>12주 · 출력 전 점검</small><h3>시작 코드를 한 줄씩 우리말로</h3><p>MC-1을 PLA로 뽑는 시작 코드입니다. 줄을 눌러 뜻을 확인하세요. 온도를 <b>정하는</b> 코드와 그 온도까지 <b>기다리는</b> 코드가 따로 있다는 점이 핵심입니다.</p><div class="gcode" role="group" aria-label="MC-1 시작 코드"><button type="button" data-g="M140 S60">M140 S60</button><button type="button" data-g="M104 S200">M104 S200</button><button type="button" data-g="G28">G28</button><button type="button" data-g="M190 S60">M190 S60</button><button type="button" data-g="M109 S200">M109 S200</button><button type="button" data-g="G1 Z0.3 F3000">G1 Z0.3 F3000</button></div><p class="status" id="gOut" aria-live="polite">줄을 누르면 뜻이 여기에 나옵니다.</p><p>출력 전 점검표는 <b>내가 직접 확인할 것</b>(시작 코드, 베드 위 이물질, 필라멘트 남은 양, 환풍기 켜기, 주변 가연물 치우기)과 <b>지도교사에게 확인받을 것</b>(전원·배선 이상, 소화기 위치, 무인 운전 금지와 중지 보고 절차)으로 나눕니다.</p><p class="prompt">M104만 있고 M109가 없으면 노즐은 어떤 상태로 움직이기 시작할까요?</p>
+<aside class="weekly-guide">
+<h4>12주 활동 · 출력 준비 점검표</h4>
+<p>목표를 지정하는 줄과 도달할 때까지 기다리는 줄에 다른 기호를 붙이세요. 장비에 입력하지 않는 오류 찾기입니다.</p>
+<nav aria-label="12주 활동"><a href="handout/w12.html">12주 유인물</a><a href="handout/m3-plus.html">쉬운 단계와 심화</a><a href="#quick-12">12주 연습</a><a href="#worksheet">모듈 학습지</a></nav>
+<p><a href="index.html?board=10" target="_blank" rel="noopener">전자칠판 10장 열기</a> · 요약 슬라이드 열기 → ③ 출력 준비와 실행 → 「G코드 · M코드 — 움직임은 G, 장치는 M」</p>
+<div class="weekly-table"><p class="hd-cap">자료 12 · 검토용 코드 · 이 수업 예에서는 두 온도 도달을 확인한 뒤 Z 이동을 허용합니다.</p><table><thead><tr><th>제시 순서</th><th>뜻을 찾을 단서</th><th>검토 카드</th></tr></thead><tbody><tr><th>M140 S80</th><td>베드 목표 온도 지정</td><td>M190 S80은 베드 대기</td></tr><tr><th>M104 S240</th><td>노즐 목표 온도 지정</td><td>M109 S240은 노즐 대기</td></tr><tr><th>G28</th><td>원점 찾기</td><td>교사 확인 필요</td></tr><tr><th>G1 Z0.3 F3000</th><td>Z 이동 지시</td><td>두 온도 대기 뒤</td></tr><tr><th>M109 S240</th><td>노즐 목표 온도까지 대기</td><td>제시 순서 확인</td></tr></tbody></table></div>
+
+
+<h4>4번 시범 · 작업장 환기가 꺼져 있다면?</h4>
+<div class="weekly-table"><table><thead><tr><th>살펴본 말·수</th><th>생각한 순서</th><th>쓴 답</th></tr></thead><tbody><tr><th>작동 표시 없음</th><td>시작 보류 후 보고</td><td>교사 확인 뒤 재점검</td></tr></tbody></table></div>
+<p><b>짝과 확인</b> 설정 표시가 뜬 때와 온도에 도달한 때를 어떻게 구별할까요?</p>
+<div class="quick" id="quick-12" data-which="1" data-reason="전기 관련 이상은 학생이 손대지 않고 교사에게 알립니다."><h4>12주 연습 · 한 번 고르기</h4><p>교사가 승인하기 전 배선 이상이 의심될 때 첫 판단은?</p><div><button type="button">덮개를 열어 직접 확인</button><button type="button">시작을 보류하고 보고</button></div><p role="status"></p></div>
+<p>유인물 5·6번을 따라 푼 뒤 <a href="#response-12">7번 → 과제 1번 출력 전 시작 코드 점검 + 2번 안전 점검 나누기</a>에 기록하세요. 유인물을 모아 두세요.</p>
+</aside></article>
+<article class="slide" hidden><small>13주 · 첫 층 관찰</small><h3>첫 층의 단면으로 노즐 간격 읽기</h3><p>출력이 시작되면 첫 층이 잘 붙는지 지켜봅니다. 노즐–베드 간격은 장비별 교사 시범 기준을 따릅니다. 학생은 화면에서만 간격을 바꿉니다. 단추로 간격을 바꿔 첫 층 선의 단면을 비교하세요.</p><div class="controls" role="group" aria-label="노즐–베드 간격"><button type="button" data-gap="near" aria-pressed="false">너무 가까움</button><button type="button" data-gap="good" aria-pressed="true">알맞음</button><button type="button" data-gap="far" aria-pressed="false">너무 멂</button></div><figure><svg class="fig" id="gapSvg" viewBox="0 0 340 130" role="img" aria-label="노즐 아래 첫 층 선 세 가닥의 단면"></svg><figcaption id="gapCap"></figcaption></figure><p>관찰표에는 <b>어느 위치</b>(예: 오른쪽 앞 모서리)에서 무엇이 보였는지, 슬라이서 미리보기의 같은 위치와 짝지어 적습니다.</p><p class="prompt">첫 층 선이 둥근 채 떨어져 있다면 간격을 줄여야 할까요, 늘려야 할까요?</p>
+<aside class="weekly-guide">
+<h4>13주 활동 · 첫 층 관찰표</h4>
+<p>차양 쪽 두 모서리를 찾고 관찰 그림 위에 짝과 같은 위치 기호를 붙이세요. 직접 만지지 않습니다.</p>
+<nav aria-label="13주 활동"><a href="handout/w13.html">13주 유인물</a><a href="handout/m3-plus.html">쉬운 단계와 심화</a><a href="#quick-13">13주 연습</a><a href="#worksheet">모듈 학습지</a></nav>
+<p><a href="index.html?board=11" target="_blank" rel="noopener">전자칠판 11장 열기</a> · 요약 슬라이드 열기 → ④ 마무리와 안전 → 「출력 오류 — 증상만 보고 원인을 짚는다」</p>
+<div class="weekly-table"><p class="hd-cap">자료 13 · 방향 2의 첫 층 · 왼쪽은 위에서 본 모양, 오른쪽은 옆에서 본 모식도입니다.</p><svg viewBox="0 0 700 153" xmlns="http://www.w3.org/2000/svg" style="width:100%;display:block;font:15px sans-serif;fill:#182d3d" role="img" aria-label="왼쪽은 방향 2의 첫 층을 위에서 본 모습. 차양이 자라는 쪽에 ㄱ과 ㄴ이 있다. 오른쪽은 측면에서 관찰한 두 위치의 바닥선이다.">
+<g stroke="#213444" stroke-width="2" fill="#edf3f5"><path d="M36 33H224V145H36Z"/><circle cx="130" cy="89" r="23" fill="white"/><path d="M324 65H652M324 136H652M333 65H546Q618 65 644 42V33Q618 56 546 56H333Z M333 136H644V127H333Z"/></g>
+<g fill="#172e41"><text x="39" y="21">바닥판 쪽</text><text x="165" y="21">차양 쪽</text><text x="235" y="43">ㄱ</text><text x="235" y="144">ㄴ</text><text x="120" y="95">B</text><text x="327" y="25">관찰 중 · ㄱ과 ㄴ에서 같은 변화</text><text x="327" y="98">미리보기 · 베드와 닿는 선</text><text x="516" y="44">끝 1.5 mm</text></g>
+</svg></div>
+
+
+<h4>4번 시범 · 다른 시편의 왼쪽 끝이 0.6 mm 떠 있다면 어떻게 적을까요?</h4>
+<div class="weekly-table"><table><thead><tr><th>살펴본 말·수</th><th>생각한 순서</th><th>쓴 답</th></tr></thead><tbody><tr><th>왼쪽 끝</th><td>예상 틈 0, 관찰 0.6</td><td>왼쪽 0.6 mm 들림</td></tr></tbody></table></div>
+<p><b>짝과 확인</b> 들뜬 모양만으로 원인을 하나로 확정할 수 있나요?</p>
+<div class="quick" id="quick-13" data-which="0" data-reason="위치와 크기는 관찰입니다. 온도의 영향은 조건을 비교해야 알 수 있습니다."><h4>13주 연습 · 한 번 고르기</h4><p>관찰표에서 원인을 추정하지 않은 기록은?</p><div><button type="button">왼쪽 끝이 0.7 mm 들림</button><button type="button">온도가 낮아서 들림</button></div><p role="status"></p></div>
+<p>유인물 5·6번을 따라 푼 뒤 <a href="#response-13">7번 → 과제 3번 결함 위치와 원인</a>에 기록하세요. 유인물을 모아 두세요.</p>
+</aside></article>
+<article class="slide" hidden><small>14주 · 이상 현상</small><h3>보이는 현상과 더 확인할 조건 나누기</h3><p>이상 출력은 <b>보이는 현상</b>(어디에 무엇이)과 <b>원인 후보</b>, 원인을 가리기 위해 <b>더 확인할 조건</b>을 따로 적습니다. 현상을 눌러 비교하세요.</p><div class="controls" role="group" aria-label="이상 현상"><button type="button" data-defect="warp" aria-pressed="true">워핑</button><button type="button" data-defect="string" aria-pressed="false">스트링</button><button type="button" data-defect="shift" aria-pressed="false">층 밀림</button><button type="button" data-defect="sag" aria-pressed="false">처짐</button></div><figure><svg class="fig" id="defSvg" viewBox="0 0 340 140" role="img" aria-label="MC-1 이상 출력 그림"></svg></figure><div class="scroll"><table><tbody><tr><th>보이는 현상</th><td id="dSee"></td></tr><tr><th>원인 후보</th><td id="dWhy"></td></tr><tr><th>더 확인할 조건</th><td id="dCheck"></td></tr></tbody></table></div><p class="prompt">원인 후보가 둘일 때, 한 번에 둘 다 바꾸면 무엇을 알 수 없게 될까요?</p>
+<aside class="weekly-guide">
+<h4>14주 활동 · 이상 현상 근거표</h4>
+<p>각 현상을 한 줄로 쓴 뒤 원인 후보 앞에 물음표를 붙이고 어떤 기록으로 가릴지 말해 보세요.</p>
+<nav aria-label="14주 활동"><a href="handout/w14.html">14주 유인물</a><a href="handout/m3-plus.html">쉬운 단계와 심화</a><a href="#quick-14">14주 연습</a><a href="#worksheet">모듈 학습지</a></nav>
+<p><a href="index.html?board=11" target="_blank" rel="noopener">전자칠판 11장 열기</a> · 요약 슬라이드 열기 → ④ 마무리와 안전 → 「출력 오류 — 증상만 보고 원인을 짚는다」</p>
+<div class="weekly-table"><p class="hd-cap">자료 14 · 설정 ② · 관찰 기록과 비교할 용어입니다. 마지막 열은 원인 후보입니다.</p><table><thead><tr><th>관찰 위치</th><th>관찰 내용</th><th>비교할 조건</th></tr></thead><tbody><tr><th>세운 판 끝 두 곳</th><td>베드 위로 약 1.5 mm 뜸</td><td>접착·수축</td></tr><tr><th>두 기둥 사이</th><td>빈 곳에 가는 실 여러 가닥</td><td>이동 중 흘러나옴</td></tr><tr><th>A 장공 윗면</th><td>중간이 약 0.2 mm 내려옴</td><td>다리 구간 냉각</td></tr><tr><th>용어 카드</th><td>처짐 · 워핑 · 스트링</td><td>다른 원인도 가능</td></tr></tbody></table></div>
+
+
+<h4>4번 시범 · 다른 시편의 층 전체가 옆으로 밀린 경우는?</h4>
+<div class="weekly-table"><table><thead><tr><th>살펴본 말·수</th><th>생각한 순서</th><th>쓴 답</th></tr></thead><tbody><tr><th>층 경계에 가로 단차</th><td>경로와 비교</td><td>층 밀림 의심</td></tr></tbody></table></div>
+<p><b>짝과 확인</b> 간격 수치는 직접 본 것일까요, 원인을 짐작한 것일까요?</p>
+<div class="quick" id="quick-14" data-which="1" data-reason="비어 있어야 할 곳에 실이 생겼는지 이동 경로와 나란히 봅니다."><h4>14주 연습 · 한 번 고르기</h4><p>두 기둥 사이의 가느다란 실을 조사할 때 먼저 비교할 자료는?</p><div><button type="button">완성품 단가</button><button type="button">재료를 놓지 않고 이동한 경로</button></div><p role="status"></p></div>
+<p>유인물 5·6번을 따라 푼 뒤 <a href="#response-14">7번 → 과제 3번 결함 위치와 원인</a>에 기록하세요. 유인물을 모아 두세요.</p>
+</aside></article>
+<article class="slide" hidden><small>15주 · 회수와 후처리</small><h3>멈춘 것부터 확인하고 꺼내기</h3><ol><li>작동 정지·냉각과 교사 승인 확인 → 문 개방 → 플랫폼 분리 → 출력물 분리 → 정리</li><li>FDM은 플랫폼을 떼어 낸 뒤 전용 공구로 분리합니다. 장착된 채 힘을 주면 구동부가 상합니다. 식은 뒤 장갑을 끼고 꺼냅니다.</li><li>서포터·실 같은 군더더기를 떼고, 사포는 거친 번호(60~120번)에서 고운 번호(320~600번)로 올라갑니다.</li></ol><p>후처리 스케치에는 <b>지지·군더더기를 떼는 부위</b>와 <b>외관을 점검할 부위</b>를 다른 표시로 나눕니다.</p><p class="prompt">MC-1 천장 안쪽 서포터를 떼어 낸 자리를 처음부터 2000번 사포로 문지르면 어떻게 될까요?</p>
+<aside class="weekly-guide">
+<h4>15주 활동 · 후처리 관찰 스케치</h4>
+<p>그림의 점선은 구멍입니다. 남겨야 할 면을 먼저 구별한 뒤 정리할 부분만 표시하세요.</p>
+<nav aria-label="15주 활동"><a href="handout/w15.html">15주 유인물</a><a href="handout/m3-plus.html">쉬운 단계와 심화</a><a href="#quick-15">15주 연습</a><a href="#worksheet">모듈 학습지</a></nav>
+<p><a href="index.html?board=12" target="_blank" rel="noopener">전자칠판 12장 열기</a> · 요약 슬라이드 열기 → ④ 마무리와 안전 → 「후처리 — 뽑은 뒤가 진짜 마무리다」</p>
+<div class="weekly-table"><p class="hd-cap">자료 15 · SB-2 옆모습 · 설정 ②는 차양 지지대가 없습니다. 모양을 기준으로 표시하세요.</p><svg viewBox="0 0 700 145" role="img" aria-label="브래킷 옆모습, 차양과 장공, 센서 구멍, 각인 위치. 점선은 가려진 구멍" xmlns="http://www.w3.org/2000/svg" style="display:block;width:100%;max-width:700px;margin:auto;font:15px sans-serif;fill:#182d3d">
+<defs><pattern id="thin-lines-w15" width="5" height="5" patternUnits="userSpaceOnUse"><rect width="5" height="5" fill="white"/><path d="M1 0V5" stroke="#8b999f" stroke-width=".8"/></pattern></defs>
+<path d="M82 125H214V107.4H99.6V32.6H143.6V15H82Z" fill="url(#thin-lines-w15)" stroke="#182d3d" stroke-width="2"/>
+<path d="M82 57H100 M82 83H100 M170 107V125 M188 107V125" stroke="#111" stroke-dasharray="4 2" stroke-width="1.8"/>
+<path d="M82 69H52 M125 33L164 26H186 M98 96L141 76H183 M178 116L235 116" stroke="#182d3d" fill="none" stroke-width="1.2"/>
+<text x="9" y="75">B</text><text x="191" y="29">C 차양 아래</text><text x="187" y="80">D 옆면 각인</text><text x="243" y="121">A 장공</text>
+<text x="339" y="28">A　볼트를 끼우는 긴 구멍</text><text x="339" y="55">B　센서를 끼우는 가로 구멍</text><text x="339" y="82">가는 세로줄은 층선, 점선은 숨은 모서리</text><text x="339" y="109">모서리에서 뻗은 차양은 한쪽만 고정</text><text x="339" y="136">각인 D는 사람이 읽어야 합니다.</text></svg></div>
+
+
+<h4>4번 시범 · 다른 시편의 글씨 옆에 얇은 실이 남으면?</h4>
+<div class="weekly-table"><table><thead><tr><th>살펴본 말·수</th><th>생각한 순서</th><th>쓴 답</th></tr></thead><tbody><tr><th>글씨와 실을 구별</th><td>실만 정리한 뒤</td><td>같은 거리에서 읽기</td></tr></tbody></table></div>
+<p><b>짝과 확인</b> 떼어 낼 물질과 원래 형상의 경계는 무엇을 보고 찾나요?</p>
+<div class="quick" id="quick-15" data-which="0" data-reason="완료 직후에는 고온부가 남을 수 있습니다. 교사와 지정 절차를 확인합니다."><h4>15주 연습 · 한 번 고르기</h4><p>출력 완료 표시만 켜졌을 때 문을 열기 전에 필요한 확인은?</p><div><button type="button">작동 정지·냉각·교사 승인</button><button type="button">예상 출력 시간만 확인</button></div><p role="status"></p></div>
+<p>유인물 5·6번을 따라 푼 뒤 <a href="#response-15">7번 → 과제 4번 회수와 후처리</a>에 기록하세요. 유인물을 모아 두세요.</p>
+</aside></article>
+<article class="slide" hidden><small>16주 · 두 출력물 비교</small><h3>부착면과 지지 자국으로 다음 방향 고르기</h3><p>같은 모델을 두 방향으로 뽑은 출력물을 나란히 놓고, 베드에 닿았던 부착면(매끈하고 평평함)과 서포터 자국(거칠고 점이 남음)의 위치를 비교합니다. 형상이 변한 곳(들린 모서리, 처진 다리)을 위치도에 표시하면 어느 방향을 다시 시험할지 근거가 생깁니다.</p><p>MC-1은 「열린 쪽 아래」 출력물 천장 안쪽에 서포터 자국이 넓게 남았고, 「막힌 쪽 아래」 출력물은 케이블 구멍 윗부분만 살짝 처졌습니다.</p><p class="prompt">두 출력물 중 다시 시험할 방향을 고를 때 가장 먼저 볼 것은 무엇일까요?</p>
+<aside class="weekly-guide">
+<h4>16주 활동 · 형상 변형 위치도</h4>
+<p>두 배치의 부착면을 실선으로, 지지 자국은 점으로 표시하세요. 같은 위치에서 다시 잴 수 있게 기준점을 정합니다.</p>
+<nav aria-label="16주 활동"><a href="handout/w16.html">16주 유인물</a><a href="handout/m3-plus.html">쉬운 단계와 심화</a><a href="#quick-16">16주 연습</a><a href="#worksheet">모듈 학습지</a></nav>
+<p><a href="index.html?board=11" target="_blank" rel="noopener">전자칠판 11장 열기</a> · 요약 슬라이드 열기 → ④ 마무리와 안전 → 「출력 오류 — 증상만 보고 원인을 짚는다」</p>
+<div class="weekly-table"><p class="hd-cap">자료 16 · 짝이 준 비교용 관찰 기록 · 두 방향의 위치는 그림에 직접 표시합니다.</p><table><thead><tr><th>배치</th><th>살핀 위치</th><th>그 밖의 관찰</th></tr></thead><tbody><tr><th>방향 1</th><td>바닥판 아래가 평평</td><td>차양 아래에 거친 점 자국</td></tr><tr><th>방향 2</th><td>세운 판 뒤가 평평</td><td>차양 쪽 두 끝 1.5 mm 들림</td></tr><tr><th>방향 2</th><td>A 장공 위</td><td>가운데가 아래로 0.2 mm 처짐</td></tr><tr><th>방향 2</th><td>차양 아래</td><td>지지 재료 0 g, 점 자국 없음</td></tr></tbody></table></div>
+
+
+<h4>4번 시범 · 다른 시험편의 오른쪽 끝이 위로 0.5 mm 변했다면?</h4>
+<div class="weekly-table"><table><thead><tr><th>살펴본 말·수</th><th>생각한 순서</th><th>쓴 답</th></tr></thead><tbody><tr><th>오른쪽 끝 위치</th><td>방향 화살표</td><td>오른쪽 ↑ 0.5 mm</td></tr></tbody></table></div>
+<p><b>짝과 확인</b> 어떤 자국은 남았고 어떤 곳은 실제 모양이 달라졌나요?</p>
+<div class="quick" id="quick-16" data-which="1" data-reason="식으면서 모양이 달라질 수 있으므로 위치와 시점을 맞춥니다."><h4>16주 연습 · 한 번 고르기</h4><p>들림을 비교할 때 두 시험에 공통으로 필요한 것은?</p><div><button type="button">다른 모서리에서 잰 값</button><button type="button">같은 위치와 같은 측정 시점</button></div><p role="status"></p></div>
+<p>유인물 5·6번을 따라 푼 뒤 <a href="#response-16">7번 → 과제 6번 출력 점검 기록과 변경안</a>에 기록하세요. 유인물을 모아 두세요.</p>
+</aside></article>
+<article class="slide" hidden><small>17주 · 변경안</small><h3>요구 조건과 대조하고 하나만 바꾸기</h3><p>측정값을 1~11주에 정한 <b>요구 조건</b>(구멍 허용 범위, 조립, 시간)과 한 줄씩 대조해 합격·불합격을 적습니다. 불합격 항목은 <b>결함 위치</b>와 <b>바꿀 설정</b>을 짝지어, 다음 시험에서는 <b>한 조건만</b> 바꾸고 같은 위치를 같은 방법으로 다시 확인합니다.</p><p>예) MC-1 케이블 구멍 위아래 지름이 7.6 mm(요구 Ø8 ± 0.2) → 구멍 윗부분 처짐 → 다음 시험: 지지 조건만 변경 → 식은 시편의 수평·수직 내경을 같은 측정기로 대조.</p><p class="prompt">바꾼 조건과 확인 방법이 서로 다른 위치를 가리키면 어떤 문제가 생길까요?</p>
+<aside class="weekly-guide">
+<h4>17주 활동 · 출력 점검 기록과 변경안</h4>
+<p>수정 시험의 값으로 각각 판정하세요. 예상과 실제의 차이를 구한 뒤 허용 상한과 다시 비교합니다.</p>
+<nav aria-label="17주 활동"><a href="handout/w17.html">17주 유인물</a><a href="handout/m3-plus.html">쉬운 단계와 심화</a><a href="#quick-17">17주 연습</a><a href="#worksheet">모듈 학습지</a></nav>
+<p><a href="index.html?board=8" target="_blank" rel="noopener">전자칠판 8장 열기</a> · 요약 슬라이드 열기 → ② 데이터 만들기 → 「도면과 공차 — 맞물리는 두 부품의 약속」</p>
+<div class="weekly-table"><p class="hd-cap">자료 17 · SB-2 수정 시험 · 설정 ②, PETG, 설계 보정 후 얻은 값입니다. 단위는 mm와 분입니다.</p><table><thead><tr><th>항목</th><th>요구·기준</th><th>기록</th></tr></thead><tbody><tr><th>B 가로 / 세로</th><td>두 값 모두 12.2~12.6</td><td>12.3 / 12.3</td></tr><tr><th>A 장공</th><td>M6 볼트 걸림 없이 통과</td><td>윗면 0.2 처짐, 걸림 없음</td></tr><tr><th>한 개 시간</th><td>96 이내, 예상 88</td><td>실제 91</td></tr><tr><th>차양 쪽 두 끝</th><td>다음 시험에서 비교</td><td>1.5 들림</td></tr></tbody></table></div>
+<nav aria-label="실습 파일"><a href="files/SB-2.stl" download>SB-2 원설계 모형 받기 · STL</a><a href="files/SB-2-settings.json" download>비교 설정표 받기 · JSON</a></nav>
+<p>모형은 원설계 B Ø12.0입니다. 슬라이서에 mm 단위로 열어 60 × 30 × 50인지 확인하세요. D 각인은 위치만 학습지에 표시했습니다. 설정표는 아래 비교 연습용이며 장비에 보내는 파일이 아닙니다.</p>
+<details><summary>설계값과 시험값 구분하기</summary><p>센서 구멍 요구는 Ø12.2~12.6 mm입니다. 원설계 Ø12.0의 첫 실측은 Ø11.8입니다. 12~17주에는 설계를 보정한 뒤 다시 시험한 기록을 씁니다. 수정 시험의 가로·세로 실측은 모두 Ø12.3입니다.</p></details>
+
+<h4>4번 시범 · 다른 주문에서 70분 이내인데 68분이 걸렸다면?</h4>
+<div class="weekly-table"><table><thead><tr><th>살펴본 말·수</th><th>생각한 순서</th><th>쓴 답</th></tr></thead><tbody><tr><th>실제 68, 상한 70</th><td>70 − 68 = 2</td><td>2분 여유, 합격</td></tr></tbody></table></div>
+<p><b>짝과 확인</b> 예상보다 늦었는데도 시간 조건에는 합격할 수 있는 이유가 무엇인가요?</p>
+<div class="quick" id="quick-17" data-which="0" data-reason="검사 기준은 예상값이 아니라 정해진 상한입니다. 70분까지 4분 남습니다."><h4>17주 연습 · 한 번 고르기</h4><p>70분 이내 주문에서 예상 63분, 실제 66분이라면?</p><div><button type="button">예상보다 늦지만 시간 기준 충족</button><button type="button">예상보다 늦어 시간 기준 미달</button></div><p role="status"></p></div>
+<p>유인물 5·6번을 따라 푼 뒤 <a href="#response-17">7번 → 과제 5번 요구 조건 대조 + 6번 출력 점검 기록과 변경안</a>에 기록하세요. 기록을 모아 답안 파일을 제출하세요.</p>
+</aside></article>
 <div class="controls"><button type="button" id="prev">이전 장</button><output id="position" aria-live="polite"></output><button type="button" id="next">다음 장</button></div></section>
 <section id="worksheet"><h2>출력 점검 기록 학습지</h2><p class="paper">3D프린터 운용 9~12차시 · 12~17주　반 ______　번호 ______　이름 ____________</p>
-<div class="case"><p><b>센서 브래킷 SB-2 첫 시험 출력 · PETG · 설정 ②(방향 2 · 레이어 0.2 mm · 인필 20 %)</b>　세운 판 뒷면을 베드에 놓고 1개를 먼저 뽑았다. 요구 조건: B 센서 구멍 Ø12.2~12.6, A 장공에 M6 볼트가 걸림 없이 들어감, 1개 출력 96분 이내(20개를 2대로 16시간).</p>
+<div class="case"><p><b>센서 브래킷 SB-2 수정 시험 출력 · PETG · 설정 ②(방향 2 · 레이어 0.2 mm · 인필 20 %)</b>　B 설계 보정 뒤 세운 판 뒷면을 베드에 놓고 1개를 시험했다. 요구 조건: B 센서 구멍 Ø12.2~12.6, A 장공에 M6 볼트가 걸림 없이 들어감, 1개 출력 96분 이내(20개를 2대로 16시간).</p>
 <div class="pair"><div class="col"><table><thead><tr><th>교사가 준 시작 코드</th></tr></thead><tbody><tr><td class="code">M140 S80</td></tr><tr><td class="code">M104 S240</td></tr><tr><td class="code">G28</td></tr><tr><td class="code">G1 Z0.3 F3000</td></tr><tr><td class="code">M109 S240</td></tr><tr><td class="code">(이어서 첫 층 출력)</td></tr></tbody></table></div>
-<div class="col"><table><thead><tr><th colspan="2">첫 시험 출력 기록</th></tr></thead><tbody><tr><th>첫 층</th><td>세운 판 끝(차양 쪽) 두 모서리가 출력 중 베드에서 약 1.5 mm 들림</td></tr><tr><th>출력 중</th><td>바닥판 기둥과 차양 기둥 사이 빈 곳에 가는 실 여러 가닥</td></tr><tr><th>B 구멍</th><td>Ø12.3(가로) · Ø12.3(세로)</td></tr><tr><th>A 장공</th><td>윗면 약 0.2 mm 처짐, 볼트 들어감</td></tr><tr><th>시간</th><td>91분(슬라이서 예상 88분)</td></tr><tr><th>회수</th><td>출력 끝나자 노즐이 뜨거운 채 문을 열고 손으로 비틀어 뗌</td></tr></tbody></table></div></div></div>
+<div class="col"><table><thead><tr><th colspan="2">수정 시험 출력 기록</th></tr></thead><tbody><tr><th>첫 층</th><td>세운 판 끝(차양 쪽) 두 모서리가 출력 중 베드에서 약 1.5 mm 들림</td></tr><tr><th>출력 중</th><td>바닥판 기둥과 차양 기둥 사이 빈 곳에 가는 실 여러 가닥</td></tr><tr><th>B 구멍</th><td>Ø12.3(가로) · Ø12.3(세로)</td></tr><tr><th>A 장공</th><td>윗면 약 0.2 mm 처짐, 볼트 들어감</td></tr><tr><th>시간</th><td>91분(슬라이서 예상 88분)</td></tr><tr><th>회수</th><td>출력 끝나자 노즐이 뜨거운 채 문을 열고 손으로 비틀어 뗌</td></tr></tbody></table></div></div></div>
 <aside class="log-note"><b>관찰 기록에 기호 붙이기</b><p>잘못된 사례가 섞인 검토용 기록입니다. 코드나 회수 동작을 실제 장비에 적용하지 마세요.</p><p class="log-answer">○ 실제 관찰한 값　△ 교사에게 질문할 조작　× 바꿔야 할 행동</p><p class="log-answer">보고 위치 ____________　관찰한 변화 ________________________________</p></aside><h2 class="paper">모듈 3 관찰과 판단　 반 ______ 번호 ______ 이름 __________</h2><div class="task-row"><b>1. 출력 전 시작 코드 점검</b><p>시작 코드를 한 줄씩 우리말로 풀고, 빠지거나 순서가 잘못된 줄을 찾아 고친 시작 코드를 적으세요.</p><div class="write"></div><div class="write"></div><div class="write"></div></div>
 <div class="task-row"><b>2. 안전 점검 나누기</b><p>출력 전·중·후 안전 항목을 내가 직접 확인할 것과 지도교사에게 확인받을 것으로 나누어 적으세요.</p><div class="write"></div><div class="write"></div><div class="write"></div></div>
 <div class="task-row"><b>3. 결함 위치와 원인</b><p>기록의 이상 현상마다 위치와 현상 이름을 짝짓고, 원인 후보와 더 확인할 조건을 나누어 적으세요.</p><div class="write"></div><div class="write"></div><div class="write"></div></div>
@@ -22,14 +117,14 @@
 <div class="task-row"><b>5. 요구 조건 대조</b><p>B 구멍·A 장공·시간을 요구 조건과 한 줄씩 대조해 합격·불합격을 적으세요.</p><div class="write"></div><div class="write"></div><div class="write"></div></div>
 <div class="task-row"><b>6. 출력 점검 기록과 변경안</b><p>다음 시험에서 바꿀 조건 하나를 결함 위치와 짝지어 정하고, 같은 위치를 어떻게 다시 확인할지 적으세요.</p><div class="write"></div><div class="write"></div><div class="write"></div></div>
 <button id="print" type="button">빈 학습지 A4 인쇄</button></section>
-<section id="assignment"><h2>개인 파일 과제 · 출력 점검 기록과 변경안</h2><p><a href="#worksheet">SB-2 시작 코드와 첫 시험 출력 기록 다시 보기</a></p>
-<form id="answer"><div class="identity"><label>반<input name="cls" maxlength="40" required></label><label>번호<input name="num" maxlength="20" required></label><label>이름<input name="student" maxlength="40" required></label></div>
-<label>출력 전 시작 코드 점검<textarea name="gcode" placeholder="시작 코드를 한 줄씩 우리말로 풀고, 빠지거나 순서가 잘못된 줄을 찾아 고친 시작 코드를 적으세요." maxlength="800" required></textarea></label>
+<section id="assignment"><h2>개인 파일 과제 · 출력 점검 기록과 변경안</h2><p><a href="#worksheet">SB-2 시작 코드와 수정 시험 출력 기록 다시 보기</a></p>
+<form id="answer" data-tool="printcheck"><div class="identity"><label>반<input name="cls" maxlength="40" required></label><label>번호<input name="num" maxlength="20" required></label><label>이름<input name="student" maxlength="40" required></label></div>
+<p class="answer-note" id="response-12"><a href="handout/w12.html">12주 유인물 7번</a> → 과제 1번 출력 전 시작 코드 점검 + 2번 안전 점검 나누기</p><label>출력 전 시작 코드 점검<textarea name="gcode" placeholder="시작 코드를 한 줄씩 우리말로 풀고, 빠지거나 순서가 잘못된 줄을 찾아 고친 시작 코드를 적으세요." maxlength="800" required></textarea></label>
 <label>안전 점검 나누기<textarea name="safety" placeholder="출력 전·중·후 안전 항목을 내가 직접 확인할 것과 지도교사에게 확인받을 것으로 나누어 적으세요." maxlength="700" required></textarea></label>
-<label>결함 위치와 원인<textarea name="defect" placeholder="기록의 이상 현상마다 위치와 현상 이름을 짝짓고, 원인 후보와 더 확인할 조건을 나누어 적으세요." maxlength="800" required></textarea></label>
-<label>회수와 후처리<textarea name="post" placeholder="기록의 회수 방법에서 바꿀 점을 회수 순서로 고쳐 쓰고, 후처리할 부위와 점검할 부위를 나누세요." maxlength="700" required></textarea></label>
-<label>요구 조건 대조<textarea name="spec" placeholder="B 구멍·A 장공·시간을 요구 조건과 한 줄씩 대조해 합격·불합격을 적으세요." maxlength="700" required></textarea></label>
-<label>출력 점검 기록과 변경안<textarea name="change" placeholder="다음 시험에서 바꿀 조건 하나를 결함 위치와 짝지어 정하고, 같은 위치를 어떻게 다시 확인할지 적으세요." maxlength="800" required></textarea></label>
+<p class="answer-note" id="response-13"><a href="handout/w13.html">13주 유인물 7번</a> → 과제 3번 결함 위치와 원인</p><p class="answer-note" id="response-14"><a href="handout/w14.html">14주 유인물 7번</a> → 과제 3번 결함 위치와 원인</p><label>결함 위치와 원인<textarea name="defect" placeholder="기록의 이상 현상마다 위치와 현상 이름을 짝짓고, 원인 후보와 더 확인할 조건을 나누어 적으세요." maxlength="800" required></textarea></label>
+<p class="answer-note" id="response-15"><a href="handout/w15.html">15주 유인물 7번</a> → 과제 4번 회수와 후처리</p><label>회수와 후처리<textarea name="post" placeholder="기록의 회수 방법에서 바꿀 점을 회수 순서로 고쳐 쓰고, 후처리할 부위와 점검할 부위를 나누세요." maxlength="700" required></textarea></label>
+<p class="answer-note" id="response-17"><a href="handout/w17.html">17주 유인물 7번</a> → 과제 5번 요구 조건 대조 + 6번 출력 점검 기록과 변경안</p><label>요구 조건 대조<textarea name="spec" placeholder="B 구멍·A 장공·시간을 요구 조건과 한 줄씩 대조해 합격·불합격을 적으세요." maxlength="700" required></textarea></label>
+<p class="answer-note" id="response-16"><a href="handout/w16.html">16주 유인물 7번</a> → 과제 6번 출력 점검 기록과 변경안</p><label>출력 점검 기록과 변경안<textarea name="change" placeholder="다음 시험에서 바꿀 조건 하나를 결함 위치와 짝지어 정하고, 같은 위치를 어떻게 다시 확인할지 적으세요." maxlength="800" required></textarea></label>
 <button class="primary" type="submit">답안 파일 내려받기</button><p role="status" id="status"></p><p>내려받은 답안 파일 한 개를 선생님이 안내한 곳에 제출하세요.</p></form><p><a href="theory.html">이론 수업 12차시 · 9~12차시 다시 보기</a> · <a href="print-orient.html">6~11주 출력 방향과 설정 비교하기</a></p></section></main>
 <script>
 const NS='http://www.w3.org/2000/svg';
@@ -76,11 +171,17 @@ const prev=document.querySelector('#prev'), next=document.querySelector('#next')
 let current=0;
 function showSlide(index){
   current=index;
+  const weekNo = parseInt(slides[index].querySelector('small').textContent,10);
+  if (location.protocol !== 'file:' && location.search && new URLSearchParams(location.search).get('w') !== String(weekNo)){
+    const here = new URL(location.href); here.searchParams.set('w',weekNo); here.hash='slides'; history.replaceState(null,'',here);
+  }
   slides.forEach((s,i)=>s.hidden=i!==index);
   document.querySelector('#position').textContent=(index+1)+' / '+slides.length;
   prev.disabled=index===0;next.disabled=index===slides.length-1;
 }
-prev.onclick=()=>showSlide(current-1);next.onclick=()=>showSlide(current+1);showSlide(0);
+prev.onclick=()=>showSlide(current-1);next.onclick=()=>showSlide(current+1);const chosenWeek = Number(new URLSearchParams(location.search).get('w'));
+const startAt = slides.findIndex(s => parseInt(s.querySelector('small').textContent,10) === chosenWeek);
+showSlide(Math.max(0,startAt));
 document.querySelector('#print').onclick=()=>window.print();
 const form=document.querySelector('#answer');
 form.addEventListener('input',e=>e.target.setCustomValidity(''));
@@ -102,4 +203,5 @@ form.onsubmit=e=>{
   document.querySelector('#status').textContent='답안 파일을 내려받았습니다. 제출할 곳에 전달하세요.';
 };
 </script><script src="https://hongyul67-cpu.github.io/links/answer-submit.js" defer></script>
+<script src="weekly.js" defer></script><script src="https://hongyul67-cpu.github.io/links/lesson-nav.js" defer></script>
 </body></html>

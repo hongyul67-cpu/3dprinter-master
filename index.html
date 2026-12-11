@@ -579,6 +579,10 @@ function openBoard(){
     return { icon:'🖨️', title:u, desc:'슬라이드 '+list.length+'장 · '+list[0].t,
              run:{ kind:'lesson', deck:list } };
   });
+  const requested = Number(new URLSearchParams(location.search).get('board'));
+  if (Number.isInteger(requested) && requested > 0 && requested <= ALL.length) {
+    menu.unshift({icon:'📍',wide:true,title:'이번 주 강의 · '+requested+'장',desc:ALL[requested-1].t,run:{kind:'lesson',deck:ALL.slice(requested-1)}});
+  }
   menu.push({ icon:'📚', wide:true, title:'전체 이어서 ('+ALL.length+'장)',
               desc:'①단원부터 ④단원까지 순서대로 진행합니다.',
               run:{ kind:'lesson', deck:ALL } });
@@ -1419,5 +1423,26 @@ hud();
 <script src="https://hongyul67-cpu.github.io/links/reset.js"></script>
 <script src="https://hongyul67-cpu.github.io/links/backbar.js"></script>
 <script src="https://hongyul67-cpu.github.io/links/chalk.js"></script>
+<script>
+(()=>{
+ const archive="<details class=\"lesson-files\" style=\"margin:.6rem 0\"><summary style=\"font-weight:700;cursor:pointer;padding:.6rem 0\">17주 수업과 인쇄 자료</summary><p><a href=\"https://hongyul67-cpu.github.io/links-master/semester/3d-printing.html\">17주 작업표</a> · 관련 과목 <a href=\"https://hongyul67-cpu.github.io/links-master/semester/cad.html\">CAD</a></p><p style=\"display:flex;gap:.5rem;flex-wrap:wrap;margin:.5rem 0\"><a style=\"flex:1 0 55%\" href=\"print-method.html?w=1#slides\">1주 · 출력물 관찰 카드</a><a href=\"handout/w01.html\">유인물</a></p><p style=\"display:flex;gap:.5rem;flex-wrap:wrap;margin:.5rem 0\"><a style=\"flex:1 0 55%\" href=\"print-method.html?w=2#slides\">2주 · 방식별 형성 과정도</a><a href=\"handout/w02.html\">유인물</a></p><p style=\"display:flex;gap:.5rem;flex-wrap:wrap;margin:.5rem 0\"><a style=\"flex:1 0 55%\" href=\"print-method.html?w=3#slides\">3주 · 지지 필요 부분 표시도</a><a href=\"handout/w03.html\">유인물</a></p><p style=\"display:flex;gap:.5rem;flex-wrap:wrap;margin:.5rem 0\"><a style=\"flex:1 0 55%\" href=\"print-method.html?w=4#slides\">4주 · 부품별 설계 조건표</a><a href=\"handout/w04.html\">유인물</a></p><p style=\"display:flex;gap:.5rem;flex-wrap:wrap;margin:.5rem 0\"><a style=\"flex:1 0 55%\" href=\"print-method.html?w=5#slides\">5주 · 출력 방식 선정표</a><a href=\"handout/w05.html\">유인물</a></p><p style=\"display:flex;gap:.5rem;flex-wrap:wrap;margin:.5rem 0\"><a style=\"flex:1 0 55%\" href=\"print-orient.html?w=6#slides\">6주 · 두 배치 화면</a><a href=\"handout/w06.html\">유인물</a></p><p style=\"display:flex;gap:.5rem;flex-wrap:wrap;margin:.5rem 0\"><a style=\"flex:1 0 55%\" href=\"print-orient.html?w=7#slides\">7주 · 층별 지지 관찰 메모</a><a href=\"handout/w07.html\">유인물</a></p><p style=\"display:flex;gap:.5rem;flex-wrap:wrap;margin:.5rem 0\"><a style=\"flex:1 0 55%\" href=\"print-orient.html?w=8#slides\">8주 · 층 높이별 예상표</a><a href=\"handout/w08.html\">유인물</a></p><p style=\"display:flex;gap:.5rem;flex-wrap:wrap;margin:.5rem 0\"><a style=\"flex:1 0 55%\" href=\"print-orient.html?w=9#slides\">9주 · 내부 구조 비교표</a><a href=\"handout/w09.html\">유인물</a></p><p style=\"display:flex;gap:.5rem;flex-wrap:wrap;margin:.5rem 0\"><a style=\"flex:1 0 55%\" href=\"print-orient.html?w=10#slides\">10주 · 조립면 방향 판단서</a><a href=\"handout/w10.html\">유인물</a></p><p style=\"display:flex;gap:.5rem;flex-wrap:wrap;margin:.5rem 0\"><a style=\"flex:1 0 55%\" href=\"print-orient.html?w=11#slides\">11주 · 두 설정과 결과 예상 기록</a><a href=\"handout/w11.html\">유인물</a></p><p style=\"display:flex;gap:.5rem;flex-wrap:wrap;margin:.5rem 0\"><a style=\"flex:1 0 55%\" href=\"print-check.html?w=12#slides\">12주 · 출력 준비 점검표</a><a href=\"handout/w12.html\">유인물</a></p><p style=\"display:flex;gap:.5rem;flex-wrap:wrap;margin:.5rem 0\"><a style=\"flex:1 0 55%\" href=\"print-check.html?w=13#slides\">13주 · 첫 층 관찰표</a><a href=\"handout/w13.html\">유인물</a></p><p style=\"display:flex;gap:.5rem;flex-wrap:wrap;margin:.5rem 0\"><a style=\"flex:1 0 55%\" href=\"print-check.html?w=14#slides\">14주 · 이상 현상 근거표</a><a href=\"handout/w14.html\">유인물</a></p><p style=\"display:flex;gap:.5rem;flex-wrap:wrap;margin:.5rem 0\"><a style=\"flex:1 0 55%\" href=\"print-check.html?w=15#slides\">15주 · 후처리 관찰 스케치</a><a href=\"handout/w15.html\">유인물</a></p><p style=\"display:flex;gap:.5rem;flex-wrap:wrap;margin:.5rem 0\"><a style=\"flex:1 0 55%\" href=\"print-check.html?w=16#slides\">16주 · 형상 변형 위치도</a><a href=\"handout/w16.html\">유인물</a></p><p style=\"display:flex;gap:.5rem;flex-wrap:wrap;margin:.5rem 0\"><a style=\"flex:1 0 55%\" href=\"print-check.html?w=17#slides\">17주 · 출력 점검 기록과 변경안</a><a href=\"handout/w17.html\">유인물</a></p></details>";
+ const attach=()=>{
+  const box=document.querySelector('.lbox');
+  if(box && !box.querySelector('.lesson-files'))box.insertAdjacentHTML('beforeend',archive);
+ };
+ new MutationObserver(attach).observe(document.body,{subtree:true,childList:true});
+ attach();
+})();
+</script><script src="https://hongyul67-cpu.github.io/links/lesson-nav.js" defer></script>
+<script>
+window.addEventListener('load',()=>{
+  const b = Number(new URLSearchParams(location.search).get('board'));
+  if (Number.isInteger(b) && b>0 && b<=(window.LESSON||[]).length && window.BoardPro) {
+    openBoard();
+    const button = document.querySelector('#bp-grid button[data-k="0"]');
+    if(button && button.textContent.includes('이번 주 강의')) button.click();
+  }
+});
+</script>
 </body>
 </html>
