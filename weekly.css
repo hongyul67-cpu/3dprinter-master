@@ -1,0 +1,20 @@
+@media print {
+ #worksheet h2.paper {break-before:page;font-size:13pt;margin-bottom:3mm}
+ #worksheet .case {font-size:11pt;padding:3mm;margin:3mm 0;line-height:1.45}
+ #worksheet .case p,#worksheet .paper,#worksheet .case pre,#worksheet .case code{font-size:10.5pt;line-height:1.45;margin:1.5mm 0}
+ #worksheet .case table,#worksheet .case figcaption{font-size:10.5pt}
+ #worksheet .case table :is(th,td){line-height:1.4;padding:1.7mm}
+ #worksheet .task-row{margin:0 0 1.8mm}
+ #worksheet .task-row b{font-size:11.5pt}
+ #worksheet .task-row p{font-size:10.5pt;line-height:1.35;margin:0}
+ #worksheet .write{height:8.6mm;border-color:#66717c}
+ #worksheet .case .pair:not(:has(#ws1)){display:block}
+ #worksheet .case svg.fig{width:100%;max-height:86mm}
+ #worksheet .case svg#ws1,#worksheet .case svg#ws2{max-height:68mm}
+ #worksheet .case .scroll{overflow:visible}
+ #worksheet .case :is(pre,code){white-space:pre-wrap}
+ #worksheet .case svg text{fill:#1e293b}
+ #worksheet .case figure{break-inside:avoid}
+}
+
+.log-note{font-size:1rem;line-height:1.55;border-left:3px solid #31736f;padding:10px 15px;margin:14px 0;background:#eef6f5}.log-note p{margin:5px 0}.log-note .log-answer{line-height:2;overflow-wrap:anywhere}@media print{#worksheet .log-note{background:white;font-size:10.5pt;margin:5mm 0}#worksheet .log-note p{font-size:10.5pt}#worksheet .log-answer{line-height:9mm}}
