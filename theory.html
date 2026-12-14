@@ -196,9 +196,22 @@ function deckOf(t) {
 function quizDeck(t) {
   return t.quiz.map(function (x) { var m = mix(x.c, x.a, x.q); return { q: x.q, o: m.c, a: m.a, e: x.e }; });
 }
+var slideEntry = new URLSearchParams(location.search);
+var needCourseDeck = slideEntry.get('bp-order') === '1' || !!slideEntry.get('bp-sheet') || !!slideEntry.get('bp-slide');
+function lessonMenu(t) {
+  var deck = deckOf(t);
+  // 합쳐서 열어도 기존 차시별 공유 주소가 가리키는 장은 같다.
+  deck.forEach(function (slide) { slide.materialScope = '📽️ ' + unitName(t); });
+  return { icon: t.icon, wide: true, title: unitName(t), desc: t.goal[0], run: { kind: 'lesson', deck: deck } };
+}
 function openSlides(n) {
   var t = byN(n); if (!t) return;
   if (!window.BoardPro) { alert('슬라이드 화면(board-pro.js)을 불러오지 못했습니다. 인터넷 연결을 확인하고 새로고침해 주세요.'); return; }
+  if (needCourseDeck) {
+    needCourseDeck = false;
+    BoardPro.open({ title: '3D프린터 이론 수업', menu: L.map(lessonMenu) });
+    return;
+  }
   var deck = deckOf(t);
   BoardPro.open({
     title: '📽️ ' + unitName(t),
@@ -227,6 +240,7 @@ function render() {
     '<li><b>📖 다시 보기</b> — 수업 내용을 정답까지 다 보여 줍니다. 빠졌거나 헷갈리면 여기부터.</li>' +
     '<li><b>✅ 확인 퀴즈</b> — 5문항. 고르는 순간 한 번만 채점되고 해설이 나와요.</li>' +
     '<li><b>📝 과제</b> — 짧게 글로 쓰고 제출합니다. 쓴 글은 이 기기에 저장돼요.</li></ol>' +
+    '<p><a class="btn" href="theory.html?bp-order=1">' + L.length + '차시 전체 목차와 장별 활동지</a></p>' +
     '<div class="row" style="margin-top:6px"><span class="pill ' + (nQ ? 'ok' : '') + '">퀴즈 푼 차시 ' + nQ + '/' + L.length + '</span>' +
     '<span class="pill ' + (nT ? 'ok' : '') + '">과제 다 쓴 차시 ' + nT + '/' + L.length + '</span></div></div>');
   var g = document.createElement('div'); g.className = 'grid';
@@ -421,6 +435,12 @@ function openTask(n) {
    (?v=task 로 바로 들어왔을 때 제출 단추가 빠지지 않게) */
 document.addEventListener('DOMContentLoaded', function () {
   var q = new URLSearchParams(location.search), c = q.get('c'), w = q.get('v');
+  if (needCourseDeck) {
+    render();
+    var first = document.querySelector('#view [data-a="slide"]');
+    if (first && first.getClientRects().length && !first.disabled) first.click();
+    return;
+  }
   if (c && byN(c)) { if (w === 'quiz') startQuiz(c); else if (w === 'task') openTask(c); else openLearn(c); }
   else render();
 });
