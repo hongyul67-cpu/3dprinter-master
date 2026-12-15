@@ -115,6 +115,7 @@
 <script src="figs.js"></script>
 <script src="lesson.js"></script>
 <script src="theory-data.js"></script>
+<script src="slide-materials.js"></script>
 <script src="https://hongyul67-cpu.github.io/links/board-pro.js"></script>
 <script>
 /* ══════════════════════════════════════════════════════════════
@@ -191,6 +192,8 @@ function deckOf(t) {
       .concat(t.task.map(function (k, i) { return (k.opt ? '⭐ 도전 · ' : '과제 ' + (i + 1) + '. ') + esc(k.q.replace(/^\(도전\)\s*/, '')).replace(/\n/g, '<br>'); })),
     anse: '<b>예시 답</b> — 학생 답은 말이 달라도 뜻이 맞으면 됩니다.<br>' +
       t.task.map(function (k, i) { return (k.opt ? '⭐ ' : (i + 1) + '. ') + esc(k.ex); }).join('<br>') });
+  /* 장마다 고정 주소와 관련 자료(유인물 · 보충지 · 실습 파일) — slide-materials.js */
+  if (window.P3D_THEORY_MATERIALS) window.P3D_THEORY_MATERIALS(t, deck);
   return deck;
 }
 function quizDeck(t) {

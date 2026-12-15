@@ -210,32 +210,34 @@ var LESSON = [
 /* ═══════════ 단원 ③ 출력 준비와 실행 ═══════════ */
 {
   u:'③ 출력 준비와 실행', t:'슬라이싱 — 출력 품질은 여기서 거의 정해진다',
-  svg: svg(520, 260,
-    /* 레이어 높이 */
-    '<g transform="translate(30,40)">' +
-    (function(){ var s=''; for(var i=0;i<10;i++) s += '<rect x="0" y="' + (i*9) + '" width="90" height="7" fill="#dbeafe" stroke="' + C.blue + '" stroke-width="1"/>'; return s; })() +
-    '</g>' + tx(75, 152, '레이어 0.1mm — 정밀·느림', {a:'middle', size:12}) +
-    '<g transform="translate(150,40)">' +
-    (function(){ var s=''; for(var i=0;i<4;i++) s += '<rect x="0" y="' + (i*22) + '" width="90" height="19" fill="#fee2e2" stroke="' + C.red + '" stroke-width="1"/>'; return s; })() +
-    '</g>' + tx(195, 152, '레이어 0.3mm — 거침·빠름', {a:'middle', size:12}) +
-    /* 인필 */
-    '<rect x="290" y="40" width="90" height="90" fill="none" stroke="' + C.ink + '" stroke-width="2"/>' +
-    (function(){ var s=''; for(var i=-90;i<=90;i+=18){
-        s += '<line x1="' + (290+i) + '" y1="130" x2="' + (290+i+90) + '" y2="40" stroke="' + C.ink + '" stroke-width="0.9"/>';
-        s += '<line x1="' + (290+i) + '" y1="40" x2="' + (290+i+90) + '" y2="130" stroke="' + C.ink + '" stroke-width="0.9"/>'; }
-      return s; })() +
-    '<rect x="290" y="40" width="90" height="90" fill="none" stroke="' + C.ink + '" stroke-width="2"/>' +
-    tx(335, 152, '인필 20% — 속을 성기게', {a:'middle', size:12}) +
-    /* 오버행 */
-    '<path d="M415,130 L415,70 L465,70 L465,90 L490,90 L490,130 z" fill="#f3f4f6" stroke="' + C.ink + '" stroke-width="2"/>' +
-    '<path d="M465,90 L490,90 L490,130 L465,130 z" fill="#fee2e2" stroke="' + C.red + '" stroke-width="1.6" stroke-dasharray="4 3"/>' +
-    tx(455, 152, '45° 넘는 오버행 → 서포트', {a:'middle', size:12, c:C.red}) +
+  svg: svg(520, 266,
+    /* 높이 1.2 mm를 같은 크기로 그려 층 수 12:4를 비교한다. */
+    (function(){
+      var s='';
+      for(var i=0;i<12;i++)s+='<rect x="22" y="'+(32+i*8)+'" width="86" height="6" fill="#dbeafe" stroke="'+C.blue+'"/>';
+      for(var j=0;j<4;j++)s+='<rect x="150" y="'+(32+j*24)+'" width="86" height="22" fill="#fee2e2" stroke="'+C.red+'"/>';
+      for(var k=16;k<96;k+=16){
+        s+='<path d="M'+(273+k)+' 32 L273 '+(32+k)+' M'+(273+k)+' 128 L369 '+(32+k)+' M273 '+(128-k)+' L'+(273+k)+' 128 M'+(273+k)+' 32 L369 '+(128-k)+'" fill="none" stroke="'+C.ink+'" stroke-width="0.85"/>';
+      }
+      return s;
+    })() +
+    '<rect x="273" y="32" width="96" height="96" fill="none" stroke="'+C.ink+'" stroke-width="2"/>' +
+    '<path d="M410 128V52H494V75H455V128Z" fill="#e5e7eb" stroke="'+C.ink+'" stroke-width="2"/>' +
+    '<path d="M458 78H493V128H458Z" fill="#fee2e2" stroke="'+C.red+'" stroke-width="2" stroke-dasharray="4 3"/>' +
+    tx(65,149,'0.1 mm · 12층',{a:'middle',size:14,b:1,c:C.blue}) +
+    tx(193,149,'0.3 mm · 4층',{a:'middle',size:14,b:1,c:C.red}) +
+    tx(321,149,'인필 20%',{a:'middle',size:14,b:1}) +
+    tx(452,149,'오버행 아래',{a:'middle',size:14,b:1}) +
+    tx(65,168,'얇은 층',{a:'middle',size:13}) +
+    tx(193,168,'두꺼운 층',{a:'middle',size:13}) +
+    tx(321,168,'성긴 내부 구조',{a:'middle',size:13}) +
+    tx(452,168,'점선은 서포트',{a:'middle',size:13,c:C.red}) +
     tx(260, 195, '레이어 높이 · 인필 · 서포트 · 벽 두께 · 속도 · 온도', {a:'middle', size:15, b:1, c:C.gold}) +
     tx(260, 224, '바닥 붙임 — 스커트(선만) · 브림(테두리) · 래프트(받침판 전체)', {a:'middle', size:13}) +
     tx(260, 250, 'G코드로 저장 → SD카드·USB 로 프린터에 전달', {a:'middle', size:12.5, c:C.dim})),
   cap:'슬라이싱은 3D 모델을 층으로 잘라 “노즐이 지나갈 길”을 만드는 일이다',
   pts:[
-    '<b>레이어 높이</b> — 작을수록 매끈하지만 층 수가 늘어 <b>시간이 배로</b> 걸린다. 0.2mm가 무난한 기본값.',
+    '<b>레이어 높이</b> — 작을수록 매끈하지만 층 수가 늘어 출력 시간이 길어지는 경향이 있다. 높이 1.2 mm를 0.1 mm로 쌓으면 12층, 0.3 mm로 쌓으면 4층이다.',
     '<b>인필(채움률)</b> — 속을 얼마나 채울지. 시제품 <b>15~20%</b>, 힘 받는 부품은 50% 이상. 100%는 재료·시간 낭비인 경우가 많다.',
     '<b>서포트</b> — 공중에 뜬 부분을 받친다. 보통 <b>45°를 넘는 오버행</b>부터 필요하다. 모델을 <b>눕히거나 세워</b> 서포트를 줄이는 것이 실력이다.',
     '<b>바닥 붙임</b> — <b>스커트</b>(주변에 선만, 노즐 예열용) / <b>브림</b>(바닥에 붙는 테두리, 워핑 방지) / <b>래프트</b>(아래 받침판 전체, 접착 최강).',
