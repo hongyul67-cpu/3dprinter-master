@@ -661,7 +661,7 @@ var FIGS = (function () {
       s += box(358, 64, 84, 76, { fill: C.paper, c: C.ink, r: 3, w: 2 }) + line(400, 64, 400, 140, { w: 1.4 }) + line(358, 102, 442, 102, { w: 1.4 });
       s += arrow(420, 84, 462, 72, { c: C.green, w: 2, head: 9 }) + arrow(420, 120, 462, 108, { c: C.green, w: 2, head: 9 });
       s += t(400, 170, '환기', { a: 'm', b: 1 });
-      s += t(240, 204, '세척은 알코올로 — 레진이 피부에 닿지 않게', { a: 'm', size: 13.5, c: C.sub });
+      s += t(240, 204, '세척제는 재료별 지침 확인 · 피부 접촉 금지', { a: 'm', size: 13.5, c: C.sub });
       return F.svg(480, 222, s);
     } },
 
@@ -753,8 +753,8 @@ var FIGS = (function () {
         s += box(X(d[i][1]), y, X(d[i][2]) - X(d[i][1]), 18, { fill: bedNeed ? C.red : C.blue, c: 'none', r: 4, w: 0 });
         s += t(X(d[i][2]) + 6, y + 9, d[i][1] + '~' + d[i][2], { size: 12.5, c: C.ink });
       }
-      s += box(14, 274, 14, 12, { fill: C.blue, c: 'none', r: 2, w: 0 }) + t(34, 280, '히팅베드 없어도 됨(쓰면 50℃ 이하)', { size: 13 });
-      s += box(270, 274, 14, 12, { fill: C.red, c: 'none', r: 2, w: 0 }) + t(290, 280, '히팅베드 필수(80℃ 이상)', { size: 13, b: 1, c: C.red });
+      s += box(14, 274, 14, 12, { fill: C.blue, c: 'none', r: 2, w: 0 }) + t(34, 280, '가열 여부는 재료별 확인', { size: 13 });
+      s += box(270, 274, 14, 12, { fill: C.red, c: 'none', r: 2, w: 0 }) + t(290, 280, '수축 주의 · 베드 점검', { size: 13, b: 1, c: C.red });
       return F.svg(480, 296, s);
     } },
 
@@ -827,7 +827,7 @@ var FIGS = (function () {
     } },
 
   printtol: { topics: ['model'], cards: ['출력 공차', 'FDM 최소 크기'],
-    cap: '끼울 부품에는 0.2~0.3mm 틈을 주되, 맞물리는 두 부품 중 한쪽에만 준다',
+    cap: '조립 틈새는 수업 예시로 정하고 시험편으로 확인한다',
     draw: function () {
       var s = '';
       /* 구멍 판 (단면) + 축 */
@@ -835,11 +835,11 @@ var FIGS = (function () {
       s += box(170, 70, 70, 120, { fill: C.grayL, w: 2.2, r: 0 }) + F.hatch(170, 70, 70, 120, { gap: 9 });
       s += box(124, 44, 32, 172, { fill: C.blueL, c: C.blue, w: 2.2, r: 2 });
       s += line(110, 70, 110, 190, { w: 2.2 }) + line(170, 70, 170, 190, { w: 2.2 });
-      s += callout(117, 150, 128, 236, '틈 0.2~0.3mm', { c: C.red, tc: C.red, b: 1, ans: 1 });
+      s += callout(117, 150, 128, 236, '틈새 예 0.25 mm', { c: C.red, tc: C.red, b: 1, ans: 1 });
       s += t(140, 30, '축', { a: 'm', b: 1, c: C.blue });
-      s += box(268, 40, 200, 96, { fill: C.blueL, c: C.blue }) + t(280, 62, '공차는 한쪽에만', { b: 1, c: C.blue, halo: false }) +
+      s += box(268, 40, 200, 96, { fill: C.blueL, c: C.blue }) + t(280, 62, '치수 조정 예시', { b: 1, c: C.blue, halo: false }) +
         t(280, 88, '축이 가늘면 → 구멍을 키움', { size: 13.5, halo: false }) + t(280, 112, '구멍 벽이 얇으면 → 축을 줄임', { size: 13.5, halo: false });
-      s += box(268, 148, 200, 96, { fill: C.orangeL, c: C.orange }) + t(280, 170, 'FDM 최소 크기', { b: 1, c: C.orange, halo: false }) +
+      s += box(268, 148, 200, 96, { fill: C.orangeL, c: C.orange }) + t(280, 170, '시험편 조건 예시', { b: 1, c: C.orange, halo: false }) +
         t(280, 196, '구멍·축 지름 1mm 넘게', { size: 13.5, halo: false }) + t(280, 220, '간격 0.5mm↑ · 벽 1mm↑', { size: 13.5, halo: false });
       return F.svg(480, 256, s);
     } },
@@ -880,21 +880,21 @@ var FIGS = (function () {
     } },
 
   maskpick: { topics: ['safety'], cards: ['방진 마스크 등급', '방독 마스크', '송기 마스크', '공기정화식 vs 공기공급식'],
-    cap: '산소가 18% 보다 모자라면 거르는 마스크는 소용없다 — 바깥 공기를 받는 송기 마스크',
+    cap: '산소 결핍 의심 구역에는 진입하지 않는다. 여과식은 산소를 공급하지 못한다.',
     draw: function () {
       var s = '';
-      s += box(150, 18, 180, 40, { fill: C.yellowL, c: C.orange, r: 8 }) + t(240, 38, '산소 18% 이상인가?', { a: 'm', b: 1, size: 15, halo: false });
+      s += box(150, 18, 180, 40, { fill: C.yellowL, c: C.orange, r: 8 }) + t(240, 38, '안전 조건이 확인됐나?', { a: 'm', b: 1, size: 15, halo: false });
       s += F.route([[200, 58], [100, 58], [100, 92]], { w: 1.6, head: 9 }) + t(140, 76, '아니오', { size: 13, c: C.red, b: 1 });
-      s += box(20, 96, 160, 54, { fill: C.redL, c: C.red, r: 8 }) + t(100, 116, '송기 마스크', { a: 'm', b: 1, size: 16, c: C.red, halo: false, ans: 1 }) +
-        t(100, 138, '바깥 공기를 보내 줌', { a: 'm', size: 12.5, halo: false });
-      s += F.route([[280, 58], [370, 58], [370, 92]], { w: 1.6, head: 9 }) + t(330, 76, '예 — 걸러 마신다', { size: 13, c: C.blue, b: 1 });
+      s += box(20, 96, 160, 54, { fill: C.redL, c: C.red, r: 8 }) + t(100, 116, '진입 금지', { a: 'm', b: 1, size: 16, c: C.red, halo: false, ans: 1 }) +
+        t(100, 138, '전문 인력에 알리기', { a: 'm', size: 12.5, halo: false });
+      s += F.route([[280, 58], [370, 58], [370, 92]], { w: 1.6, head: 9 }) + t(330, 76, '예 · 보호구 검토', { size: 13, c: C.blue, b: 1 });
       s += box(292, 96, 168, 40, { fill: C.grayL, c: C.line, r: 8 }) + t(376, 116, '무엇을 막나?', { a: 'm', b: 1, size: 14, halo: false });
       s += arrow(330, 136, 290, 170, { w: 1.6, head: 8 }) + arrow(420, 136, 420, 170, { w: 1.6, head: 8 });
       s += box(200, 174, 150, 52, { fill: C.blueL, c: C.blue, r: 8 }) + t(275, 194, '분진 → 방진', { a: 'm', b: 1, size: 15, c: C.blue, halo: false, ans: 1 }) +
-        t(275, 214, '특급 99 · 1급 94 · 2급 80%', { a: 'm', size: 11.5, halo: false });
+        t(275, 214, '등급과 밀착 확인', { a: 'm', size: 11.5, halo: false });
       s += box(360, 174, 110, 52, { fill: C.greenL, c: C.green, r: 8 }) + t(415, 194, '가스 → 방독', { a: 'm', b: 1, size: 15, c: C.green, halo: false, ans: 1 }) +
-        t(415, 214, '파과되면 교체', { a: 'm', size: 11.5, halo: false });
-      s += t(100, 186, '공기공급식', { a: 'm', size: 13, c: C.red }) + t(100, 206, '↔ 공기정화식', { a: 'm', size: 13, c: C.sub });
+        t(415, 214, '파과 전 교환', { a: 'm', size: 11.5, halo: false });
+      s += t(100, 186, '송기마스크는', { a: 'm', size: 13, c: C.red }) + t(100, 206, '외부에서 공급', { a: 'm', size: 13, c: C.sub });
       return F.svg(480, 240, s);
     } },
 

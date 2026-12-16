@@ -569,7 +569,7 @@ function cbtSet(){
   CBTExam.start({tool:'3D프린터운용기능사', title:lab+(mix&&P.key!=='mix'&&P.key!=='wrong'?' · 섞어서':''),
     items:P.list.map((q,i)=>({q:qHtml(q), o:(q.c||[]).map(esc), a:q.a-1,
       e:esc(q.e||'').replace(/\n/g,'<br>'), no:i+1})),
-    practice:prac, minutes:prac?0:(P.minutes||0), pass:prac?undefined:{score:60}, calc:true, paint:node=>fillEnc(node),
+    practice:prac, minutes:prac?0:(P.minutes||0), pass:prac?undefined:{score:60,exactTotal:true}, calc:true, paint:node=>fillEnc(node),
     css:'.qtext{white-space:pre-line}.qbx{white-space:pre-line;border:1px solid #586678;border-radius:6px;padding:6px 9px;margin:6px 0}'+
       '.qtbl{border-collapse:collapse;margin:6px 0;font-size:.95em}.qtbl td{border:1px solid #586678;padding:3px 7px;text-align:center}'+
       '.qnote{font-size:.9em;margin:4px 0;color:#a8b2be}.qfig{margin:8px 0}.qfig img{max-width:100%;border:1px solid #313b4b;border-radius:6px;background:#fff}',

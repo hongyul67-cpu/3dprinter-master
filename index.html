@@ -789,8 +789,7 @@ function homeNew(){
     stats:[{value:total+'문항',label:'연습 문제은행'},{value:seen,label:'풀어 본 문항',sub:pct+'%'},
            {value:ok,label:'맞힌 문항'},{value:'⭐ '+ST.score,label:'내 점수'}]
       .concat(rk&&rk.tier?[{value:rk.tier.full||rk.tier.name,label:'내 계급',sub:(rk.rp||0)+' RP'}]:[]),
-    notice:'수업 시간에는 <b>📽️ 이론 수업 12차시</b>로 차시별로 배우고 퀴즈 · 과제를 내요. 혼자 공부할 때는 <b>📚 개념 학습</b>부터 — 카드를 뒤집으면 정답이 적혀 있어 맞힐 필요가 없어요. '+
-      '<b>🧩 짝 맞추기</b>로 손에 익히고 → <b>🏆 연습 문제</b>로 다진 뒤 → <b>🧪 종합시험</b>·<b>📜 기출 CBT</b>로 실력을 확인해요. 실기는 <b>🏭 실기 공개도면</b>에서 도면마다 배우고 테스트해요. 틀린 문제는 자동으로 오답노트에 모입니다.',
+    notice:'개념과 실기 도면을 먼저 살펴보세요. 연습에서 틀린 문제는 오답노트에서 다시 풀 수 있어요.',
     modes, sections:secs,
     teacher:{
       html:`<div class="ch-row"><a class="ch-btn pri" data-ch="theory" href="theory.html" style="white-space:normal;text-align:center;max-width:100%">📽️ 이론 수업 12차시 (차시별 슬라이드 · 퀴즈 · 과제)</a>`+
@@ -820,7 +819,7 @@ function cxRun(list,opt){
   let prev=[];
   CBTExam.start({
     tool:'3D프린터운용기능사', title:opt.title, items:built.map(b=>b.it),
-    practice:!!opt.practice, minutes:0, pass:opt.practice?undefined:{score:60},
+    practice:!!opt.practice, minutes:0, pass:opt.practice?undefined:{score:60,exactTotal:true},
     subjects:TOPICS.map(t=>t.icon+' '+t.name),
     onChange:opt.practice?st=>{
       st.answers.forEach((v,i)=>{ if(v!=null&&prev[i]==null) cxMark(P,i,v); });
